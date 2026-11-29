@@ -147,6 +147,8 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 
 
 > **只适用于 Minecraft 基岩版（Bedrock Edition）**。Java 版的 `data`、NBT、`attribute`、`bossbar`、`team`、`item`、`forceload` 等在这里**不存在**。
+>
+> **硬规则：禁止 `scoreboard players get/enable/display`**；基岩版读取/判断分数只能用 `scoreboard players test` 或 `execute if score`。命令预检会拒绝并重试。
 > 目标版本：**网易我的世界 1.21.130（协议 898）**。命令边界以网易开发者文档 + 游戏内 `/help` 为准；
 > 国际版 1.21.x 的部分新命令（`camera`、`inputpermission` 等）网易未验证，默认不要用。
 
@@ -680,3 +682,12 @@ linter 会检查：Java 残留语法、Bedrock 不存在的命令/选择器参�
 - [Commands/scoreboard — Minecraft Wiki](https://minecraft.wiki/w/Commands/scoreboard)（仅 `dummy`、`random`、`test`、`operation`）
 - [Minecraft Creator Docs — Commands](https://learn.microsoft.com/en-us/minecraft/creator/commands/)（各命令的基岩版签名）
 - [网易开发者官网 — 命令列表及概述](https://dev.mc.163.com/dev/mcmanual/mc-dev/mconline/10-addon教程/第04章：指令系统，你的创作管家/课程04.命令列表及概述.html)（网易 1.21.130 命令边界；明确列出 `schedule`，标注 `fog` 未实装）
+
+
+## License
+
+**PolyForm Noncommercial License 1.0.0**（SPDX: `PolyForm-Noncommercial-1.0.0`）
+
+个人学习、研究、教学、参考和非商业使用允许。商业使用需单独联系作者取得书面授权。  
+必须保留许可证中的 Required Notice：原作者 **yixin-amore**，项目地址 https://github.com/yixin-amore/MinecraftBE-Command-Building-Skill 。  
+完整条款见 [LICENSE](LICENSE)。

@@ -381,4 +381,18 @@ python3 scripts/chain_lint.py examples/arena-countdown/spec.json --write plan.md
 
 ## License
 
-MIT
+**PolyForm Noncommercial License 1.0.0**
+
+SPDX: `PolyForm-Noncommercial-1.0.0`
+
+- 个人学习、研究、教学、实验和非商业使用：允许。
+- 商业使用：本许可证不授予；需要单独联系作者取得书面商业授权。
+- 必须保留许可证中的 `Required Notice`：
+  - 原作者：**yixin-amore**
+  - 项目地址：https://github.com/yixin-amore/MinecraftBE-Command-Building-Skill
+- 完整条款见 [LICENSE](LICENSE)。
+
+商业授权联系：
+
+- GitHub Issues: https://github.com/yixin-amore/MinecraftBE-Command-Building-Skill/issues
+- QQ 群：2166056402
