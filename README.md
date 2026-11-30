@@ -24,7 +24,7 @@ python scripts/mct.py doctor
 python scripts/mct.py run <工具ID> -- <参数>
 ```
 
-以 `mct/` 或 `mct/pv` 开头时优先使用技术工程模式；`mct/pv` 表示用户已选择预览流程。普通命令、建筑和 UI 仍走原有流程。技术工具需要 Python 3.10+，部分模拟工具需要 Node.js 24+。
+技术工程模式按任务意图选择，不要求 `mct/` 前缀；`mct/`、`mct/pv` 只是可选快捷方式。`mct/pv` 表示用户已选择预览流程。普通命令、建筑和 UI 仍走原有流程。技术工具需要 Python 3.10+，部分模拟工具需要 Node.js 24+。
 
 一个面向 AI 的 Minecraft 基岩版（Bedrock Edition）技能包：教模型写**基岩版命令**、设计**命令方块链**，并完成**建筑/内饰/奇观**的体素设计与导出。
 
