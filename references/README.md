@@ -21,7 +21,7 @@
 | [chain-patterns.md](chain-patterns.md) | 时钟、门、状态机、队列、波次、冷却 |
 | [command-block-mechanics.md](command-block-mechanics.md) | 方块时序、条件链、成功次数、限制 |
 
-## Technical（MCT 5.0）
+## 技术工程
 
 | 文件 | 什么时候读 |
 |---|---|

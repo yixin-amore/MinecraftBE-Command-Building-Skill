@@ -508,7 +508,7 @@
       ],
       "sha256_files": {
         "assets/tool-catalog.json": "1a36756eb26ee2b7823b7398b9f35ed541cfcc80bb9c13ce614248d40563c71e",
-        "references/full-toolkit.md": "48a90eea20880156fd7b4f4b2b9b70a848200417efcc47b130ff84da53509e90",
+        "references/full-toolkit.md": "9948addef095b375ebf1f4a7196067bd005d2b14126da45356a4ba5a21284f58",
         "references/nxs-research-evidence-schema.md": "173f4e966ef494ff5efcc36ddfba3607903cbd6399a00ea6e68f18418f2ac957",
         "references/structure-graph.md": "a3866e38ab34789950b0805984878e3f83a212c70485fad98e2682814ac9f505",
         "scripts/bdx_io.py": "9bd955e71a36d2a526ac0741d26b9f1d3e7da9ef34497c9f1ca4a6fe53406fc6",
@@ -584,7 +584,7 @@
         "dependencies/wheels/openpyxl-3.1.5-py2.py3-none-any.whl"
       ],
       "sha256_files": {
-        "dependencies/README.md": "e0fea1cc262914db6e8b902c67ff8e5d53c89f002c67ba65e687ffdddb6e3009",
+        "dependencies/README.md": "b4774a09ae9035f798436075be902bca40009f27b4b30b72a5d584faf7905b8b",
         "dependencies/THIRD-PARTY-NOTICES.md": "948457371858ec075b4981e452a65f5d1b8b4aa97e88eda9458a61350c0c8817",
         "dependencies/download.log": "fc788e366007488710461e2a5c26425b223dd0529321c14d3d4a15f2d8da15b1",
         "dependencies/notices/Brotli-1.1.0.dist-info/LICENSE": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248",

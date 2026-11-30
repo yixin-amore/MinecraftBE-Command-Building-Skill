@@ -14,7 +14,7 @@ MCT 自身仍要求 Python 3.10+。查询已经打包的 Molang JSON 不需要 o
 
 ## 离线安装到独立目录
 
-在解压后的 `mctskill` 目录打开 PowerShell。下面的命令从本包轮包安装到临时目录，不修改全局 Python 环境：
+在解压后的 skill 目录打开 PowerShell。下面的命令从本包轮包安装到临时目录，不修改全局 Python 环境：
 
 ```powershell
 $mctRoot = (Resolve-Path .).Path

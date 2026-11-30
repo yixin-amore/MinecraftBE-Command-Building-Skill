@@ -1,4 +1,4 @@
 interface:
-  display_name: "基岩版工程工具箱"
-  short_description: "设计服务器命令系统，解析、模拟并构建基岩版工程"
+  display_name: "MCBE 命令与工程"
+  short_description: "命令系统、建筑与技术工程工具链"
   default_prompt: "使用 $mcbe-command-blocks，按目标 Bedrock 版本设计、解析、模拟并验证命令系统或可回读工程文件；按需查阅 NXS 研究与工具。"

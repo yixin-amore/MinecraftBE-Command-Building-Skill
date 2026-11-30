@@ -14,9 +14,9 @@ dependencies/            可选离线依赖
 
 详细索引：[references/README.md](references/README.md)
 
-## 技术工程入口（mct/、mct/pv）
+## 技术工程模式
 
-本 skill 已融合 MCT 5.0 技术工具链：命令语法查询/解析/模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证和整包自检。
+本 skill 包含技术工程工具链：命令语法查询/解析/模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证和整包自检。
 
 ```text
 python scripts/mct.py list -q <主题>

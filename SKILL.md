@@ -9,7 +9,7 @@ metadata:
 
 # MCBE 命令与命令方块链
 
-## 技术工程模式（mct/、mct/pv）
+## 技术工程模式
 
 用户消息以 `mct/` 或 `mct/pv` 开头时，优先走本 skill 的技术工具链，而不是只给常规命令字符串：
 
@@ -152,7 +152,7 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 | 层 | 路径 | 用途 |
 |---|---|---|
 | 语料 | `work/command-corpus/`（2,517 文件 / 1,644 训练记录；可用 `CMD_CORPUS` 指定） | 意图/命名检索；不照抄旧字符串 |
-| 语言优先参考 | `references/mct-playbook.md` + `references/mct/` | DSL / cbc / 链布局 / UI / 调试全表 |
+| 语言优先参考 | `references/mct-playbook.md` | DSL / cbc / 链布局 / UI / 调试全表 |
 
 ### 边界
 

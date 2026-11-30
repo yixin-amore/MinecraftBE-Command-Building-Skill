@@ -2,7 +2,7 @@
 
 用于基岩版 / 网易版的聊天卡片、HUD、菜单、横幅、动态条与命令声音时间轴。主入口决定交付形式，本参考不规定命令区尺寸、每个效果最低方块数或固定音效层数。
 
-资料来自附件 `bedrock-ui-sound-design (1).skill` 的 v3 文本，以及 `mctskill.v2.4.0.zip` 中的 `references/ui-design-system.md`。原附件的 100 条谱全部提取为 [audio-catalog.json](../assets/audio-catalog.json)，共 1742 个音符/声音事件；这是一份资料转录，未在游戏内试听。谱里的音量只给了角色范围，没有逐音定值，因此目录中 `volume:null` 表示需要配置。目录里的声音 ID 与粒子建议也须对照目标版本的候选集合验证。
+资料来自附件 `bedrock-ui-sound-design (1).skill` 的 v3 文本，以及 旧版技能包 v2.4.0 中的 `references/ui-design-system.md`。原附件的 100 条谱全部提取为 [audio-catalog.json](../assets/audio-catalog.json)，共 1742 个音符/声音事件；这是一份资料转录，未在游戏内试听。谱里的音量只给了角色范围，没有逐音定值，因此目录中 `volume:null` 表示需要配置。目录里的声音 ID 与粒子建议也须对照目标版本的候选集合验证。
 
 ## 选通道并分配写入者
 
