@@ -1,5 +1,19 @@
 # MinecraftBE Commands & Building — AI Skill
 
+## 结构
+
+```text
+SKILL.md                 入口、模式路由、硬规则
+references/              核心工程 / 技术 / 建筑 / UI 交付，见 README
+scripts/                 旧构建脚本 + MCT 工具入口，见 README
+assets/                  证据、目录、模板、FMMBE/NXS 资产，见 README
+examples/                完整示例，见 README
+tools/                   MCT Node 工具
+dependencies/            可选离线依赖
+```
+
+详细索引：[references/README.md](references/README.md)
+
 ## 技术工程入口（mct/、mct/pv）
 
 本 skill 已融合 MCT 5.0 技术工具链：命令语法查询/解析/模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证和整包自检。
@@ -121,7 +135,7 @@ corpus_search → dsl.py → spec.json → cbc.py → build_cbworld
 - `scripts/dsl.py`：结构化选择器 / execute 上下文 / 动作
 - `scripts/cbc.py`：三段式断链、条件块、链宽/链深
 - `scripts/build_cbworld.py` / `mcworld_to_structure.py`：世界与结构文件
-- `references/mct-playbook.md` + `references/mct/`：DSL/链布局/UI/调试全表
+- `references/mct-playbook.md`：旧 MCT DSL/链布局/UI/调试全表；原始语料在本地 `references/legacy-corpus/`（不提交）
 
 命令系统优先这条链；建筑、FMBE、真机回读是辅助层。BDX 仅为显式兼容项。
 

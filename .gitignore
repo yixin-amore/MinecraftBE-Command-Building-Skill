@@ -5,7 +5,7 @@ __pycache__/
 # local-only derived syntax / collaborator raw material
 syntax/
 references/22-syntax-foundation.md
-references/mct/refs/
+references/legacy-corpus/
 scripts/extract_syntax.py
 scripts/syntax_guard.py
 scripts/syntax_lookup.py
