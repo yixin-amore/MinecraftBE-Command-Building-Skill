@@ -3,7 +3,7 @@ name: mcbe-command-blocks
 description: "Minecraft 基岩版（网易 1.21.130）命令 + 建筑 + 技术工程三栈。技术工程：设计/生成/编译命令链、mcstructure/BDX 构建与回读、FMBE/NXS/Molang、几何/拓扑验证和证据分级；按任务意图选择技术工程模式，mct/ 与 mct/pv 只是可选快捷前缀。建筑：场地与体量、立面、屋顶、内饰、灯光、地形、schematic/BDX/mcstructure/fill。命令：DSL→spec→cbc、execute/选择器、dummy 计分板状态机、命令链、条件链、C-tick、数据化 RPG、菜单/门锁/波次。Use for Bedrock technical engineering, command blocks/systems, and Minecraft building. 静态建筑不要用命令方块逐块搭建。Do NOT use for Java Edition datapacks or Java-only syntax."
 whenToUse: "当用户要求网易/基岩版/MCBE 命令解析、离线模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究验证、命令方块链、计分板逻辑、建筑/内饰/地形/结构复刻、UI/菜单/HUD/音效时使用。mct/ 和 mct/pv 只是可选快捷前缀，不是使用技术工程模式的前提。"
 metadata:
-  version: "5.0.0"
+  version: "5.0.1"
   optional_aliases: ["mct/", "mct/pv"]
 ---
 
@@ -166,6 +166,7 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 
 - FMBE/NXS 目前有 IR/矩阵/参考，**还不是完整编译器**；不要声称已全自动。
 - **交付边界**：本 skill 只负责生成 `.bdx` / `.mcstructure` / `.schematic` / fill 清单；导入由使用方负责，导入失败不计入 skill 缺陷。
+- `command-lookup` 依赖本地可选的 CHelper 快照；缺失时改查 `references/command-syntax.json` 或 `scripts/command_syntax.py`，不要从不可信来源补文件。
 - BDX 命令方块桥已文件回读 99/99；文件格式、命令文本、条件位、红石位已核对。
 - 本 skill 后半的建筑/BDX 章节保留；命令系统优先 0.0。
 

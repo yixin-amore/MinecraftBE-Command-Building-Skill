@@ -1,8 +1,9 @@
 {
   "name": "mcbe-command-blocks",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Minecraft Bedrock command/building plus technical engineering toolchain (mct/ and mct/pv): command parsing/simulation, mcstructure/BDX, NXS/FMBE, evidence and failure diagnostics.",
   "self_contained": true,
+  "optional_data_policy": "source_records[].optional_payload_files lists local-only files that are not redistributed with this package. Their hashes are verified when the files are present; when absent, dependent tools report missing local data instead of treating the package as damaged.",
   "examples_policy": "No deployable gameplay examples are included. UI/audio may contain concrete design examples; other contents may include generic protocol excerpts, research evidence, tool-schema templates and validation contracts, none presented as a complete gameplay implementation.",
   "excluded_topics": [],
   "tools": {
@@ -28,7 +29,8 @@
       "id": "chelper-syntax-snapshot",
       "kind": "third-party reference snapshot",
       "provenance_file": "assets/syntax/provenance.json",
-      "payload_files": [
+      "payload_files": [],
+      "optional_payload_files": [
         "assets/syntax/chelper-snapshot.json.gz"
       ],
       "sha256_files": {
@@ -507,7 +509,7 @@
         "tools/mc-command-sim/tests/mctool.test.ts"
       ],
       "sha256_files": {
-        "assets/tool-catalog.json": "1a36756eb26ee2b7823b7398b9f35ed541cfcc80bb9c13ce614248d40563c71e",
+        "assets/tool-catalog.json": "6dac307884da82b4eb401330aa21a5a1dfad58fb9cbdeb0095617a604d575b9e",
         "references/full-toolkit.md": "9948addef095b375ebf1f4a7196067bd005d2b14126da45356a4ba5a21284f58",
         "references/nxs-research-evidence-schema.md": "173f4e966ef494ff5efcc36ddfba3607903cbd6399a00ea6e68f18418f2ac957",
         "references/structure-graph.md": "a3866e38ab34789950b0805984878e3f83a212c70485fad98e2682814ac9f505",
@@ -515,11 +517,11 @@
         "scripts/build_molang_catalog.py": "c8adac77a1fc4555f84c86416505ac8d4fd97e0a70f9e23e7bc75e6f1534f929",
         "scripts/build_structure.py": "e346ba0ebfd9042cf333b7aee4b6f8d6519ce586d356242cfbc96721abd8eed8",
         "scripts/command_audit.py": "c47b4fc3e254eea98f6056b11a41ca55912a7d74a4136a90463a6ef7c1b449a8",
-        "scripts/command_lookup.py": "0d21d227bc386cff6ff96a6f890f44f945f069a711799b8967c777c1bb8cd8e7",
+        "scripts/command_lookup.py": "e0f3fd31ac8926342e66c8a00413e8a8a0bdad59b19c1653c4648395cd3c7936",
         "scripts/extract_ex_prelude.py": "48ade8491be25074b3bac0060dbf978cbdbff191ea029d45d313abc78460e2ef",
         "scripts/fmbe_geometry.py": "2e0e47ee11b12f7360255baa8da7003e22ea5f952702c439121a76d03ed76593",
         "scripts/knowledge_query.py": "64277bd25cfbaf308062598b18591d6422e7db3ac54274f930adab870e1eb89b",
-        "scripts/mct.py": "6291d90fa616c21fd6f15c59882ae236abb7e5d450450146aef57a2643e58c3e",
+        "scripts/mct.py": "ee91f62e685f7e9731f83e2c0b3dce02deabf7057ee829ff057b69965d800452",
         "scripts/molang_query.py": "330e44c71b4037d585e64032d419702f7318423d485719570f7a45958609d0d5",
         "scripts/molang_semantics.py": "257465b205bd8bf27007eb539ea96994a59afbb7f6eb7cf0c133a804de767e37",
         "scripts/nxs_geometry.py": "d0e3f9764d8483e16505f12b31d6999c721a791da87110cea35c9026c881d669",
@@ -527,7 +529,7 @@
         "scripts/nxs_video/geometry_check.py": "40cc712c887dbd26257cc3900535752c3c4ff3ff52f07bff08643faf00b34e35",
         "scripts/nxs_video/noise_math.py": "9112e28897fa1a2fa6d421515e3f021b65dc4e168a3e782d6ba665c062f63800",
         "scripts/nxs_video/verify_geometry_invariants.py": "597f92b2123bdb144e8ee6bc943c039ab6151c09e80ec1e97c98666769134049",
-        "scripts/skill_selfcheck.py": "f894d839f46487581e0408f46b83f42d032d01e961e95dd2f2cb98787e500549",
+        "scripts/skill_selfcheck.py": "95c86047761e389464dc0342f989739b14c022b125a0aa06f9bcffefc611bba9",
         "scripts/structure_graph.py": "c833c1df68defa0c79b64e8e48151da9c706b22db4aba8712e52435b0e0fe767",
         "scripts/structure_io.py": "77460aa379c8aec6ab23256724d43dbb26d060fe0fe9ba19d166dee4731993c4",
         "scripts/test_build_structure_layers.py": "10dc607ccd3fca93f393041577895ce3ed995e51539ccae0832ba28f9cb489f1",
@@ -537,7 +539,7 @@
         "scripts/test_molang_catalog.py": "b113f0e49567bf84d8dfc9dae247ffe10f9c48c794bae56bb5c2aa02363d16b3",
         "scripts/test_molang_query.py": "d9eddb0e8d59b41bee782902714f3982c53877daa5f984caf120d2a675188dbe",
         "scripts/test_molang_semantics.py": "d8ad0d6ae5d5333154ae7cd7e7683fb80d043e8b340eb9977d853719f6cacb2d",
-        "scripts/test_skill_selfcheck.py": "d9177a0a64a69a2e561863b421a257a2a5d84b837e77228624e4c6156acd765e",
+        "scripts/test_skill_selfcheck.py": "23e9f3700276768c2e035c685ed6a2da964cf209ca81e2c863829e742453cbb7",
         "scripts/test_structure_graph.py": "4a7638012f383dd05939db511a3aa30ade16db6568a97ee9b491118c4ef9ff3e",
         "scripts/test_verify_toolkit.py": "48e109136261850798ded2f6ec56736988d4d95521ba402db35d46af44921979",
         "scripts/ui_audio.py": "a4845c2b25306d1371ad153c6e254544b6e4e4b6c72743c31660246f97cae770",

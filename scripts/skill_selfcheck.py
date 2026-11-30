@@ -143,11 +143,24 @@ def check(root: Path) -> dict[str, Any]:
                 elif any(not isinstance(rel, str) or not rel for rel in paths):
                     issue("source_payload_path", f"{source_id or '<unknown>'}: payload paths must be non-empty strings")
                     paths = [rel for rel in paths if isinstance(rel, str) and rel]
+                optional_paths = record.get("optional_payload_files", [])
+                if not isinstance(optional_paths, list):
+                    issue("source_optional_files", f"{source_id or '<unknown>'}: optional_payload_files must be an array")
+                    optional_paths = []
+                elif any(not isinstance(rel, str) or not rel for rel in optional_paths):
+                    issue("source_optional_files", f"{source_id or '<unknown>'}: optional paths must be non-empty strings")
+                    optional_paths = [rel for rel in optional_paths if isinstance(rel, str) and rel]
+                overlap = set(paths) & set(optional_paths)
+                for rel in sorted(overlap):
+                    checks += 1
+                    issue("source_optional_overlap", f"{source_id or '<unknown>'}: path listed as both payload and optional: {rel}")
+                optional_paths = [rel for rel in optional_paths if rel not in overlap]
                 payload_paths = list(paths)
+                required_paths = list(paths)
                 provenance = record.get("provenance_file")
                 if provenance:
-                    paths = [*paths, provenance]
-                for rel in paths:
+                    required_paths = [*required_paths, provenance]
+                for rel in required_paths:
                     if not isinstance(rel, str):
                         issue("source_payload_path", f"{source_id or '<unknown>'}: paths must be strings")
                         continue
@@ -166,11 +179,19 @@ def check(root: Path) -> dict[str, Any]:
                 if not isinstance(hashes, dict):
                     issue("source_hashes", f"{source_id or '<unknown>'}: sha256_files must be an object")
                     continue
-                payload_set = set(payload_paths)
-                missing_hashes = payload_set - set(hashes)
+                present_optional = [
+                    rel for rel in optional_paths
+                    if inside((root / rel).resolve(), root) and (root / rel).resolve().is_file()
+                ]
+                payload_set = set(payload_paths) | set(optional_paths)
+                missing_hashes = set(payload_paths) - set(hashes)
                 for rel in sorted(missing_hashes):
                     checks += 1
                     issue("source_hash_missing", f"{source_id or '<unknown>'}: payload has no registered SHA-256: {rel}")
+                missing_optional_hashes = set(present_optional) - set(hashes)
+                for rel in sorted(missing_optional_hashes):
+                    checks += 1
+                    issue("source_hash_missing", f"{source_id or '<unknown>'}: present optional payload has no registered SHA-256: {rel}")
                 for rel, expected in hashes.items():
                     checks += 1
                     if not isinstance(rel, str) or rel not in payload_set:
@@ -181,6 +202,8 @@ def check(root: Path) -> dict[str, Any]:
                         continue
                     target = (root / rel).resolve()
                     if not inside(target, root) or not target.is_file():
+                        if rel in optional_paths:
+                            continue
                         issue("source_hash_path", f"{source_id or '<unknown>'}: missing or external hash file {rel}")
                         continue
                     actual = hashlib.sha256(target.read_bytes()).hexdigest()

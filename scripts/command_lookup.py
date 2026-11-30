@@ -12,6 +12,13 @@ DATA = Path(__file__).resolve().parents[1] / "assets" / "syntax" / "chelper-snap
 
 
 def load() -> dict:
+    if not DATA.is_file():
+        raise ValueError(
+            "local-only CHelper syntax snapshot is absent: "
+            f"{DATA.relative_to(DATA.parents[2]).as_posix()}. It is optional local data and is not "
+            "redistributed with this package; see assets/README.md and manifest "
+            "source_records[chelper-syntax-snapshot].optional_payload_files."
+        )
     with gzip.open(DATA, "rt", encoding="utf-8") as stream:
         return json.load(stream)
 

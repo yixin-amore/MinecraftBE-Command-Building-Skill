@@ -1,0 +1,13 @@
+Collecting brotli==1.1.0
+  Downloading Brotli-1.1.0-cp312-cp312-win_amd64.whl.metadata (5.6 kB)
+Collecting openpyxl==3.1.5
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting et-xmlfile==2.0.0
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Downloading Brotli-1.1.0-cp312-cp312-win_amd64.whl (357 kB)
+Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Saved .\mctskill\dependencies\wheels\Brotli-1.1.0-cp312-cp312-win_amd64.whl
+Saved .\mctskill\dependencies\wheels\openpyxl-3.1.5-py2.py3-none-any.whl
+Saved .\mctskill\dependencies\wheels\et_xmlfile-2.0.0-py3-none-any.whl
+Successfully downloaded brotli openpyxl et-xmlfile

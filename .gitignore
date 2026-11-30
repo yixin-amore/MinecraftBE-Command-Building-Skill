@@ -2,9 +2,11 @@ __pycache__/
 *.pyc
 .DS_Store
 *.log
+!dependencies/download.log
 # local-only derived syntax / collaborator raw material
-syntax/
+/syntax/
 references/22-syntax-foundation.md
+assets/syntax/chelper-snapshot.json.gz
 references/legacy-corpus/
 scripts/extract_syntax.py
 scripts/syntax_guard.py

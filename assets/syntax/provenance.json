@@ -1,0 +1,19 @@
+{
+  "source": "https://www.yanceymc.cn/chelper/",
+  "snapshot_date": "2026-11-13T14:02:35.926Z",
+  "origin": "user-supplied mctskill.v2.4.0.zip / mctskill/tools/chelper/parsers/命令解析器.json",
+  "source_sha256": "e6e84877324315f65be1b889ee213c3b3012ee2d5730f8cf5f9a06d2e402a459",
+  "packaged_sha256": "3f4065a18518f2bd7588f924b4b028b68fa2430877559ae6105bd74e951022ee",
+  "transformation": "lossless gzip, no content modification",
+  "status": "third-party syntax snapshot, not an official game runtime",
+  "license_status": "The source record does not specify a redistribution license; snapshot was supplied in the user's skill archive.",
+  "redistribution_note": "Preserve attribution and verify applicable source terms before public redistribution.",
+  "versions": [
+    "release-vanilla-1.26.52.3-CReeQICo.cpack",
+    "release-experiment-1.26.52.3-Dgv8K5Ih.cpack",
+    "beta-vanilla-1.26.60.29-CwQDP6FE.cpack",
+    "beta-experiment-1.26.60.29-uENUE5sD.cpack",
+    "netease-vanilla-1.21.50.07-Bk2sRATg.cpack",
+    "netease-experiment-1.21.50.07-Ppk7V23d.cpack"
+  ]
+}

@@ -11,10 +11,10 @@
     {
       "id": "command-lookup", "title": "命令语法资料查询", "runtime": "python",
       "path": "scripts/command_lookup.py", "args": [],
-      "files": ["assets/syntax/chelper-snapshot.json.gz"], "dependencies": [],
+      "files": [], "optional_files": ["assets/syntax/chelper-snapshot.json.gz"], "dependencies": [],
       "keywords": ["command", "syntax", "CHelper", "命令", "语法", "版本", "查询"],
       "evidence": ["SRC"], "summary": "按命令名与版本前缀查询随包 CHelper 语法快照。",
-      "scope": "Reference lookup only; does not parse a complete command or validate a target game.",
+      "scope": "Reference lookup only; does not parse a complete command or validate a target game. The CHelper snapshot is local-only optional data; without it this tool reports missing local data.",
       "usage": "--versions"
     },
     {

@@ -76,7 +76,7 @@ def load_catalog(root: Path | None = None) -> dict[str, Any]:
                 raise CatalogError(f"{identifier}: {key} must be nonempty text")
         if not isinstance(tool.get("usage"), str):
             raise CatalogError(f"{identifier}: usage must be text (empty for no arguments)")
-        for key in ("args", "files", "dependencies", "keywords", "evidence"):
+        for key in ("args", "files", "optional_files", "dependencies", "keywords", "evidence"):
             values = tool.get(key, [])
             if not isinstance(values, list) or any(not isinstance(v, str) or "\0" in v for v in values):
                 raise CatalogError(f"{identifier}: {key} must be strings without NUL")
@@ -86,6 +86,8 @@ def load_catalog(root: Path | None = None) -> dict[str, Any]:
             raise CatalogError(f"{identifier}: optional must be boolean")
         package_path(root, tool.get("path"))
         for relative in tool.get("files", []):
+            package_path(root, relative)
+        for relative in tool.get("optional_files", []):
             package_path(root, relative)
         for module in tool.get("dependencies", []):
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", module):
@@ -138,7 +140,9 @@ def doctor(catalog: dict[str, Any], root: Path | None = None,
     damaged_required_files = False
     for tool in catalog["tools"]:
         files = [tool["path"], *tool.get("files", [])]
+        optional_files = list(dict.fromkeys(tool.get("optional_files", [])))
         missing = [path for path in dict.fromkeys(files) if not package_path(root, path).is_file()]
+        missing_optional = [path for path in optional_files if not package_path(root, path).is_file()]
         missing_dependencies = [module for module in tool.get("dependencies", []) if not dependency_info[module]]
         runtime_availability = {"python": python_ok, "node": node_info["available"]}
         required_runtimes = {tool["runtime"], *tool.get("requires_runtimes", [])}
@@ -147,9 +151,11 @@ def doctor(catalog: dict[str, Any], root: Path | None = None,
         if missing and not tool.get("optional", False):
             damaged_required_files = True
         status = ("missing_files" if missing else "missing_runtime" if not runtime_ok
-                  else "missing_optional_dependency" if missing_dependencies else "ready")
+                  else "missing_optional_dependency" if missing_dependencies
+                  else "missing_optional_data" if missing_optional else "ready")
         tools.append({"id": tool["id"], "status": status, "optional_tool": tool.get("optional", False),
-                      "missing_files": missing, "missing_dependencies": missing_dependencies,
+                      "missing_files": missing, "missing_optional_files": missing_optional,
+                      "missing_dependencies": missing_dependencies,
                       "missing_runtimes": missing_runtimes, "runtime_available": runtime_ok,
                       "evidence": tool["evidence"]})
     return {
@@ -163,6 +169,7 @@ def doctor(catalog: dict[str, Any], root: Path | None = None,
         "tools": tools,
         "notes": ["Read-only inspection; nothing is installed, downloaded or changed.",
                   "Missing Node or optional Python dependencies affect only their listed tools; other tools remain usable.",
+                  "Optional local data (catalog optional_files) is not redistributed; its absence degrades only the listed tool and is not package damage.",
                   "ok describes Python and required package files; inspect each tool's status for readiness.",
                   BOUNDARY],
     }
@@ -256,6 +263,8 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"Optional {dependency['module']}: {'present' if dependency['available'] else 'missing'}; used by {', '.join(dependency['required_by'])}")
                 for tool in report["tools"]:
                     details = tool["missing_files"] + tool["missing_dependencies"] + tool["missing_runtimes"]
+                    if tool["missing_optional_files"]:
+                        details = details + [f"optional local data: {', '.join(tool['missing_optional_files'])}"]
                     print(f"{tool['id']}: {tool['status']}" + (f" ({', '.join(details)})" if details else ""))
                 print("\n".join(report["notes"]))
             return 0 if report["ok"] else 1
