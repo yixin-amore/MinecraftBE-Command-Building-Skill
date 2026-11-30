@@ -1,0 +1,2 @@
+# This binary wheel only supports CPython 3.12 on Windows AMD64.
+Brotli==1.1.0 --hash=sha256:906bc3a79de8c4ae5b86d3d75a8b77e44404b0f4261714306e3ad248d8ab0951

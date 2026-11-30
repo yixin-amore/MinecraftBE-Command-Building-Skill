@@ -1,0 +1,397 @@
+{
+  "schema": "mctskill.branch-chain-video-evidence.v1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "scope": "Attributed fixed-interval visual research and author statements; no game validation or deployable gameplay.",
+  "archive_label_boundary": "Observation source values beginning public/ identify non-bundled research archives, not package paths or runtime dependencies; quoted text and public URLs are included here.",
+  "fact_levels": {
+    "OBS": "visible sampled content",
+    "QUOTE": "author statement, not independently certified",
+    "INFERRED": "interpretation, not a direct runtime fact",
+    "SRC/SIM": "bundled fixed source and local probes",
+    "GAME": "not run"
+  },
+  "videos": [
+    {
+      "bvid": "BV1CY411D7DT",
+      "url": "https://www.bilibili.com/video/BV1CY411D7DT/",
+      "title": "[我的世界]干货!无延迟、少CB、同刻多线程---分支链<指令>",
+      "author": "MC_Robert",
+      "publication_date": "2023-01-25T14:53:41+08:00",
+      "description_quote": "分支链主要运用“条件制约”，完美替代红石中继器、断链式CB组且最多支持同刻4线程\n本视频游戏素材取于Minecraft基岩版1.19.50版,其它版本的表现未知",
+      "source_metadata": {
+        "width": 640,
+        "height": 360,
+        "rate": "30",
+        "duration_seconds": 157.430431,
+        "audio_streams": 1
+      },
+      "media_sha256": "a10ab01ab844a8b71bad99700cea508d8b4b59b5e021ae9eca4a55067d65eb92",
+      "media_distribution": "Local research only; media and frames not included in this Skill.",
+      "review_scope": {
+        "sample_interval_seconds": 1,
+        "sample_count": 158,
+        "sampled_full_duration_review": true,
+        "continuous_full_video_review": false,
+        "every_decoded_frame_manually_reviewed": false,
+        "audio_reviewed": false,
+        "subtitle_boundary": {
+          "need_login_subtitle": true,
+          "subtitles_returned": [],
+          "evidence_boundary": "An empty anonymous response does not establish that no subtitles exist."
+        }
+      },
+      "observations": [
+        {
+          "id": "Q_CONDITIONAL",
+          "level": "QUOTE",
+          "text": "条件制约的命令方块的执行条件：该类型的命令方块（无条件制约）的基本执行条件 + 其后的命令方块处于成功执行状态",
+          "boundary": "保留原片“其后”的措辞，未将它自动改写为激活前驱；该条件语义未由本记录独立实机验证。",
+          "anchor_pts_seconds": [
+            24.013
+          ]
+        },
+        {
+          "id": "Q_SUCCESS_RETENTION",
+          "level": "QUOTE",
+          "text": "命令方块成功执行一遍命令后，会一直保持“执行成功”状态，直到该命令方块被刷新",
+          "boundary": "原片说明；刷新操作、失败更新、卸载重载和跨版本表现未验证。",
+          "anchor_pts_seconds": [
+            34.013
+          ]
+        },
+        {
+          "id": "O_LAYOUT",
+          "level": "OBS",
+          "text": "平面示意图中央绿色连锁型主干箭头在画面中朝上，底部橙色入口朝上。两侧紧邻紫色重复型支链头，箭头各朝外；外侧续接向外的绿色连锁型方块。",
+          "boundary": "屏幕方向，不是世界方位；没有读出精确NBT、每块命令或全部GUI配置。",
+          "approximate_inherited_range_seconds": [
+            72,
+            84
+          ],
+          "anchor_pts_seconds": [
+            72.013
+          ]
+        },
+        {
+          "id": "O_SCORE_INCREMENT",
+          "level": "OBS",
+          "text": "命令编辑框可读 scoreboard players add @p a 1",
+          "command": "scoreboard players add @p a 1",
+          "boundary": "只确认该示例命令；不推广为所有支链业务。",
+          "approximate_inherited_range_seconds": [
+            87,
+            88
+          ],
+          "anchor_pts_seconds": [
+            87.013
+          ]
+        },
+        {
+          "id": "O_FAST_COMPARISON",
+          "level": "OBS",
+          "text": "对比段叠字为“2倍速播放 / 注意右侧记分项分数变化”。",
+          "boundary": "未逐帧计分，未将显示分数换算为TPS、MSPT或CPU；片段范围承接前阶段采样审阅。",
+          "approximate_inherited_range_seconds": [
+            99,
+            112
+          ],
+          "anchor_pts_seconds": [
+            99.013,
+            108.013,
+            112.013,
+            113.013
+          ]
+        },
+        {
+          "id": "O_SETBLOCK_CONTRAST",
+          "level": "OBS",
+          "text": "GUI显示脉冲、无条件；命令输入换行显示 setblock ~ ~ ~-1 chain_command_block 2。",
+          "command": "setblock ~ ~ ~-1 chain_command_block 2",
+          "boundary": "此命令属于对照段，不能单凭此帧认定为分支链核心。",
+          "anchor_pts_seconds": [
+            99.013
+          ]
+        },
+        {
+          "id": "O_BRANCH_LABEL",
+          "level": "OBS",
+          "text": "场景可见“分支链”标牌，橙色入口与紫色重复型方块相邻。",
+          "boundary": "单帧不能测出同刻先后、延迟或所有设置。",
+          "anchor_pts_seconds": [
+            108.013
+          ]
+        },
+        {
+          "id": "O_REDSTONE_AIR",
+          "level": "OBS",
+          "text": "聊天记录可辨 setblock -62 -60 -29 redstone_block 与 setblock -62 -60 -29 air，右侧有目标a的记分栏。",
+          "commands": [
+            "setblock -62 -60 -29 redstone_block",
+            "setblock -62 -60 -29 air"
+          ],
+          "boundary": "证明演示用红石/空气切换；不证明核心门控必须自改方块。",
+          "anchor_pts_seconds": [
+            112.013
+          ]
+        },
+        {
+          "id": "O_REPEAT_CONDITIONAL",
+          "level": "OBS",
+          "text": "GUI可见方块类型“重复”、条件“有条件的”。",
+          "visible_settings": {
+            "conditional": true,
+            "block_type": "repeat"
+          },
+          "boundary": "红石模式、延迟和首刻执行等未完整显示。",
+          "anchor_pts_seconds": [
+            113.013
+          ]
+        },
+        {
+          "id": "O_IMPULSE_UNCONDITIONAL",
+          "level": "OBS",
+          "text": "紧接的对照GUI可见方块类型“脉冲”、条件“无条件”。",
+          "visible_settings": {
+            "conditional": false,
+            "block_type": "impulse"
+          },
+          "boundary": "与前帧设置分别记录，不拼接为同一方块的完整配置。",
+          "anchor_pts_seconds": [
+            114.013
+          ]
+        },
+        {
+          "id": "Q_NO_OBVIOUS_DELAY",
+          "level": "QUOTE",
+          "text": "通过实验现象我们可以发现，分支链跟断链一样，并没有明显的延迟。",
+          "boundary": "作者字卡主张；本项目未测0tick延迟、墙钟延迟或跨入口顺序。",
+          "anchor_pts_seconds": [
+            146.013,
+            157.013
+          ]
+        },
+        {
+          "id": "Q_MULTIPLE_BRANCHES",
+          "level": "QUOTE",
+          "text": "而且分支链可以在外接多个支链实现同刻多线程操作，这是断链没有的优点",
+          "boundary": "作者所称“线程”不等于已证明的CPU并行线程、原子性或无竞争。",
+          "anchor_pts_seconds": [
+            146.013,
+            157.013
+          ]
+        },
+        {
+          "id": "Q_NO_BREAK_PLACE",
+          "level": "QUOTE",
+          "text": "而且分支链也免去了摆放和打掉命令方块等冗杂操作",
+          "boundary": "作者对本方案的比较说法；未据此认定所有周边启动和对照操作都无方块写入。",
+          "anchor_pts_seconds": [
+            146.013,
+            157.013
+          ]
+        },
+        {
+          "id": "Q_ZERO_COST",
+          "level": "QUOTE",
+          "text": "在分支链中，如果主干链上的某连锁型命令方块没有执行成功，那么他所外接的支链也不会去执行（处于静态），这样就不会消耗服务器算力",
+          "boundary": "零服务器算力只保留为字卡主张；入口调度、条件检查与状态读取开销没有测量。",
+          "approximate_inherited_card_range_seconds": [
+            115,
+            157
+          ],
+          "exact_transition_boundary_verified": false,
+          "anchor_pts_seconds": [
+            146.013,
+            157.013
+          ]
+        },
+        {
+          "id": "Q_DESCRIPTION",
+          "level": "QUOTE",
+          "source": "public/bv2023-view-current.json:data.desc",
+          "text": "分支链主要运用“条件制约”，完美替代红石中继器、断链式CB组且最多支持同刻4线程",
+          "boundary": "四线程是作者描述，不是普遍分支数上限或CPU线程数量的证明。",
+          "source_kind": "research_archive_label",
+          "source_bundled": false
+        },
+        {
+          "id": "Q_VERSION",
+          "level": "QUOTE",
+          "source": "public/bv2023-view-current.json:data.desc",
+          "text": "本视频游戏素材取于Minecraft基岩版1.19.50版,其它版本的表现未知",
+          "boundary": "没有目标游戏与跨版本复测。",
+          "source_kind": "research_archive_label",
+          "source_bundled": false
+        }
+      ],
+      "interpretation": "Conditional repeating side-entry is the evidence-supported interpretation; runtime sensing/timing is not a target-game result.",
+      "unverified": [
+        "Exact full command settings",
+        "Cross-version timing and state refresh",
+        "Tail traversal and scheduler cost",
+        "Performance and multiplayer behavior"
+      ]
+    },
+    {
+      "bvid": "BV1rchW6UExU",
+      "url": "https://www.bilibili.com/video/BV1rchW6UExU/",
+      "title": "适用于任何指令区的优化方案教学：分支链！",
+      "author": "DawnFollower",
+      "publication_date": "2026-09-23T02:49:51+08:00",
+      "description_quote": "很早以前就应用的技术了，如今打算公开，如果有更早的出处可以指出。",
+      "source_metadata": {
+        "width": 1280,
+        "height": 576,
+        "rate": "29992000/999733",
+        "duration_seconds": 124.966625,
+        "audio_streams": 1
+      },
+      "media_sha256": "e268132b86667ec76a8aced7a3babafc8bc6fabcc7d5c27c96e09b343f1c0fa5",
+      "media_distribution": "Local research only; media and frames not included in this Skill.",
+      "review_scope": {
+        "sample_interval_seconds": 1,
+        "sample_count": 125,
+        "sampled_full_duration_review": true,
+        "continuous_full_video_review": false,
+        "every_decoded_frame_manually_reviewed": false,
+        "audio_reviewed": false,
+        "subtitle_boundary": {
+          "need_login_subtitle": false,
+          "subtitles_returned": [],
+          "evidence_boundary": "An empty anonymous response does not establish that no subtitles exist."
+        }
+      },
+      "observations": [
+        {
+          "id": "V26_01",
+          "start_seconds": 0,
+          "end_seconds": 2,
+          "level": "OBS",
+          "text": "标题与大型命令区背景。",
+          "boundary": "没有性能计数或入口总数。"
+        },
+        {
+          "id": "V26_02",
+          "start_seconds": 3,
+          "end_seconds": 5,
+          "level": "QUOTE",
+          "text": "在主链侧通过断链连接主链，而后回归主链的命令链我们称之为分支链",
+          "boundary": "定义及图示，没有完整核心命令。"
+        },
+        {
+          "id": "V26_03",
+          "start_seconds": 6,
+          "end_seconds": 8,
+          "level": "QUOTE",
+          "text": "以给僵尸和尸壳随机分配铁甲/金甲说明优点。",
+          "boundary": "没有随机分布或调用次数验证。"
+        },
+        {
+          "id": "V26_04",
+          "start_seconds": 9,
+          "end_seconds": 15,
+          "level": "OBS/QUOTE",
+          "text": "断链—需要2条链实现命题；展示检测/分配相关标签和两条地面链。",
+          "boundary": "作者的特定布局，不是所有断链必须两条。"
+        },
+        {
+          "id": "V26_05",
+          "start_seconds": 16,
+          "end_seconds": 24,
+          "level": "OBS",
+          "text": "围栏实体显示不同护甲。",
+          "boundary": "不能由外观推断随机、重复触发或多人语义。"
+        },
+        {
+          "id": "V26_06",
+          "start_seconds": 25,
+          "end_seconds": 35,
+          "level": "OBS/QUOTE",
+          "text": "分支链—仅需一条链实现命题；分支拐角、尸壳随机分数、检测僵尸触发分支、分支拐角复原等标签。",
+          "boundary": "没有可靠命令GUI转录；027写尸壳随机分数，不是主链随机数。"
+        },
+        {
+          "id": "V26_07",
+          "start_seconds": 36,
+          "end_seconds": 41,
+          "level": "OBS",
+          "text": "从墙式链转向围栏，展示不同护甲实体。",
+          "boundary": "没有计时或压力测试。"
+        },
+        {
+          "id": "V26_08",
+          "start_seconds": 42,
+          "end_seconds": 45,
+          "level": "QUOTE",
+          "text": "可以发现分支链可以将大量断链连在一起，仅需一条循环链实现功能",
+          "boundary": "作者架构主张，不是本轮测量。"
+        },
+        {
+          "id": "V26_09",
+          "start_seconds": 46,
+          "end_seconds": 47,
+          "level": "QUOTE",
+          "text": "提出用整合功能将大型命令组以一条链完成。",
+          "boundary": "总预算与辅助入口未给出。"
+        },
+        {
+          "id": "V26_10",
+          "start_seconds": 48,
+          "end_seconds": 52,
+          "level": "OBS/QUOTE",
+          "text": "大型命令区环绕展示；融世界于一链，铸一链为世界。",
+          "boundary": "外观不能确认调度与运行负载。"
+        },
+        {
+          "id": "V26_11",
+          "start_seconds": 53,
+          "end_seconds": 120,
+          "level": "OBS",
+          "text": "PVP武器/技能效果与状态显示的连续采样段。",
+          "boundary": "没有观察到可可靠抄录的分支链核心命令；非连续逐帧观看。"
+        },
+        {
+          "id": "V26_12",
+          "start_seconds": 121,
+          "end_seconds": 123,
+          "level": "QUOTE",
+          "text": "以上内容均是使用分支链优化制作的RPG服务器内容",
+          "boundary": "作者归因，不能替代A/B性能测试。"
+        },
+        {
+          "id": "V26_13",
+          "start_seconds": 124,
+          "end_seconds": 124,
+          "level": "OBS",
+          "text": "结束作品标识。",
+          "boundary": "没有听取音轨。"
+        }
+      ],
+      "interpretation": "Branch connection and return to a shared spine, inferred from definition and trigger/reset labels; exact commands remain unrecovered.",
+      "unverified": [
+        "Exact full command settings",
+        "Cross-version timing and state refresh",
+        "Tail traversal and scheduler cost",
+        "Performance and multiplayer behavior"
+      ]
+    }
+  ],
+  "source_documents": [
+    {
+      "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/commandblocks?view=minecraft-bedrock-stable",
+      "boundary": "General modes/conditional/delay documentation does not settle failed conditional repeat tail activation or side-sensing timing."
+    },
+    {
+      "url": "https://github.com/MicrosoftDocs/minecraft-creator/blob/main/creator/Documents/CommandBlocks.md",
+      "local_research_sha256": "f31ffbb470952922cb35fd160d568604c28b6d77ec78ae00fc3868dc9ed2cf26"
+    }
+  ],
+  "related_bundled_evidence": "assets/branch-chain-scheduler-evidence.json",
+  "game_tests": {
+    "status": "not-run",
+    "performance_measured": false,
+    "original_video_commands_fully_recovered": false
+  },
+  "redistribution": "Attribution, limited quotations and observation summaries only. Original video ownership or redistribution license is not asserted."
+}

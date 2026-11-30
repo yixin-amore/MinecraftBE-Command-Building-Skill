@@ -1,0 +1,1434 @@
+{
+  "schema": "mct.upstream-source-map.v1",
+  "upstream": "https://github.com/guantou-guantou/Minecraft-Command-Simulator",
+  "revision": "7addd9eeb4429d0910d832f69d4b28aa3712022d",
+  "source_checkout": "research/memory-stream-gun-2/parser/source",
+  "license": "MIT",
+  "license_path": "tools/mc-command-sim/vendor/LICENSE",
+  "source_file_count": 155,
+  "source_bytes": 1338097,
+  "newly_copied_file_count": 21,
+  "newly_copied_bytes": 563994,
+  "path_mapping": {
+    "README.md": "UPSTREAM-README.source.txt",
+    "AGENTS.md": "AGENTS.source.txt"
+  },
+  "files": [
+    {
+      "upstream_path": ".gitignore",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/.gitignore",
+      "package_path": "tools/mc-command-sim/vendor/.gitignore",
+      "bytes": 61,
+      "sha256": "f4c2784f480c70db37bc526a8174a96200a0e200022f758caab12625cffcce7b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "AGENTS.md",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/AGENTS.md",
+      "package_path": "tools/mc-command-sim/vendor/AGENTS.source.txt",
+      "bytes": 5565,
+      "sha256": "ef8e8a51d344e9b0c58cd55bb9e4c49e5dd769738e6e409ee1fba83f8ec7a42e",
+      "content_unchanged": true,
+      "path_renamed": true
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/LICENSE",
+      "package_path": "tools/mc-command-sim/vendor/LICENSE",
+      "bytes": 1093,
+      "sha256": "72b4c0555d6bd963ee5fb497f04639f432426a351d6d9be394ab1e89945e98e9",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "README.md",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/README.md",
+      "package_path": "tools/mc-command-sim/vendor/UPSTREAM-README.source.txt",
+      "bytes": 3417,
+      "sha256": "10ce03bf0481de066cf7958e45c4396990fa572f95128d7bb69feae57dfb0bcd",
+      "content_unchanged": true,
+      "path_renamed": true
+    },
+    {
+      "upstream_path": "build/icon.ico",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/build/icon.ico",
+      "package_path": "tools/mc-command-sim/vendor/build/icon.ico",
+      "bytes": 29487,
+      "sha256": "be6ccb458f5caf979111f62c2ea9680138054d7d55252c757ebe9b89e9437dbc",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/icon-256.png",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/icon-256.png",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/icon-256.png",
+      "bytes": 14767,
+      "sha256": "05823616d384696e39dffd37e7dd8f38eed7e4ddaa4a9ff50e2086eea02f64be",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/icon-32.png",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/icon-32.png",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/icon-32.png",
+      "bytes": 1516,
+      "sha256": "e13087d650180e1e2b6d699defd2e614da8d882951b2c9d446b25d1c9ef68f2b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/icon-command-block.svg",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/icon-command-block.svg",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/icon-command-block.svg",
+      "bytes": 978,
+      "sha256": "de4a6ce2ab1d63b8d52e85e08820dcde0347d138a7c6af4790c32bd87488528a",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/icon-prompt.svg",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/icon-prompt.svg",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/icon-prompt.svg",
+      "bytes": 665,
+      "sha256": "d1081dd7b07a2cee4e32c2c0c512b97262526125e60adcd0d678cf712981a3d7",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/preview.html",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/preview.html",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/preview.html",
+      "bytes": 1866,
+      "sha256": "064dd5e7ddcd85a872cde11509bcb8f4a24a471342d8d19430e850c12863129e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "design/icon/preview.png",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/design/icon/preview.png",
+      "package_path": "tools/mc-command-sim/vendor/design/icon/preview.png",
+      "bytes": 198457,
+      "sha256": "6add271ec728698f2beec9c7db27d7eeb4d89c83513861cae00a0ad86f1ec70b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "docs/语法教学.md",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/docs/语法教学.md",
+      "package_path": "tools/mc-command-sim/vendor/docs/语法教学.md",
+      "bytes": 53263,
+      "sha256": "d421263614f003b352041780e56b43ace7bb5b113ce09acacb62ad741bfe4f45",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/i18n.cjs",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/i18n.cjs",
+      "package_path": "tools/mc-command-sim/vendor/electron/i18n.cjs",
+      "bytes": 2038,
+      "sha256": "26ad875a6be8da42a912699d1f2213abb9d4f4c34ee7a5b59cd2e38e2d49896f",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/icon.png",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/icon.png",
+      "package_path": "tools/mc-command-sim/vendor/electron/icon.png",
+      "bytes": 14767,
+      "sha256": "05823616d384696e39dffd37e7dd8f38eed7e4ddaa4a9ff50e2086eea02f64be",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/lib.cjs",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/lib.cjs",
+      "package_path": "tools/mc-command-sim/vendor/electron/lib.cjs",
+      "bytes": 4070,
+      "sha256": "cd446da0a94a53a7e78af388299e104af566f02a65a15f3705358a7a037183d3",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/lib.d.cts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/lib.d.cts",
+      "package_path": "tools/mc-command-sim/vendor/electron/lib.d.cts",
+      "bytes": 361,
+      "sha256": "b7ef175187e9490a792cddc41d97306f14d54e50ff33e2daf2be13828ea91363",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/main.cjs",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/main.cjs",
+      "package_path": "tools/mc-command-sim/vendor/electron/main.cjs",
+      "bytes": 19693,
+      "sha256": "efba399e66935ebf741e3c9de5a27e9dd85e2ceea4eabcd438c5d33fc35c289d",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "electron/preload.cjs",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/electron/preload.cjs",
+      "package_path": "tools/mc-command-sim/vendor/electron/preload.cjs",
+      "bytes": 1589,
+      "sha256": "4e890038cdf88849606275f568fc96914b268b758f20309914bcb76661572d9d",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "examples/demo.mcsim",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/examples/demo.mcsim",
+      "package_path": "tools/mc-command-sim/vendor/examples/demo.mcsim",
+      "bytes": 178,
+      "sha256": "06aca0fed989c4c70b1ab713f5286f54bab5f50efa2277ca635e6acbc04f3d78",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "index.html",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/index.html",
+      "package_path": "tools/mc-command-sim/vendor/index.html",
+      "bytes": 244,
+      "sha256": "5334ed59415aea3829849d50b419dadd511e095f1cf28b1f161597cfa52d1812",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "package-lock.json",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/package-lock.json",
+      "package_path": "tools/mc-command-sim/vendor/package-lock.json",
+      "bytes": 211787,
+      "sha256": "8a398b25b54238fdae7ee191721f982f46d89a6637a90f74b8eb68d419d3e1f6",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "package.json",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/package.json",
+      "package_path": "tools/mc-command-sim/vendor/package.json",
+      "bytes": 2343,
+      "sha256": "0526b44aa9963041b5f832b7938c09de14dc1bf078baa66647c3c844c222afad",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/bdx/bdx.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/bdx/bdx.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/bdx/bdx.ts",
+      "bytes": 14412,
+      "sha256": "6d56df5abdafb63ba417ea0cf2646a907829ab0526109804802eb838ea0db27e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/bdx/entity-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/bdx/entity-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/bdx/entity-commands.ts",
+      "bytes": 8118,
+      "sha256": "c02eb1adc0a21ea86bb5f3d6d7083072a5953dc6f5a8d666902cb0e54f29acc8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/cli.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/cli.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/cli.ts",
+      "bytes": 2927,
+      "sha256": "7ae5e1d98ed85b7a71e71795541978682e48a918c90445e14d4bcb7032153e71",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/convert/to-mcsim.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/convert/to-mcsim.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/convert/to-mcsim.ts",
+      "bytes": 13205,
+      "sha256": "b1c30ea67a1218aa4c7a4d7e0bf846066fed7c67d450b7e00ff06f8226811b85",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/args.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/args.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/args.ts",
+      "bytes": 6260,
+      "sha256": "241e261bcd2b84cf9790eb367322ef06719038bdf22397c3571db91fc2db32e2",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/builtins.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/builtins.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/builtins.ts",
+      "bytes": 2953,
+      "sha256": "8bc5e24eb4290aa493bbf486be37b72c647aa9ef8d51d50488d2f68b329c17d8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/clock.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/clock.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/clock.ts",
+      "bytes": 1272,
+      "sha256": "a5e1067d1037ef53c8fe90013218c08bd28228d4c1d96b0b4869e41618bd3c44",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/commands.ts",
+      "bytes": 15973,
+      "sha256": "6ab799d59582d6a8b4c2e9be30534bfdfa67bf8378c5be3ef877c78ba6adfd75",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/enchant-data.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/enchant-data.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/enchant-data.ts",
+      "bytes": 2877,
+      "sha256": "ad72c08921f597165f3566abceb7a8f564d0bd5cb364dcc74eaf9e552dfeeeeb",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/entity-data.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/entity-data.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/entity-data.ts",
+      "bytes": 2178,
+      "sha256": "025e9c6591f7d560040fc0a424ecb42a520ca37bc678a5bfd60cdaec8b99e460",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/gamerules.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/gamerules.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/gamerules.ts",
+      "bytes": 1417,
+      "sha256": "f8fffcbadc548b09a18a61cb0497dd8bf38d89dec363c89d0b83648deaee9f80",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/geometry.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/geometry.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/geometry.ts",
+      "bytes": 991,
+      "sha256": "d8a68f889051ed8adbea75b98cc71650ae079dc3f8149071ef750372d897da99",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/inventory-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/inventory-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/inventory-commands.ts",
+      "bytes": 7420,
+      "sha256": "2df642d545bbd78acef60ea2e5755a116a37756e9661a72e4b1d801e0a880e49",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/inventory.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/inventory.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/inventory.ts",
+      "bytes": 4700,
+      "sha256": "39b0f229c6c1a5e7f1ddb86094b673318812d9686328502c019a3937d5726c6a",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/known-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/known-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/known-commands.ts",
+      "bytes": 1442,
+      "sha256": "0f4ca8b05f9c42c8800b8d408ccd41abba00ba2c810d1697d11d259277b1918e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/lint.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/lint.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/lint.ts",
+      "bytes": 995,
+      "sha256": "3962a1a43e0877fa15f2afe380ce85ac1abb4fec379f70aa301278f225ed9cb7",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/molang-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/molang-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/molang-commands.ts",
+      "bytes": 5390,
+      "sha256": "5588e63aca8a6430be8f4b7d5a68c34486865ccd2a3e6f3bc5d8fa2f4d9231e2",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/molang.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/molang.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/molang.ts",
+      "bytes": 12846,
+      "sha256": "3a1bbac0f4fcd9b42f18551966acb77580ea7707c69a1b4b0f170e9fdaf3c066",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/player-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/player-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/player-commands.ts",
+      "bytes": 19112,
+      "sha256": "fbb636f6d8091d0ff2f45bf4616612769aec9c66375f7f726dbc23d34e22a902",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/range.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/range.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/range.ts",
+      "bytes": 486,
+      "sha256": "3ff76cec9912f59f0331a8ae5f0dc3b54eee4bb7367da345e59138e2c5e9cac1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/rawtext.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/rawtext.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/rawtext.ts",
+      "bytes": 2404,
+      "sha256": "b64e6a0104ab205de54ed3b647be0122de0f82951da320f5baf3de3dd5572841",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/registry.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/registry.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/registry.ts",
+      "bytes": 734,
+      "sha256": "e0582574419d47ac112eda7629b088d252ace849ebae073cc946c4de7fee9391",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/scene-export.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/scene-export.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/scene-export.ts",
+      "bytes": 8452,
+      "sha256": "6c6e1bb6209605bacb9bcb608d3f9a1e9102cac32efac249281218fc96f8a3c8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/scoreboard.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/scoreboard.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/scoreboard.ts",
+      "bytes": 11228,
+      "sha256": "b1b40c5200c7272876d7673f374bf12dcf1f6530644708c0e4d7ad52abde2113",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/selector.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/selector.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/selector.ts",
+      "bytes": 9507,
+      "sha256": "ec82e02a39d6a346c98bd9dcac4c144340b9f5bd85e14eae601e80bd0ffe1d7b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/simulation.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/simulation.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/simulation.ts",
+      "bytes": 12191,
+      "sha256": "8e4d5c1ee104cffba84be3b421fcd3778dd6722ed90f34a0dac6d07d959ea1c1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/state-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/state-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/state-commands.ts",
+      "bytes": 7334,
+      "sha256": "28952960603e806f1efadab62bee7e66a4ae22ace255c1430e05476877f1f2f4",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/structure.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/structure.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/structure.ts",
+      "bytes": 8353,
+      "sha256": "3d35d8159b11abb7997d05618377cb518a46cb2140b4a2bb86f4593b4f1a438d",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/testrun.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/testrun.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/testrun.ts",
+      "bytes": 4120,
+      "sha256": "21b2bad86af6d639efe22d04c31d735c73b8eff5e64d28fd4ad7cae7b12bbc4c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/types.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/types.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/types.ts",
+      "bytes": 3477,
+      "sha256": "ecb8e0aff48c261bdc32643a2cac807cae4667d3f966ab7599a62a884d2cdad3",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/world-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/world-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/world-commands.ts",
+      "bytes": 9746,
+      "sha256": "2878e5165867e68b6aa90db1d00a40dc57fc76f0689f4368c743a74ecf693c7d",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/world-state-commands.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/world-state-commands.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/world-state-commands.ts",
+      "bytes": 11229,
+      "sha256": "8c80df2002408472b10e234850a69f2df34be2b4cc3eaef1b8305fd66b799543",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/engine/world.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/engine/world.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/engine/world.ts",
+      "bytes": 6708,
+      "sha256": "290bd00afa8971ccce2945469677c3dcc23f216c955795dbe6d106fb40b088ff",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/export.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/export.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/export.ts",
+      "bytes": 1408,
+      "sha256": "f97120da1772994cd289e697494316aaa739def0666d6d27b104041e38969b0b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/cmdlint.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/cmdlint.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/cmdlint.ts",
+      "bytes": 2785,
+      "sha256": "13a4852bc453fd804573bc1f9aa90e66e8d334c6147d9081476838c56045caa1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/complete.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/complete.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/complete.ts",
+      "bytes": 16649,
+      "sha256": "6cae9fdd2a6b9e46b9b692a15e660da85af9febd94e14315a6d76c7801464afd",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/coords.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/coords.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/coords.ts",
+      "bytes": 1684,
+      "sha256": "0b8cd15046a4b699568cc4f0a9104c8f7ba1be00f6de27b5efbba0bd5a9bc135",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/format.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/format.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/format.ts",
+      "bytes": 3753,
+      "sha256": "50869924740836fbded3057f811d6c5fa99cffd308cc700a7dc54a4c037c56d9",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/grammar.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/grammar.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/grammar.ts",
+      "bytes": 16822,
+      "sha256": "0396cba454ac7ba1cea85520ef35d116d1b04df0bd1c2ad19cd3c30c2c0b0653",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/hint.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/hint.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/hint.ts",
+      "bytes": 9436,
+      "sha256": "f876e7a97a0236eb60dabdb39411a4abec5c0aa24cc095f5b8fca823900dbf9b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/ids.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/ids.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/ids.ts",
+      "bytes": 3600,
+      "sha256": "fac3ac826fb84802da4f58ad16351da50c61aa72d59c3e0d385c3a9ec4a7f235",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/items.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/items.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/items.ts",
+      "bytes": 4034,
+      "sha256": "6f75fc566063377981bfc9803dc4748736b71e82544ac1699c825dac8d1410ae",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/lines.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/lines.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/lines.ts",
+      "bytes": 1566,
+      "sha256": "2ae205fd893ed3de8bcb45e331018cbb553a2da1bb1a08f6a2abe53fe2edeced",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/parser.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/parser.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/parser.ts",
+      "bytes": 25618,
+      "sha256": "30260ea33db214fb574839ec635489fb74ccb2d7d9f1d06f3964fbbf52caa875",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/spans.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/spans.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/spans.ts",
+      "bytes": 1828,
+      "sha256": "fc457fd59432378858cd61dd25ca10d04dd6ec5283931bcdd94e52000bb5283f",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/testdsl.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/testdsl.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/testdsl.ts",
+      "bytes": 5992,
+      "sha256": "ee64c7ac57e5f474c404e5c196c4e62f38ff5fe32a1682beecb1fa7325838487",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/language/types.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/language/types.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/language/types.ts",
+      "bytes": 3784,
+      "sha256": "16d9b9e792bf056b7782a8b641f37e813aa7cbbc327913343db1010f92e4b10f",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/nbt/mcstructure.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/nbt/mcstructure.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/nbt/mcstructure.ts",
+      "bytes": 12123,
+      "sha256": "20fb1b5d4fa85c9e0a2c02b58bef8eb568fd2dc548543977b1daf5fbccdc15e2",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/nbt/nbt.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/nbt/nbt.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/nbt/nbt.ts",
+      "bytes": 8424,
+      "sha256": "5d75e2c5358f4005b073865f87683a1775ddccde4108cc837d976ecdd8fc6bf1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/nbt/snbt.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/nbt/snbt.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/nbt/snbt.ts",
+      "bytes": 6113,
+      "sha256": "ad2a5ab2ce095067d5e6bbce922283033fdd35524cf29a09f35b75e91abea3a5",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/builtin.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/builtin.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/builtin.ts",
+      "bytes": 660,
+      "sha256": "6955bf94907c9d26b2b7f5cfaa726c9a25f10379c209836985f4ce076dc1c949",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/fmbe/Fmbe3D.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/fmbe/Fmbe3D.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/fmbe/Fmbe3D.tsx",
+      "bytes": 4693,
+      "sha256": "f59098bc51fc5cc359bfa878b6cca06f5c1b87520973ddd8405ffabd7f9ad69c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/fmbe/FmbePanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/fmbe/FmbePanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/fmbe/FmbePanel.tsx",
+      "bytes": 11630,
+      "sha256": "40658f3af0930bd0599f00e0a8c47aeb650bf7cbd0cc8afabeedf75036bf6fdd",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/fmbe/core.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/fmbe/core.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/fmbe/core.ts",
+      "bytes": 8585,
+      "sha256": "d1fd87cee19e14c0c55997951c903c7ba119887033b70e1c766635b56b540ec6",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/fmbe/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/fmbe/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/fmbe/index.tsx",
+      "bytes": 326,
+      "sha256": "d9df6f5afe449f3b3ed122dad78bc1b3731777f967dfe545870df96788241b9c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/fmbe/render.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/fmbe/render.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/fmbe/render.ts",
+      "bytes": 4836,
+      "sha256": "5d4852cb36e0e710e34823e4412d84bc643c2e5baf3b9d2ed956dfac50743a86",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/host.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/host.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/host.ts",
+      "bytes": 2108,
+      "sha256": "a11f9aaa0a618bf02f76f0b7e73960b969d2dc00cd9d41f90e4cf29d676388c5",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/nxtree/NxTreePanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/nxtree/NxTreePanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/nxtree/NxTreePanel.tsx",
+      "bytes": 7152,
+      "sha256": "96f3a7a36e38b4110c7434bac9bbb0e01edcffe90eba809df762f37562fbd4ed",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/nxtree/core.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/nxtree/core.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/nxtree/core.ts",
+      "bytes": 6779,
+      "sha256": "a7462159eec0a507a01c2c067a375ad8131178409256e7a1d42d9ced37f82871",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/nxtree/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/nxtree/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/nxtree/index.tsx",
+      "bytes": 347,
+      "sha256": "8b6f5e7324c8e2b0ac174b1d4afa8397b761b04baad499c9d320afed5c06781a",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/particles/ParticlePanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/particles/ParticlePanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/particles/ParticlePanel.tsx",
+      "bytes": 16388,
+      "sha256": "fea691ff8aff6d797858e9472eb4f743efdc43813da780af98407b86e770fbf0",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/particles/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/particles/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/particles/index.tsx",
+      "bytes": 345,
+      "sha256": "d2ff36c1c185d5a0eaa11f225d0307c094ca5cb4cadeddefd9680e4c4d616fcd",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/particles/project.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/particles/project.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/particles/project.ts",
+      "bytes": 6899,
+      "sha256": "b1f18224abd55683defc271b16ab51c5bfc38a7c502f8b8ef4b849bde65c826f",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/scoreboard/ScoreboardPanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/scoreboard/ScoreboardPanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/scoreboard/ScoreboardPanel.tsx",
+      "bytes": 1414,
+      "sha256": "43faa4362e3bc7a3178f6fa5a478b776fc89b741c1dfbeefcd53028823c0f0e2",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/scoreboard/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/scoreboard/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/scoreboard/index.tsx",
+      "bytes": 345,
+      "sha256": "33b159224567842005db15c79623178f0ebe03e47b2e6ad961acb51f058c3019",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/structures/StructuresPanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/structures/StructuresPanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/structures/StructuresPanel.tsx",
+      "bytes": 10253,
+      "sha256": "758c05287bfc55c5c965deee7705e7309359522378c6cdc38d1545abbb4cd253",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/structures/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/structures/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/structures/index.tsx",
+      "bytes": 345,
+      "sha256": "7cee0f0cf57bf5f5dc973417bab6de167c7aa1e5812e9897d2d7b5a256f343e8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/tests/TestsPanel.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/tests/TestsPanel.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/tests/TestsPanel.tsx",
+      "bytes": 3337,
+      "sha256": "72cfeddad5ebd048afcfb090f8dc87c5d72ae666e08c8599721427f23536864c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/plugins/tests/index.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/plugins/tests/index.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/plugins/tests/index.tsx",
+      "bytes": 317,
+      "sha256": "27019e0701f627413d1e69e52d173bfcc8b8b30a619b0bd5cb603ea134c347ca",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/App.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/App.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/App.tsx",
+      "bytes": 4871,
+      "sha256": "2d8bdb6fbc43db4c7a1ca3c57cee68fa0a64269d90a7424e586a3f64cc69771d",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/ChainPicker.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/ChainPicker.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/ChainPicker.tsx",
+      "bytes": 1906,
+      "sha256": "eea080d0dbe83da3a1b73771faa3cc58b5d6de601fd87bc164d3ce98688259fe",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/CodeEditor.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/CodeEditor.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/CodeEditor.tsx",
+      "bytes": 14186,
+      "sha256": "f94af8538a842301dee2d49ccc89602b0adc5c45df60e7f9ff05a4390ce467b7",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/DocView.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/DocView.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/DocView.tsx",
+      "bytes": 20670,
+      "sha256": "dcf1ce11c19a7436e7b101066383839e452e7d509ebe6672dc71665cdc01adec",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/I18n.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/I18n.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/I18n.tsx",
+      "bytes": 1110,
+      "sha256": "b8325638ca39dd56a55509cf89a11e5b86163de45c1425f22b2332cc3c1f5038",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/Inspector.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/Inspector.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/Inspector.tsx",
+      "bytes": 5598,
+      "sha256": "1a4ce1a328cf981c4a87e600746c902ad17629db485bf0307814a266e950f626",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/Splitter.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/Splitter.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/Splitter.tsx",
+      "bytes": 2143,
+      "sha256": "a64f583134384d19b04a7d6328eb9cee96536429cb3d696dc35512be74eb8ab8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/TabBar.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/TabBar.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/TabBar.tsx",
+      "bytes": 2570,
+      "sha256": "46f7a2c23ad2bca0606533883a7afcc6db913abb626f36d22c833c394bb50d39",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/desktop.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/desktop.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/desktop.ts",
+      "bytes": 1790,
+      "sha256": "b380426e48632eab357f469a1d07367b02cc3f488e885bcab7d06db93c72ca01",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/docs.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/docs.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/docs.ts",
+      "bytes": 4505,
+      "sha256": "c3b8ec54048cc9bff2b8683d94b99283f34975599c65f4192f7d58883af7900c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/editing.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/editing.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/editing.ts",
+      "bytes": 2745,
+      "sha256": "03c19c8169169bcbe48e79047ca818b2e154d8f3a138be2b13a919f03a31e562",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/highlight.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/highlight.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/highlight.ts",
+      "bytes": 7184,
+      "sha256": "a5ff389f1d4ff23cb22ae68977f01ab8a895be550a37e893307b396f29f80a4e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/hints.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/hints.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/hints.ts",
+      "bytes": 2691,
+      "sha256": "06851a34618357481bf00267c9fa8acc85745f4a5051313edc3023d9c436674e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/i18n.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/i18n.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/i18n.ts",
+      "bytes": 19714,
+      "sha256": "fb99877d409f5b93e5d9b8e80993a672507a3e1607f348e8d19c8fbc393285b5",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/layout.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/layout.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/layout.ts",
+      "bytes": 1445,
+      "sha256": "ed644c74cce6d99eaa0658803b17d6ee154db60f229c066e50bff94f42afc6c3",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/main.tsx",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/main.tsx",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/main.tsx",
+      "bytes": 261,
+      "sha256": "aff2ada557a8136e8a96d683bd9b7896171b5848eb029b86d3b96f2f6ed4a59e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/mctext.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/mctext.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/mctext.ts",
+      "bytes": 1618,
+      "sha256": "be2c30e1bf122ba758b78e85014758a2dd046402926cece3bb5e2580a816d7b1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/styles.css",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/styles.css",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/styles.css",
+      "bytes": 8962,
+      "sha256": "58f41b181633bfb33127c7726f6fbcb878998d341505ac3cd37cdc4fd21d675c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/tps.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/tps.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/tps.ts",
+      "bytes": 1282,
+      "sha256": "19a8a2ae56936c9db52614f4cf83fe6a858fa5a5f372093f683ba136c4d3862b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "src/ui/vite-env.d.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/src/ui/vite-env.d.ts",
+      "package_path": "tools/mc-command-sim/vendor/src/ui/vite-env.d.ts",
+      "bytes": 39,
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/bdx.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/bdx.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/bdx.test.ts",
+      "bytes": 8636,
+      "sha256": "fe7188f17074f7621e863a8104544ef32b11c4f655e69adb9ffc5f79e34a9ed0",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/cmdlint.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/cmdlint.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/cmdlint.test.ts",
+      "bytes": 5808,
+      "sha256": "a672dc65306178f47f875287bc50b744a78f292a9a856f2346262e8e34f3d8c1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/commands.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/commands.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/commands.test.ts",
+      "bytes": 22282,
+      "sha256": "a908ca9afac16fd3826cdfd00169c405d956034636331586b15717decb958bbc",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/complete.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/complete.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/complete.test.ts",
+      "bytes": 6596,
+      "sha256": "19da9f8afe1232788e57fa9cd092edae35cb4d3c500e2046796b73ff498add3b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/convert-roundtrip.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/convert-roundtrip.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/convert-roundtrip.test.ts",
+      "bytes": 3290,
+      "sha256": "31a43bc6e4d3aca871f1e18b38089ec30652747eb3fa4e3e7bb551efa822d96c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/declared-positions.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/declared-positions.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/declared-positions.test.ts",
+      "bytes": 2099,
+      "sha256": "f64e512f9a5f58d6e196276358f2824d8ea9bfef4a145fd2fa971a7bad9ff13c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/desktop.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/desktop.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/desktop.test.ts",
+      "bytes": 1692,
+      "sha256": "38bceb45912e2e2378fa74ded628fe954091312aaedd8aa9eb3322743d8632f6",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/docs.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/docs.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/docs.test.ts",
+      "bytes": 3803,
+      "sha256": "f1519bd477f4ed4ca9aeb515f182be751972c0a3e32e9b399ff5682e1d0663a1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/editing.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/editing.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/editing.test.ts",
+      "bytes": 2385,
+      "sha256": "c09b38b9aa43b335e1f74914f994373995f7676429948b36f0eb305b54226f5b",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/electron-lib.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/electron-lib.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/electron-lib.test.ts",
+      "bytes": 3409,
+      "sha256": "1653e954cba8908deadd633278970530b54b2de876bfd06cd77cf718d7959a21",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/engine.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/engine.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/engine.test.ts",
+      "bytes": 4229,
+      "sha256": "5861ab13d94dbf5d6cd53001ffa5517a078275a7d1818ad673d50eef3baf4957",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/entity-commands.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/entity-commands.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/entity-commands.test.ts",
+      "bytes": 7060,
+      "sha256": "47d2cf6761ed04cad7c40cf65e8b58a27ee1216e574165bd7ca12ce1429a7d21",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/fill-nbt.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/fill-nbt.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/fill-nbt.test.ts",
+      "bytes": 3328,
+      "sha256": "7e839bdf74bbd24ec998306ae4c7ab607157ae9e0e984a8ed41213bbb03999e4",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/fixtures/scp_logo.mcsim",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/fixtures/scp_logo.mcsim",
+      "package_path": "tools/mc-command-sim/vendor/tests/fixtures/scp_logo.mcsim",
+      "bytes": 1976,
+      "sha256": "2de8d2815c3707455ce1116bd4e494c537dde0f8dadf3033ead250be911469e2",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/fixtures/test_structure.mcstructure",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/fixtures/test_structure.mcstructure",
+      "package_path": "tools/mc-command-sim/vendor/tests/fixtures/test_structure.mcstructure",
+      "bytes": 2017,
+      "sha256": "108d0580cf9bc4cab532394662ff22c6d4b98162adda1ba74a1ab24c3df75410",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/fmbe.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/fmbe.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/fmbe.test.ts",
+      "bytes": 9131,
+      "sha256": "d2d9a76647ae771afe55d5efa5c33b00e5550c1a2c9460297194adf91da45ab8",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/grammar.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/grammar.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/grammar.test.ts",
+      "bytes": 6771,
+      "sha256": "c6d360e47f46e6bbbe017866d29eeb925e3ccdc3921a91509b91751a7de66352",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/highlight-keys.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/highlight-keys.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/highlight-keys.test.ts",
+      "bytes": 1953,
+      "sha256": "8a84050c05484e323c0d663000cd54f8276a3f9e29aecd99f35dfbd25196ba74",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/hint.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/hint.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/hint.test.ts",
+      "bytes": 3208,
+      "sha256": "4edae8e8685cde4cfa8a7a57e679c1d4374c10c60efd3dd298e5bf0064c79b25",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/i18n.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/i18n.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/i18n.test.ts",
+      "bytes": 1171,
+      "sha256": "759932b717fca9144f848ca73cafe1b1c2a6cbbb61d14e38d1e69226ceb40f89",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/indent.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/indent.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/indent.test.ts",
+      "bytes": 4070,
+      "sha256": "ca9cff9b189d0a76aa78720ae3ee9c621ba40b8a75776b4058ded3698d29574c",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/inventory.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/inventory.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/inventory.test.ts",
+      "bytes": 12024,
+      "sha256": "294bf78ef984a982bce3bcd39d1aa13eb8889425a1977e0593d6a054f2cd7f04",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/layout-ui.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/layout-ui.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/layout-ui.test.ts",
+      "bytes": 925,
+      "sha256": "2c75988491bfa710053987c8105e3812245478ea1b0dcd495c6c655efa8d7688",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/layout.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/layout.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/layout.test.ts",
+      "bytes": 7234,
+      "sha256": "029e1a434ff9a4ef0c00a3f7ed8400ac2289873fb5908b37d0c34a355990a458",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/lines.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/lines.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/lines.test.ts",
+      "bytes": 5555,
+      "sha256": "dd7e354bc45f6b96d8f3ee0326c2d27f582d5a89f6708471c60fa014bfa5b154",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/molang.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/molang.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/molang.test.ts",
+      "bytes": 13614,
+      "sha256": "858e6bb146cb99e2b75c90acc28382613bea5a1d6d7e46bc1012eff97cc21919",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/nxtree.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/nxtree.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/nxtree.test.ts",
+      "bytes": 4275,
+      "sha256": "45cd030eb6d013859416619c7dde8845a2ac374e9288ec289fecc1359daa62a7",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/parser.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/parser.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/parser.test.ts",
+      "bytes": 2986,
+      "sha256": "0ab65ffd0ec9276c8a4b61013ebf6c3d8f48295d179e2b8371be2d79855a7332",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/particle-view.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/particle-view.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/particle-view.test.ts",
+      "bytes": 4118,
+      "sha256": "11bcdfb88c175da850829efe01ece0f0fe0c3f5d13474845783d49473d834543",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/particles.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/particles.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/particles.test.ts",
+      "bytes": 3096,
+      "sha256": "b2d3a7cfe56fbf64c68a1e1c8f6c132d38286fad6067e416162dfa604d5b1f6f",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/plugins.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/plugins.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/plugins.test.ts",
+      "bytes": 2293,
+      "sha256": "6ed331a25c8ca7875b22392f104e385a95c7da7e668529b5c9d1671763446453",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/rotation.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/rotation.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/rotation.test.ts",
+      "bytes": 6290,
+      "sha256": "394f8712ecb9e40bb5c21de37dddcad2ba974b9747ba1013d553bf37e5e5a813",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/scene-export.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/scene-export.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/scene-export.test.ts",
+      "bytes": 5457,
+      "sha256": "debc6e4d76f398818b1a814772173ba26344cd90d1df865d7e327e6b9ca4e0c1",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/schedule.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/schedule.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/schedule.test.ts",
+      "bytes": 4817,
+      "sha256": "486150bd9c73a5fb538a6167e873f55959f2c94a2b904e63935b95393ddd1051",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/selector.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/selector.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/selector.test.ts",
+      "bytes": 6870,
+      "sha256": "5dca7214416671b4e1db33cdb50bc08d423fbb7cb5b3b62aeb3ed4bd4c43a229",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/state.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/state.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/state.test.ts",
+      "bytes": 8103,
+      "sha256": "e417c93172926ac27fac30958cb9396115eb4081f96404bed7f6db414291b30e",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/structure.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/structure.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/structure.test.ts",
+      "bytes": 10251,
+      "sha256": "3b7af8da6c0be021e8de00fb30c0537a4755b55a1f441271907a6db0b4c00694",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/testdsl.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/testdsl.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/testdsl.test.ts",
+      "bytes": 4526,
+      "sha256": "1dc5984947b2dcf2ccfcddace42e2d029bf18c71dea873bd42e5565ab4b4845a",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/to-mcsim.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/to-mcsim.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/to-mcsim.test.ts",
+      "bytes": 8596,
+      "sha256": "46404936fb064c2bc74ed1ff2c3d34f95344fe652963f45311510be9d367cba5",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/tp-scoreboard.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/tp-scoreboard.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/tp-scoreboard.test.ts",
+      "bytes": 4438,
+      "sha256": "495e11df550f1d59a888f3d4a146d64b02a876307b24bdc12816c6d9957c83a9",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/tps.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/tps.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/tps.test.ts",
+      "bytes": 1034,
+      "sha256": "0a69ec1e5aa82a8747df058137966b41c002bd45f1b7cb183a411a8d701101d6",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tests/worldstate.test.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tests/worldstate.test.ts",
+      "package_path": "tools/mc-command-sim/vendor/tests/worldstate.test.ts",
+      "bytes": 9221,
+      "sha256": "9925053f7a4faa96beec6b66ef07b01a04f9f99977e8b9c42069075c8e9eeb11",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "tsconfig.json",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/tsconfig.json",
+      "package_path": "tools/mc-command-sim/vendor/tsconfig.json",
+      "bytes": 444,
+      "sha256": "0dff648174660dcb73287a6ab7c5b5645ff074aac5571d64859d6966265b0883",
+      "content_unchanged": true,
+      "path_renamed": false
+    },
+    {
+      "upstream_path": "vite.config.ts",
+      "local_source_path": "research/memory-stream-gun-2/parser/source/vite.config.ts",
+      "package_path": "tools/mc-command-sim/vendor/vite.config.ts",
+      "bytes": 686,
+      "sha256": "dee5cb69787f30381ef5057099975d9edf23b4a753e5fb62fddb0b96922db067",
+      "content_unchanged": true,
+      "path_renamed": false
+    }
+  ],
+  "additional_reference_imports": [
+    {
+      "source_path": "skill-packages/nxs-video-knowledge/references/nxs-video/evidence-schema.md",
+      "package_path": "references/nxs-research-evidence-schema.md",
+      "bytes": 1942,
+      "sha256": "173f4e966ef494ff5efcc36ddfba3607903cbd6399a00ea6e68f18418f2ac957",
+      "content_unchanged": true
+    }
+  ],
+  "excluded": "No .git, node_modules, dist/release, app runtime or parent weapon project copied. Historical README and AGENTS are inert source text.",
+  "historical_alias_replacements": [
+    {
+      "package_path": "tools/mc-command-sim/vendor/upstream-package.json",
+      "duplicate_of_upstream": "package.json",
+      "bytes": 2343,
+      "sha256": "0526b44aa9963041b5f832b7938c09de14dc1bf078baa66647c3c844c222afad",
+      "removed": true,
+      "canonical_package_path": "tools/mc-command-sim/vendor/package.json",
+      "reason": "Metadata-only duplicate replaced by canonical upstream package.json."
+    }
+  ]
+}

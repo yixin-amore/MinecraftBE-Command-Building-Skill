@@ -1,0 +1,27 @@
+{
+  "tool": "MC Command Simulator core used by mctskill",
+  "upstream": "https://github.com/guantou-guantou/Minecraft-Command-Simulator",
+  "upstream_version": "0.2.0",
+  "revision": "7addd9eeb4429d0910d832f69d4b28aa3712022d",
+  "license": "MIT",
+  "license_file": "vendor/LICENSE",
+  "vendored_path": "vendor/src",
+  "vendored_tests": "vendor/tests",
+  "vendored_test_helper": "vendor/electron/lib.cjs",
+  "wrapper": "mctool.ts",
+  "wrapper_test": "tests/mctool.test.ts",
+  "runtime": "Node.js 24+ with built-in TypeScript stripping",
+  "external_npm_dependencies_for_wrapper": [],
+  "scope": [
+    "MCSim command grammar and offline command simulation",
+    "MCSim Molang subset evaluation and playanimation command handling",
+    "MCSim NX-tree generation and particle-position probe",
+    "MCSim NBT and mcstructure source modules"
+  ],
+  "limitations": [
+    "not a Minecraft runtime",
+    "command implementation is partial",
+    "scheduler, selectors, dimensions, physics and query functions are simplified",
+    "no proof of target-game compatibility, client rendering, multiplayer correctness or performance"
+  ]
+}

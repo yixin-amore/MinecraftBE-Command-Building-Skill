@@ -1,0 +1,58 @@
+{
+  "schema": "mct.optional-dependency-validation.v1",
+  "status": "passed",
+  "installation": {
+    "network_index": false,
+    "require_hashes": true,
+    "target": "work/mct-release-5.0.0/validation-deps",
+    "global_install": false
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "python": "3.12.14",
+    "platform": "win32",
+    "machine": "AMD64",
+    "isolated": true,
+    "no_site": true
+  },
+  "modules": [
+    {
+      "name": "brotli",
+      "file": "work/mct-release-5.0.0/validation-deps/brotli.py"
+    },
+    {
+      "name": "_brotli",
+      "file": "work/mct-release-5.0.0/validation-deps/_brotli.cp312-win_amd64.pyd"
+    },
+    {
+      "name": "openpyxl",
+      "file": "work/mct-release-5.0.0/validation-deps/openpyxl/__init__.py"
+    },
+    {
+      "name": "et_xmlfile",
+      "file": "work/mct-release-5.0.0/validation-deps/et_xmlfile/__init__.py"
+    }
+  ],
+  "tests": {
+    "brotli_roundtrip": {
+      "status": "passed",
+      "input_bytes": 5300,
+      "compressed_bytes": 67
+    },
+    "openpyxl_memory_xlsx_roundtrip": {
+      "status": "passed",
+      "xlsx_bytes": 4873,
+      "checked": [
+        "Unicode string",
+        "float numeric cell",
+        "formula text preserved"
+      ]
+    }
+  },
+  "versions": {
+    "brotli": "1.1.0",
+    "openpyxl": "3.1.5",
+    "et_xmlfile": "2.0.0"
+  },
+  "scope": "Offline optional Python package loading and byte/XLSX I/O only; no game runtime or spreadsheet formula recalculation test."
+}

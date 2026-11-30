@@ -1,0 +1,460 @@
+{
+  "schema": "mctskill.video-evidence.v1",
+  "source": {
+    "bvid": "BV1iATUzcENj",
+    "title": "[MCBE]租赁服命令设计总结分享",
+    "creator": "LiFyrid",
+    "duration_seconds": 357,
+    "url": "https://www.bilibili.com/video/BV1iATUzcENj/",
+    "page_metadata_checked": "2026-11-26",
+    "subtitle_tracks": 0,
+    "local_media_available": false
+  },
+  "coverage": {
+    "method": "manual_discrete_player_observations",
+    "continuous_full_video_review": false,
+    "observed_timestamps_seconds": [
+      24,
+      33,
+      37,
+      63,
+      64,
+      77,
+      78,
+      96,
+      109,
+      137,
+      138,
+      144,
+      157,
+      161,
+      174,
+      201,
+      219,
+      233,
+      245,
+      257,
+      259,
+      260,
+      263,
+      289,
+      295,
+      318,
+      321,
+      331
+    ],
+    "not_observed_as_complete_intervals": [
+      "00:00-00:24",
+      "00:24-00:33",
+      "00:33-00:37",
+      "00:37-01:03",
+      "01:03-01:04",
+      "01:04-01:17",
+      "01:17-01:18",
+      "01:18-01:36",
+      "01:36-01:49",
+      "01:49-02:17",
+      "02:17-02:18",
+      "02:18-02:24",
+      "02:24-02:37",
+      "02:37-02:41",
+      "02:41-02:54",
+      "02:54-03:21",
+      "03:21-03:39",
+      "03:39-03:53",
+      "03:53-04:05",
+      "04:05-04:17",
+      "04:17-04:19",
+      "04:19-04:20",
+      "04:20-04:23",
+      "04:23-04:49",
+      "04:49-04:55",
+      "04:55-05:18",
+      "05:18-05:21",
+      "05:21-05:31",
+      "05:31-05:57"
+    ],
+    "limitations": [
+      "Command text is too small or blurred for reliable full transcription.",
+      "Observations establish only what appeared at sampled times, not the complete implementation.",
+      "Video description topics are discovery hints, not proof of mechanisms shown in the video."
+    ]
+  },
+  "follow_up_audit": {
+    "checked_on": "2026-11-27",
+    "scope": [
+      "workspace research/archive, research/inputs, mctskill and skill-packages references",
+      "saved Bilibili view/player metadata snapshots",
+      "existing timestamp notes and MCT evidence summary"
+    ],
+    "findings": [
+      "No local video, subtitle file, keyframe set, OCR output, full transcript or author command script was found in the checked workspace roots.",
+      "The saved public-page metadata reports no subtitle tracks; its description remains a topic index, not evidence of implementation details.",
+      "The attempted public indexed search did not return results because the search service was unavailable; no access restriction was bypassed."
+    ],
+    "result": "The eight observations were the 2026-11-27 baseline. Subsequent 2026-11-28 sampling expanded the evidence to 28 discrete timestamp points or short segments. The video remains incompletely analyzed."
+  },
+  "follow_up_sampling": {
+    "checked_on": "2026-11-28",
+    "method": "manual visual review in the public player; time read from player controls; no media downloaded or retained",
+    "new_observations": [
+      33,
+      64,
+      109,
+      138,
+      157,
+      174,
+      201,
+      233,
+      257,
+      289,
+      321
+    ],
+    "corrections": [
+      "The cross-dimension and very-large-offset frame belongs around 03:40, not 03:21. The 03:21 frame is a dense scoreboard/item-command display whose text is too small to transcribe.",
+      "The chunk-edge/snowball/chest description was observed at about 04:06 (player time approximately 245 seconds); do not label it 03:57.",
+      "The short trap-chest/clone example at about 04:19 is separate from the N-branch/rotated/positioned particle example around 04:20-04:23.",
+      "The claim that entity tags have an approximately ten-tag limit is recorded only as a slide statement and has not been independently verified as a general Bedrock rule.",
+      "The 03:57/237-second seek was removed as an unverified stale-frame timestamp. A directly checked sample at about 03:52-03:53 (233 seconds) shows the chunk-edge/snowball slide; the separately checked 04:06/245-second sample remains recorded."
+    ],
+    "limitations": [
+      "Player seeking occasionally exposed stale frames; only notes checked against visible time and content are included.",
+      "Commands remain partial and are not treated as runnable examples or target-version validation.",
+      "Sampling is still discrete; continuous_full_video_review remains false.",
+      "The player occasionally resumed or advanced during observation; samples were retained only where the video element time and visible player time/content agreed closely. No frame image was retained."
+    ],
+    "result": "Coverage is expanded from eight to about nineteen discrete timestamp points/short segments, while the video remains incompletely analyzed."
+  },
+  "observations": [
+    {
+      "time": "00:24",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "A score-based barter-shop slide describes buying an earring for 2.3 million coins, shows balance/item-award examples, and warns that adding a radius filter such as r=3 is not a fundamental fix.",
+      "unknown": [
+        "Whether the shown alternatives are recommended or counterexamples",
+        "Validation/charge/grant ordering",
+        "Failure compensation",
+        "Concurrency and inventory-full behavior",
+        "Exact command text"
+      ]
+    },
+    {
+      "time": "00:33",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "The score-based barter-shop slide shows a price-setting example with a nearest-player selector and a visible price value 23000000, plus a note to load the purchased item as a template. The top red warning is clipped and is not transcribed.",
+      "unknown": [
+        "Whether this is the recommended design or a rejected approach",
+        "Exact selector/score syntax and transaction order",
+        "Failure compensation and concurrent purchases"
+      ]
+    },
+    {
+      "time": "00:37",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "A score-based barter shop is shown; balance differs before and after the example.",
+      "unknown": [
+        "Validation and commit ordering",
+        "Failure rollback",
+        "Concurrency behavior",
+        "Exact command text"
+      ]
+    },
+    {
+      "time": "01:03",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "A join-message slide shows two score-conditioned tellraw patterns, one initializing a join score and one using an unless-entity condition; it also shows a scoreboard objective remove/add reset pattern. A visible author comment says the label should be '进服' rather than '在线' and corrects the redstone-trigger limitation description.",
+      "unknown": [
+        "Whether either pattern detects a true join edge or only polls state",
+        "Repeat/re-arm behavior",
+        "Multiplayer timing and duplicate messages",
+        "Whether objective reset is scoped safely",
+        "Reason and scope of the redstone limitation",
+        "Exact full command text"
+      ]
+    },
+    {
+      "time": "01:04",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "The “clone模块调用” title/question slide appears, asking how to allocate and run command-system functions; a command-block module diagram is visible.",
+      "unknown": [
+        "Full command sequence and clone coordinates",
+        "Whether title timing is exactly 01:04 in the source edit",
+        "Trigger/reset and failure behavior"
+      ]
+    },
+    {
+      "time": "01:17",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "The author describes cloning a command module to the head of a module chain for single activation.",
+      "unknown": [
+        "Full clone arguments",
+        "Orientation",
+        "Powering and reset sequence",
+        "Failure behavior"
+      ]
+    },
+    {
+      "time": "01:18",
+      "evidence": [
+        "OBS",
+        "QUOTE",
+        "PARTIAL"
+      ],
+      "observation": "A slide shows an execute-at-player context, checks for a downward impulse command block and a chain command block below it, then triggers a clone module at the command-chain head as a one-shot activation pattern.",
+      "unknown": [
+        "Coordinate values and exact clone volume",
+        "Facing/orientation and mask",
+        "Powering/reset sequence",
+        "Failure behavior",
+        "Target-server reproduction"
+      ]
+    },
+    {
+      "time": "01:36",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "A sand/gravity-block and piston apparatus is displayed.",
+      "unknown": [
+        "Update mechanism",
+        "Meaning of anti-counterfeit claim",
+        "Trigger and reset behavior"
+      ]
+    },
+    {
+      "time": "01:49",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "A slide titled “防伪展示和刷重力方块” asks about anti-counterfeit display and gravity-block refresh and shows a simple block apparatus with an egg-like display object.",
+      "unknown": [
+        "What mechanism the apparatus implements",
+        "Whether the title refers to the exact pictured apparatus",
+        "Trigger, update order, and reset behavior"
+      ]
+    },
+    {
+      "time": "02:17",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "A slide titled 'single-quadrant allocation algorithm' initializes X D, Z D, and X0 D to 1. Partial visible operations set Z D to 0, increment X0 D, assign X D = X0 D, compare X0 D with Z D and adjust a cursor.",
+      "unknown": [
+        "Full mapping and termination condition",
+        "Uniqueness/collision handling",
+        "UID lifecycle",
+        "Exact command syntax and total cost"
+      ]
+    },
+    {
+      "time": "02:18",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "A full-plane allocation slide labeled “第一种6cb” shows a combined X+Z score and conditional cursor updates; visible operations include `XaZ D = X D` and `XaZ D += Z D`.",
+      "unknown": [
+        "Full coordinate mapping and boundary rules",
+        "Uniqueness/collision behavior and UID lifecycle",
+        "What the `6cb` measure counts"
+      ]
+    },
+    {
+      "time": "02:24",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "A title card describes 2D island/plot coordinate and UID allocation and contains the text '第三种12cb'.",
+      "unknown": [
+        "Allocation formula",
+        "UID lifecycle",
+        "Meaning and measurement scope of '12cb'",
+        "Load-dependent cost"
+      ]
+    },
+    {
+      "time": "02:37",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "A slide warns against using too many tags for persistent decisions, describing tags as suitable for momentary checks and showing a one-time new-player gift as an example where scoreboard state should be used instead.",
+      "unknown": [
+        "Exact scope and conditions of the author’s tag-count warning",
+        "Whether any limit is engine-wide or specific to the project",
+        "Implementation and migration details"
+      ]
+    },
+    {
+      "time": "02:41",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "Score/item commands appear in a join-gift trigger example. A top slide note seems to claim an approximately ten-tag entity limit and possible long-term issues.",
+      "unknown": [
+        "Exact wording and subject of the slide claim",
+        "Whether this is a Bedrock rule or project-specific observation",
+        "Trigger and recovery behavior"
+      ]
+    },
+    {
+      "time": "02:54",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "A dense command fragment shows `execute as @a unless entity @s[...] run kill` with main-hand `hasitem` conditions for diamond and emerald and quantity-zero fields.",
+      "unknown": [
+        "Exact selector punctuation and grouping",
+        "Whether it is intended as a double-negative example or another check",
+        "The exact target/failure behavior and target-version validity"
+      ]
+    },
+    {
+      "time": "03:21",
+      "evidence": [
+        "OBS"
+      ],
+      "observation": "A dense two-column set of scoreboard and item-related command lines appears. The subtitle says “只需要短短的7条命令”. The code is too small for reliable full transcription.",
+      "unknown": [
+        "Exact commands and purpose",
+        "What the seven-command count measures",
+        "Runtime frequency and cost"
+      ]
+    },
+    {
+      "time": "03:40",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "A command example visibly includes nether/overworld context, very large coordinate offsets, and a particle command; minecraft:balloon_gas_particle is readable.",
+      "unknown": [
+        "Exact syntax and offset values/signs",
+        "Underlying coordinate method",
+        "Range/compatibility and in-game behavior"
+      ]
+    },
+    {
+      "time": "04:06",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "A slide describes replacing the block under a player with a chest when the player holds a snowball and is not in the outer ring of a chunk. The slide says pre-existing large chests do not work and the approach suits a new server. A second directly checked frame around 03:52-03:53 shows the same topic and says nine commands can directionally clear the corresponding hotbar chest or trapped chest.",
+      "unknown": [
+        "Chunk-edge definition and complete locator algorithm",
+        "Double-chest/block-entity migration",
+        "Whether the statement was tested",
+        "Exact command sequence"
+      ]
+    },
+    {
+      "time": "04:19",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "A trapped chest opening is described as activating a one-time command to refresh an item, with a partially legible clone template.",
+      "unknown": [
+        "Clone coordinates, direction and mask",
+        "Update timing",
+        "What item state is refreshed",
+        "Reset and failure handling"
+      ]
+    },
+    {
+      "time": "04:20-04:23",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "The N-branch spatial traversal is shown around 04:17-04:23 with rotated/positioned context, local ^^^ offsets, fire-block probing and particles. A directly checked frame at about 04:17 shows a fire sweep across the demonstrated area.",
+      "unknown": [
+        "Full traversal algorithm",
+        "Exact command text",
+        "Branch limit and runtime cost"
+      ]
+    },
+    {
+      "time": "04:50",
+      "evidence": [
+        "OBS",
+        "PARTIAL",
+        "QUOTE"
+      ],
+      "observation": "A slide compares “有序遍历” with “随机遍历（不实用）”. The visible example uses an 遍历 tag with nearest/farthest selector counts (`c=-1`, `c=1`) to advance a marked player; exact full sequence is not transcribed.",
+      "unknown": [
+        "Ordering key and tie behavior",
+        "Whether the selector origin is reset consistently",
+        "Concurrency, disconnect, and stale-tag handling"
+      ]
+    },
+    {
+      "time": "04:55",
+      "evidence": [
+        "OBS",
+        "QUOTE",
+        "PARTIAL"
+      ],
+      "observation": "A random-mine slide shows stone/ore structure-load examples, including a 0_degrees rotation and trailing options resembling none false true 10. The slide calls 10 a completeness value, says it can be selected from 1 to 100, and describes combining or separating stone/ore templates to tune generation rate.",
+      "unknown": [
+        "Exact argument spelling/order",
+        "Target-version parameter semantics",
+        "Actual generation distribution",
+        "Block-entity behavior"
+      ]
+    },
+    {
+      "time": "05:18-05:21",
+      "evidence": [
+        "OBS",
+        "PARTIAL"
+      ],
+      "observation": "Rawtext examples show selector, text, translate/with, score and nested rawtext. A directly checked frame around 05:20-05:21 includes an @s selector, nearest-dropped-item text, an @e[type=item] selector, a translate component and nested score-range selector/text alternatives. The full JSON remains too small to transcribe reliably.",
+      "unknown": [
+        "Complete JSON",
+        "Escaping and translation output on target version",
+        "Empty selector/missing-score behavior"
+      ]
+    },
+    {
+      "time": "05:31",
+      "evidence": [
+        "OBS",
+        "QUOTE"
+      ],
+      "observation": "Rawtext examples show score, text, translate/with components and a quote-escaping note.",
+      "unknown": [
+        "Full JSON payload",
+        "Target-version compatibility",
+        "Runtime output for missing scores"
+      ]
+    }
+  ],
+  "interpretation_policy": {
+    "OBS": "Directly visible sampled behavior only.",
+    "QUOTE": "Visible on-screen wording or author comment, not independent verification.",
+    "HYP": "Implementation hypotheses remain hypotheses until source or game testing confirms them.",
+    "DESIGN": "General engineering guidance in the Skill is derived separately and is not attributed to the video.",
+    "PARTIAL": "A visible fragment or approximate reading where the complete command/text is not reliably legible; never treat it as a runnable transcription."
+  }
+}

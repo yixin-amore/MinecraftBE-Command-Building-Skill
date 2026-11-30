@@ -1,0 +1,151 @@
+{
+  "schema": "mct.bundled-python-wheels.v1",
+  "wheel_count": 3,
+  "wheel_bytes": 626224,
+  "python_runtime_bundled": false,
+  "installation": "Optional target-directory installation only; no global install required. Node.js artifacts.ts supports BDX Brotli without the Python Brotli wheel.",
+  "records": [
+    {
+      "name": "Brotli",
+      "version": "1.1.0",
+      "package_path": "dependencies/wheels/Brotli-1.1.0-cp312-cp312-win_amd64.whl",
+      "bytes": 357255,
+      "sha256": "906bc3a79de8c4ae5b86d3d75a8b77e44404b0f4261714306e3ad248d8ab0951",
+      "declared_license": "MIT",
+      "declared_license_files": [
+        "LICENSE"
+      ],
+      "requires_python": null,
+      "requires_dist": [],
+      "wheel_tags": [
+        "cp312-cp312-win_amd64"
+      ],
+      "project_home": "https://github.com/google/brotli",
+      "provenance": "Downloaded from PyPI during release preparation (source recorded by release task); preserved pip log confirms wheel names and download/save operations. Original download URLs and index URL are not present in the log or independently recorded.",
+      "zip_crc_check": "passed",
+      "preserved_metadata_and_notices": [
+        {
+          "wheel_path": "Brotli-1.1.0.dist-info/METADATA",
+          "package_path": "dependencies/notices/Brotli-1.1.0.dist-info/METADATA",
+          "bytes": 5627,
+          "sha256": "85ac53d203aaab7fe216afbfcdf022584c5150e460f1ce0ef3077fe799e10965"
+        },
+        {
+          "wheel_path": "Brotli-1.1.0.dist-info/WHEEL",
+          "package_path": "dependencies/notices/Brotli-1.1.0.dist-info/WHEEL",
+          "bytes": 102,
+          "sha256": "683ae059f11de4073b589cc7b2bf74adc306887e0c1db017a025a9c8fe421017"
+        },
+        {
+          "wheel_path": "Brotli-1.1.0.dist-info/LICENSE",
+          "package_path": "dependencies/notices/Brotli-1.1.0.dist-info/LICENSE",
+          "bytes": 1103,
+          "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248"
+        }
+      ]
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "package_path": "dependencies/wheels/et_xmlfile-2.0.0-py3-none-any.whl",
+      "bytes": 18059,
+      "sha256": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa",
+      "declared_license": "MIT",
+      "declared_license_files": [
+        "LICENCE.python",
+        "LICENCE.rst",
+        "AUTHORS.txt"
+      ],
+      "requires_python": ">=3.8",
+      "requires_dist": [],
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "project_home": "https://foss.heptapod.net/openpyxl/et_xmlfile",
+      "provenance": "Downloaded from PyPI during release preparation (source recorded by release task); preserved pip log confirms wheel names and download/save operations. Original download URLs and index URL are not present in the log or independently recorded.",
+      "zip_crc_check": "passed",
+      "preserved_metadata_and_notices": [
+        {
+          "wheel_path": "et_xmlfile-2.0.0.dist-info/METADATA",
+          "package_path": "dependencies/notices/et_xmlfile-2.0.0.dist-info/METADATA",
+          "bytes": 2711,
+          "sha256": "0e97d7ea909ed0fbe03d88bc8b6f58677cee1b07bd3353ce361cd2405915204e"
+        },
+        {
+          "wheel_path": "et_xmlfile-2.0.0.dist-info/WHEEL",
+          "package_path": "dependencies/notices/et_xmlfile-2.0.0.dist-info/WHEEL",
+          "bytes": 91,
+          "sha256": "1e20998f3bb2e83c3485d5f94772c214f0e6152e015a5f07fbc5b7f577e6817e"
+        },
+        {
+          "wheel_path": "et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "package_path": "dependencies/notices/et_xmlfile-2.0.0.dist-info/LICENCE.python",
+          "bytes": 14688,
+          "sha256": "4ccdaaebc0f44b83720ec0399bb7ab329adce067dd62f73c5535a2dc05628ab2"
+        },
+        {
+          "wheel_path": "et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "package_path": "dependencies/notices/et_xmlfile-2.0.0.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e"
+        },
+        {
+          "wheel_path": "et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "package_path": "dependencies/notices/et_xmlfile-2.0.0.dist-info/AUTHORS.txt",
+          "bytes": 82,
+          "sha256": "7f038029ea5463605dd2278d300099a381bce9e90dda83ccab2042346b6c8107"
+        }
+      ]
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "package_path": "dependencies/wheels/openpyxl-3.1.5-py2.py3-none-any.whl",
+      "bytes": 250910,
+      "sha256": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2",
+      "declared_license": "MIT",
+      "declared_license_files": [
+        "LICENCE.rst"
+      ],
+      "requires_python": ">=3.8",
+      "requires_dist": [
+        "et-xmlfile"
+      ],
+      "wheel_tags": [
+        "py2-none-any",
+        "py3-none-any"
+      ],
+      "project_home": "https://openpyxl.readthedocs.io",
+      "provenance": "Downloaded from PyPI during release preparation (source recorded by release task); preserved pip log confirms wheel names and download/save operations. Original download URLs and index URL are not present in the log or independently recorded.",
+      "zip_crc_check": "passed",
+      "preserved_metadata_and_notices": [
+        {
+          "wheel_path": "openpyxl-3.1.5.dist-info/METADATA",
+          "package_path": "dependencies/notices/openpyxl-3.1.5.dist-info/METADATA",
+          "bytes": 2510,
+          "sha256": "23f80ca9830dd89435da1710f26deda8f81e5409287e74540210c72627a4ad96"
+        },
+        {
+          "wheel_path": "openpyxl-3.1.5.dist-info/WHEEL",
+          "package_path": "dependencies/notices/openpyxl-3.1.5.dist-info/WHEEL",
+          "bytes": 110,
+          "sha256": "0d96a30f8a702d6b9eef40807dced86b14f5c0b51c88d06f37f4d372f5e996d1"
+        },
+        {
+          "wheel_path": "openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "package_path": "dependencies/notices/openpyxl-3.1.5.dist-info/LICENCE.rst",
+          "bytes": 1131,
+          "sha256": "0c84bb42f5d367e5ebf9fc2dde35b16141df5ee0fdc189250858bc6c5560f69e"
+        }
+      ]
+    }
+  ],
+  "download_provenance": {
+    "source": "PyPI, per this release preparation task record",
+    "log_path": "dependencies/download.log",
+    "log_bytes": 741,
+    "log_sha256": "fc788e366007488710461e2a5c26425b223dd0529321c14d3d4a15f2d8da15b1",
+    "log_evidence": "pip download records exact wheel filenames, Downloading operations, Saved paths and successful completion; it does not include an index URL or original file URL.",
+    "original_download_urls": "not independently recorded"
+  }
+}

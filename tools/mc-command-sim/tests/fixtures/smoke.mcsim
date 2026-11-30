@@ -1,0 +1,6 @@
+ent(type=armor_stand, position=(1, 2, 3), name="probe")
+
+test isolated_declaration_and_command:
+    /tag @e[name=probe] add observed
+    /tag @e[name=probe] list
+    expect entity @e[tag=observed] == 1

@@ -1,0 +1,11 @@
+{
+  "asset": "nxs-video-corpus.json",
+  "imported_from": "skill-packages/nxs-video-knowledge",
+  "source_skill_version": "2.0.0",
+  "source_snapshot": "2026-11-25",
+  "integrated_on": "2026-11-27",
+  "record_count": 19,
+  "transformation": "Retained video ID, URL, title, date, duration, source_reference, MCT-local mct_route, review method/status and game-test field; removed external local-media/frame-hash paths and uploader image URLs.",
+  "review_status": "Imported metadata and existing analysis index. This integration did not re-watch or re-verify the videos.",
+  "minecraft_runtime_tested": false
+}

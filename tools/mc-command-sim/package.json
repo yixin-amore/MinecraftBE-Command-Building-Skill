@@ -1,0 +1,12 @@
+{
+  "name": "mctskill-command-sim-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "mctool": "node mctool.ts",
+    "test": "node --test vendor/tests/*.test.ts tests/*.test.ts"
+  }
+}

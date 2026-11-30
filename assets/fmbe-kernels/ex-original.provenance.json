@@ -1,0 +1,53 @@
+{
+  "protocol": "EX FMBE original simulator published 3D block prelude",
+  "source_url": "https://ex-fmbe-simulator.ora-san.org/",
+  "source_page_version": "v.6b79",
+  "snapshot_saved_date": "2026-11-25",
+  "snapshot_verified_date": "2026-11-25",
+  "source_html_sha256": "9a48922b278fc4858a13ad5104a85f58fc5acaa17a1527e054c86f37d7c35c84",
+  "verification_source": "Previously saved original HTML, checked directly against the extractor. A new network fetch in this refactor did not succeed; this record does not claim the current live website is unchanged.",
+  "original_html_bundled": false,
+  "prelude_commands_bundled": false,
+  "extractor": "../../scripts/extract_ex_prelude.py",
+  "source_selector": "@e[tag=expro,tag=!2D]",
+  "command_count": 5,
+  "animations": [
+    "animation.player.sleeping",
+    "animation.creeper.swelling",
+    "animation.ender_dragon.neck_head_movement",
+    "animation.warden.move",
+    "animation.player.attack.rotations"
+  ],
+  "controllers": [
+    "controller.animation.fox.move",
+    "exfmbe.3d_blocks.anim1",
+    "wiki:fmbe.3d_blocks.anim2",
+    "wiki:fmbe.3d_blocks.anim3",
+    "wiki:fmbe.3d_blocks.anim4"
+  ],
+  "public_defaults": {
+    "xpos": 0,
+    "ypos": 0.5,
+    "zpos": 0,
+    "xrot": 0,
+    "yrot": 0,
+    "zrot": 0,
+    "scale": 1,
+    "extend_scale": 1,
+    "extend_xrot": -90,
+    "extend_yrot": 0,
+    "xbasepos": 0,
+    "ybasepos": 0,
+    "zbasepos": 0,
+    "rotatex": 0,
+    "rotatez": 0,
+    "rotatey": 0
+  },
+  "validation": {
+    "source_text_checked": true,
+    "extraction_checked": true,
+    "full_simulator_preview_run": false,
+    "minecraft_game_run": false
+  },
+  "distribution_note": "The extractor is included; the website program, textures and third-party prelude are not redistributed. Retain source attribution and check the applicable upstream licence before redistributing extracted upstream code."
+}

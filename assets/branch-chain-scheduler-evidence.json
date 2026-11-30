@@ -1,0 +1,315 @@
+{
+  "schema": "mctskill.branch-chain-scheduler-evidence.v1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "upstream": {
+    "repository": "https://github.com/guantou-guantou/Minecraft-Command-Simulator",
+    "revision": "7addd9eeb4429d0910d832f69d4b28aa3712022d",
+    "vendor_modified": false
+  },
+  "evidence": [
+    "SRC",
+    "SIM"
+  ],
+  "minecraft_game_tested": false,
+  "path_base": "Skill package root; all required files are bundled",
+  "test_command": "node --test tools/mc-command-sim/tests/branch-chain.test.ts",
+  "runtime": "Node.js 24+",
+  "summary": {
+    "tests": 25,
+    "pass": 25,
+    "fail": 0,
+    "meaning": "Matches fixed local simulator behavior, including deliberate model-gap regression probes; not Minecraft game validation or original-video reproduction."
+  },
+  "sha256_files": {
+    "tools/mc-command-sim/vendor/src/engine/simulation.ts": "8e4d5c1ee104cffba84be3b421fcd3778dd6722ed90f34a0dac6d07d959ea1c1",
+    "tools/mc-command-sim/vendor/src/engine/world.ts": "290bd00afa8971ccce2945469677c3dcc23f216c955795dbe6d106fb40b088ff",
+    "tools/mc-command-sim/vendor/src/engine/world-commands.ts": "2878e5165867e68b6aa90db1d00a40dc57fc76f0689f4368c743a74ecf693c7d",
+    "tools/mc-command-sim/vendor/src/engine/commands.ts": "6ab799d59582d6a8b4c2e9be30534bfdfa67bf8378c5be3ef877c78ba6adfd75",
+    "tools/mc-command-sim/vendor/src/language/parser.ts": "30260ea33db214fb574839ec635489fb74ccb2d7d9f1d06f3964fbbf52caa875",
+    "tools/mc-command-sim/tests/branch-chain.test.ts": "13fa2dbab4cbdc7ceb45e9d2774c7a468ac2f963ff8b3c51d7f5118f5ece4880"
+  },
+  "test_results": [
+    {
+      "number": 1,
+      "id": "conditional-continuation-virtual",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "失败条件块只跳过自身，后续无条件块仍执行。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 2,
+      "id": "conditional-continuation-physical",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "物理布局中也会继续到无条件后继。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 3,
+      "id": "air-gap-vs-immediate",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "空气缺口阻断物理遍历；即时runChain忽略缺口。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 4,
+      "id": "turn-back-direction",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "转角条件判断本方块朝向的背后，不必是控制流来路。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 5,
+      "id": "blank-connector-same-tick",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "真实setblock创建空chain连接器，模型同tick到达尾部。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 6,
+      "id": "blank-connector-result",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "空连接器last=false，其后条件块跳过。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 7,
+      "id": "clone-payload-same-tick",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "真实clone复制cb命令元数据，模型同tick运行克隆后继。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 8,
+      "id": "remove-successor",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "运行时移除下一格立即停止该次遍历。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 9,
+      "id": "remove-queued-delayed",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "已排队延迟后继被移除，到期按位置读取成为无操作。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 10,
+      "id": "repeat-delay-vs-immediate",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "调度器遵循repeat/chain延时；runChain忽略时序。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 11,
+      "id": "interleaved-chain-jobs",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "多个入口逐作业交错，非全链原子事务或并行CPU线程。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 12,
+      "id": "redstone-no-neighbor-update",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "放置相邻红石块不自动激活impulse；须显式activate。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 13,
+      "id": "cloned-repeat-no-autoactivation",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "克隆always-on repeat不自动登记运行；须显式activate。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 14,
+      "id": "duplicate-impulse-same-tick",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "同tick重复激活impulse会执行两次。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 15,
+      "id": "cyclic-reentry-no-dedup",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "闭合环重复运行直到作业上限，缺少同tick节点去重。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 16,
+      "id": "global-job-cap",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "独立链共享当tick作业cap，未证明等价于游戏链上限口径。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 17,
+      "id": "unchanged-setblock-false",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "相同ID/states的setblock第二次返回false。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 18,
+      "id": "replacement-stale-last",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "替换原成功块不会使旧last缓存失效。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 19,
+      "id": "conditional-repeat-dsl-gap",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "DSL拒绝首块conditional repeat，物理引擎夹具可表达。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 20,
+      "id": "trunk-success-latch",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "主干停更时last=true锁存；输入变化不会自动刷新。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 21,
+      "id": "failed-repeat-still-queues-tail",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "条件repeat失败仍排无条件尾部，无法验视频整支链静态。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 22,
+      "id": "false-refresh-queue-order",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "支链已入队时false刷新可能下tick才影响入口，非通用固定延迟。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 23,
+      "id": "entry-order-sensitive",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "交换同tick入口顺序影响第一tick结果。",
+      "interpretation": "local-model-behavior"
+    },
+    {
+      "number": 24,
+      "id": "fresh-instance-cache-empty",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "复制方块元数据到新Simulation不复制主干last缓存。",
+      "interpretation": "model-gap"
+    },
+    {
+      "number": 25,
+      "id": "reset-cache-cleared",
+      "status": "pass",
+      "evidence": "SIM",
+      "finding": "reset清空队列和last缓存，不是游戏存档重载模拟。",
+      "interpretation": "model-gap"
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/simulation.ts",
+      "lines": [
+        147,
+        167
+      ],
+      "finding": "Immediate runChain iterates declared nodes and ignores physical topology/mode/power/delay."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/simulation.ts",
+      "lines": [
+        231,
+        249
+      ],
+      "finding": "Single queue processes due jobs and uses global per-tick job cap."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/simulation.ts",
+      "lines": [
+        263,
+        289
+      ],
+      "finding": "Physical runBlock checks cached behind-last and still queues adjacent chain after failed condition, regardless of rep/cha mode."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/simulation.ts",
+      "lines": [
+        62,
+        77
+      ],
+      "finding": "Reset clears queue/states/blockRt; no persistent command-block success restoration."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/language/parser.ts",
+      "lines": [
+        350,
+        350
+      ],
+      "finding": "Parser unconditionally diagnoses conditional first block, including repeat entry."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/world-commands.ts",
+      "lines": [
+        137,
+        184
+      ],
+      "finding": "Clone copies block payload; does not copy Simulation runtime maps."
+    },
+    {
+      "path": "tools/mc-command-sim/vendor/src/engine/commands.ts",
+      "lines": [
+        339,
+        355
+      ],
+      "finding": "Setblock writes ID/states and returns zero when unchanged."
+    }
+  ],
+  "core_video_performance_claim": {
+    "claim_under_study": "2023条件循环支链：主干失败后支链静态，减少后继遍历/执行成本。",
+    "validated_by_simulator": false,
+    "game_claim_disproved": false,
+    "reason": "runBlock conditions only skip the current command and still queue the unconditional chain successor. It lacks distinct failed-repeat chain-entry semantics needed to evaluate this claim. The observed tail execution is a model limitation, not a game counterexample.",
+    "required_external_verification": [
+      "目标版本conditional repeat失败是否不启动chain后继",
+      "主干停止更新和false刷新顺序",
+      "同tick节点去重及跨支链执行次序",
+      "真实红石/克隆激活和存档/区块重载",
+      "真实访问量、TPS和负载收益"
+    ]
+  },
+  "limitations": [
+    "No automatic redstone neighbor updates or runtime-cloned repeating-entry activation.",
+    "No same-tick node-visitation deduplication; duplicate impulse activation and cycles can repeat.",
+    "Global queue cap is not demonstrated equivalent to Bedrock maxcommandchainlength accounting.",
+    "Block replacement does not invalidate cached last/power.",
+    "DSL rejects conditional first blocks; relevant tests use explicit physical-block fixtures, not accepted DSL text.",
+    "Failed conditional repeat still queues chain tail, so this model cannot validate original-video idle-branch performance.",
+    "Reset/fresh-instance tests are model lifecycle probes, not Minecraft save/chunk-reload tests.",
+    "No Minecraft runtime, original-video reproduction or server performance measurement was performed."
+  ]
+}

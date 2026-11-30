@@ -1,10 +1,27 @@
 ---
 name: mcbe-command-blocks
-description: "Minecraft 基岩版（网易 1.21.130）命令 + 建筑双栈。建筑：场地与体量（631/黄金比例）、四层立面、屋顶塔尖、材质板、内饰动线、灯光、奇观、地形；brief→ArchSpec/ArchBuilder→体素→预览→schematic/BDX/mcstructure/fill 批。命令：DSL→spec→cbc、execute/选择器、dummy 计分板状态机、impulse/repeat/chain、条件链、C-tick、BDX、FMBE/MBE、数据化 RPG、菜单/商店/门锁/波次等地图逻辑；UI/音效：24 版式、动效、分层音效与旋律目录。Use for Minecraft building/architecture (cathedral, castle, lobby, interior, terrain, landmark, schematic/BDX/fill) AND Bedrock command blocks/command systems. 静态建筑不要用命令方块逐块搭建；命令栈只做动态机关/交互/演出。Do NOT use for Java Edition datapacks or Java-only syntax."
-whenToUse: "当用户要求网易/基岩版/MCBE 指令、命令方块链、计分板逻辑、BDX，或设计/建造/改造 Minecraft 建筑（教堂、城堡、主城、大厅、内饰、地形、地标）、按参考图/结构复刻、导出 schematic/BDX/mcstructure/fill，或设计游戏内 UI/菜单/HUD/音效时。"
+description: "Minecraft 基岩版（网易 1.21.130）命令 + 建筑 + 技术工程三栈。技术工程：命令解析/模拟、mcstructure/BDX 构建回读、NXS/FMBE 研究、几何/拓扑验证、证据分级；当消息以 mct/ 或 mct/pv 开头时优先使用本 skill 的技术工具链。建筑：场地与体量、立面、屋顶、内饰、灯光、地形、schematic/BDX/mcstructure/fill。命令：DSL→spec→cbc、execute/选择器、dummy 计分板状态机、命令链、条件链、C-tick、数据化 RPG、菜单/门锁/波次。Use for Bedrock technical engineering, command blocks/systems, and Minecraft building. 静态建筑不要用命令方块逐块搭建。Do NOT use for Java Edition datapacks or Java-only syntax."
+whenToUse: "当用户输入以 mct/ 或 mct/pv 开头，或要求网易/基岩版/MCBE 命令解析、离线模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究验证、命令方块链、计分板逻辑、建筑/内饰/地形/结构复刻、UI/菜单/HUD/音效时使用。"
+metadata:
+  version: "5.0.0"
+  triggers: ["mct/", "mct/pv"]
 ---
 
 # MCBE 命令与命令方块链
+
+## 技术工程模式（mct/、mct/pv）
+
+用户消息以 `mct/` 或 `mct/pv` 开头时，优先走本 skill 的技术工具链，而不是只给常规命令字符串：
+
+```text
+python scripts/mct.py list -q <主题>
+python scripts/mct.py doctor
+python scripts/mct.py run <工具ID> -- <参数>
+```
+
+`mct/pv` 表示用户已选择预览流程，直接执行，不再询问是否预览。普通 `mct/` 不代表同意预览；大型且视觉/交互动画方案未定稿时，先简述流程并询问一次。
+
+技术工程要求区分证据层级：命令可解析、模拟器已实现、静态审计通过、目标游戏实测是四件事；离线结果不得表述成 Minecraft 实机结果。工具目录、离线依赖、完整源码和整包验证见 [全量工具包](references/full-toolkit.md)、[通用工具链](references/toolchain.md)。
 
 > **双栈，不是主从**：
 > - 命令系统：`DSL → spec → cbc → 结构文件`；只负责动态机关、交互、演出。

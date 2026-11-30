@@ -1,0 +1,29 @@
+{
+  "source": "https://wiki.bedrock.dev/commands/display-entities.html",
+  "retrieved": "2026-11-25",
+  "scope": "Executable command examples extracted verbatim, not a full manual. Advanced systems are labelled BETA by upstream.",
+  "license_status": "The source page and attribution are recorded; a specific reuse license has not been independently established.",
+  "redistribution_note": "Keep these excerpts with this provenance record and verify upstream terms before publishing the package more broadly.",
+  "records": [
+    {
+      "path": "classic-8.commands.txt",
+      "commands": 8,
+      "sha256": "16528eca647f149b2415e06f415f3232278ac1910820d0c7ca04e85c7dd4cbd7"
+    },
+    {
+      "path": "advanced-3d-5.commands.txt",
+      "commands": 5,
+      "sha256": "5dd8615423e381325c593cd1d16b460683342ec9a0bb20646112061c3d5ddf67"
+    },
+    {
+      "path": "advanced-2d-5.commands.txt",
+      "commands": 5,
+      "sha256": "ed228f47f6dbaa2b80d1cea9f37b40ac83d44f76ea1cbf362645a9a304736c8d"
+    },
+    {
+      "path": "advanced-items-5.commands.txt",
+      "commands": 5,
+      "sha256": "59f9d25f10795d7733064819f7e7886d9e4e0a2052f879a0294d748f1f0ce8cc"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "counts": [2, 1, 1],
+  "spacing": [1, 1, 1],
+  "center": [0, 0, 0],
+  "yawTag": "probe_yaw",
+  "pitchTag": "probe_pitch",
+  "action": "particle minecraft:basic_flame_particle ~ ~ ~",
+  "helperPos": [8, 8, 8]
+}

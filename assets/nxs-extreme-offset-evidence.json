@@ -1,0 +1,42 @@
+{
+  "topic": "NXS extreme-coordinate/offset encoding and staged re-encoding",
+  "review_date": "2026-11-26",
+  "evidence_labels": ["SRC", "OBS", "MATH"],
+  "primary_supplied_material": {
+    "description": "User-supplied original command table rechecked against sampled frames of the local source video",
+    "source_video": "BV1rrHpzuE1i",
+    "source_table_sha256": "c1b2e292b02e2cd7899581f963ebb8ea676adaf725b79512037946fc58941caf",
+    "review_note_sha256": "b47ec1d0fe2e3ab7ed50dcb768bd680a8186665c00679a2567a5f2fec68017a2",
+    "diff_note_sha256": "4c5a13914be6a988553867a36c562c352b7a780ad1bf2d0f72f5d2a70c76f73d",
+    "normalized_command_table_sha256": "81cb18824aaebf68dbb78ca62909414fad34d13ad384579a7435d1afb2e0edce"
+  },
+  "observed_time_anchors": [
+    {
+      "time": "10:20",
+      "observation": "A finite per-batch branch sequence and a large vertical encoding offset are visible in the sampled source frame."
+    },
+    {
+      "time": "14:08",
+      "observation": "The next-stage operation re-encodes existing samples rather than creating another batch."
+    },
+    {
+      "time": "15:12",
+      "observation": "The staged re-encoding preserves the existing sample entity position/state before continuing the transform."
+    }
+  ],
+  "derived_checks": {
+    "batch_leaf_counts": {
+      "source_fishing_setup": 256,
+      "source_semi_automatic_setup": 16,
+      "retired_application_build": 1024
+    },
+    "material_coordinate_frame_difference": "The supplied table uses world-relative '~' components at the re-encoding step; an older transcription changed them to local '^' components. They are not interchangeable after orientation changes.",
+    "mcsim_probe": "The bundled MCSim test checks that `positioned` changes only the execution context and that a missing rebase can move the target to an extreme relative destination. This is SIM evidence only."
+  },
+  "limitations": [
+    "No new Minecraft/NetEase game execution was performed for this record.",
+    "The unique first failure cause of the retired application structure was not established.",
+    "Displayed frames and the supplied table support only the recorded segments; they are not a claim of full-frame manual review.",
+    "The original commands are research evidence, not an installation-ready example or template."
+  ]
+}

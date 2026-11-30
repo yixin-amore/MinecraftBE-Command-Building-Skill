@@ -1,0 +1,231 @@
+{
+  "schema": "mctskill.tool-catalog.v1",
+  "description": "Executable capabilities shipped with MCT; paths are relative to this package, not a workspace.",
+  "policy": {
+    "examples": "No deployable gameplay examples; UI/audio may contain concrete design examples.",
+    "evidence": "Levels describe the evidence a tool can produce. Success must be assessed from the invocation report; catalog membership is not a completed validation.",
+    "target_game": "not_run; parsing, file readback, static analysis, mathematical derivation and offline simulation are separate from target-game testing.",
+    "dependencies": "Python 3.10+ for this launcher and Python tools. Node.js 24+ only for Node tools. brotli only for BDX compressed IO; openpyxl only for rebuilding Molang XLSX data. No automatic installs/downloads."
+  },
+  "tools": [
+    {
+      "id": "command-lookup", "title": "命令语法资料查询", "runtime": "python",
+      "path": "scripts/command_lookup.py", "args": [],
+      "files": ["assets/syntax/chelper-snapshot.json.gz"], "dependencies": [],
+      "keywords": ["command", "syntax", "CHelper", "命令", "语法", "版本", "查询"],
+      "evidence": ["SRC"], "summary": "按命令名与版本前缀查询随包 CHelper 语法快照。",
+      "scope": "Reference lookup only; does not parse a complete command or validate a target game.",
+      "usage": "--versions"
+    },
+    {
+      "id": "syntax", "title": "单条命令解析与模拟器支持查询", "runtime": "node",
+      "path": "tools/mc-command-sim/mctool.ts", "args": ["syntax"],
+      "files": ["tools/mc-command-sim/vendor/src/language/grammar.ts", "tools/mc-command-sim/vendor/src/language/cmdlint.ts", "tools/mc-command-sim/vendor/src/engine/builtins.ts"], "dependencies": [],
+      "keywords": ["command", "syntax", "parser", "命令", "语法", "解析", "MCSim"],
+      "evidence": ["SRC"], "summary": "分别输出固定 MCSim 语法快照接受状态和引擎实现覆盖。",
+      "scope": "valid/invalid/not_parsed is snapshot grammar evidence; full/record_only/unsupported describes an offline engine subset. Exit 3 means insufficient grammar coverage.",
+      "usage": "\"say probe\""
+    },
+    {
+      "id": "simulate", "title": "MCSim 场景离线执行", "runtime": "node",
+      "path": "tools/mc-command-sim/mctool.ts", "args": ["simulate"],
+      "files": ["tools/mc-command-sim/vendor/src/engine/simulation.ts", "tools/mc-command-sim/vendor/src/language/parser.ts", "tools/mc-command-sim/vendor/src/engine/testrun.ts"], "dependencies": [],
+      "keywords": ["command", "MCSim", "simulation", "命令", "模拟", "调度", "测试"],
+      "evidence": ["SIM"], "summary": "运行 .mcsim 场景、场景内期望或显式 tick 调度。",
+      "scope": "Bundled offline engine only; runChain ignores physical gaps/delays/repeat. --ticks uses scheduler with documented model gaps. No real physics, multiplayer safety or game-performance proof.",
+      "usage": "path/to/test.mcsim --test"
+    },
+    {
+      "id": "nxs", "title": "NX 执行树离线探针", "runtime": "node",
+      "path": "tools/mc-command-sim/mctool.ts", "args": ["nxs"],
+      "files": ["tools/mc-command-sim/vendor/src/plugins/nxtree/core.ts"], "dependencies": [],
+      "keywords": ["NXS", "NX", "tree", "grid", "执行树", "网格", "模拟"],
+      "evidence": ["SIM"], "summary": "在固定 NX 插件中生成执行式并比较模拟叶端与预期网格。",
+      "scope": "Model branch/coordinate results only; no game block updates, entity-pool behavior, command limits or game performance verification.",
+      "usage": "path/to/nx-spec.json"
+    },
+    {
+      "id": "molang", "title": "Molang 子集离线求值", "runtime": "node",
+      "path": "tools/mc-command-sim/mctool.ts", "args": ["molang"],
+      "files": ["tools/mc-command-sim/vendor/src/engine/molang.ts"], "dependencies": [],
+      "keywords": ["Molang", "expression", "math", "表达式", "公式", "模拟"],
+      "evidence": ["SIM"], "summary": "求值固定 MCSim Molang 子集，接受显式变量、时间和位置输入。",
+      "scope": "Only implemented syntax/math/query branches; unknown runtime queries may return zero and do not establish game semantics. No original animation-controller execution.",
+      "usage": "\"v.x=math.sin(30); return v.x\""
+    },
+    {
+      "id": "fmbe-command", "title": "FMBE 常量参数赋值提取", "runtime": "node",
+      "path": "tools/mc-command-sim/mctool.ts", "args": ["fmbe-command"],
+      "files": ["tools/mc-command-sim/vendor/src/plugins/fmbe/core.ts"], "dependencies": [],
+      "keywords": ["FMBE", "playanimation", "constant", "狐狸", "参数", "常量"],
+      "evidence": ["SRC"], "summary": "读取 playanimation 中可识别的常量变量赋值。",
+      "scope": "Constant assignment extraction only; no dynamic-expression evaluation, model compilation, graphical preview or target-client rendering.",
+      "usage": "\"playanimation @s animation.player.attack.positions none 0 v.xrot=35; wiki:setvariable\""
+    },
+    {
+      "id": "command-audit", "title": "命令文本与结构静态审计", "runtime": "python",
+      "path": "scripts/command_audit.py", "args": [], "files": ["scripts/structure_io.py"], "dependencies": [],
+      "keywords": ["command", "audit", "layout", "FMBE", "命令", "审计", "布局"],
+      "evidence": ["STATIC"], "summary": "保守检查命令文本、命令方块布局与可选 FMBE 参数写入关系。",
+      "scope": "Absence of findings does not prove semantics, multiplayer isolation, controller scheduling or actual FMBE rendering.",
+      "usage": "path/to/input.mcstructure --out path/to/audit.json"
+    },
+    {
+      "id": "build-structure", "title": "mcstructure 构建与二进制回读", "runtime": "python",
+      "path": "scripts/build_structure.py", "args": [], "files": ["scripts/structure_io.py"], "dependencies": [],
+      "keywords": ["structure", "NBT", "builder", "mcstructure", "结构", "构建", "回读"],
+      "evidence": ["STATIC", "BINARY_READBACK"], "summary": "从明确 JSON spec 生成独立 .mcstructure 与清单并执行回读。",
+      "scope": "Schema, NBT and binary consistency only; target version integers must be supplied from reliable evidence. No command/game behavior validation.",
+      "usage": "--example"
+    },
+    {
+      "id": "structure-io", "title": "mcstructure 小端 NBT 检查", "runtime": "python",
+      "path": "scripts/structure_io.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["structure", "NBT", "mcstructure", "结构", "回读", "检查"],
+      "evidence": ["BINARY_READBACK"], "summary": "解码小端结构 NBT，输出方块、状态和命令检查数据。",
+      "scope": "Bundled NBT/structure contract only; not the Minecraft file parser or a target-game import test.",
+      "usage": "path/to/input.mcstructure --json path/to/readback.json"
+    },
+    {
+      "id": "bdx-io", "title": "BDX 子集读写", "runtime": "python",
+      "path": "scripts/bdx_io.py", "args": [], "files": ["scripts/build_structure.py", "scripts/structure_io.py"], "dependencies": ["brotli"],
+      "keywords": ["BDX", "structure", "compression", "结构", "压缩", "回读"],
+      "evidence": ["BINARY_READBACK"], "summary": "按已实现 opcode 子集构建或检查 BDX；压缩 IO 需要 brotli。",
+      "scope": "Unsupported opcodes/signatures are rejected; compression dependency affects BDX IO only. No generic BDX compatibility or game-import guarantee.",
+      "usage": "--help"
+    },
+    {
+      "id": "structure-graph", "title": "命令链拓扑与门控静态分析", "runtime": "python",
+      "path": "scripts/structure_graph.py", "args": [], "files": ["scripts/structure_io.py", "scripts/command_audit.py"], "dependencies": [],
+      "keywords": ["structure", "graph", "topology", "chain", "结构", "拓扑", "命令链", "门控", "静态"],
+      "evidence": ["STATIC"], "summary": "读取显式 nodes 图或 .mcstructure，报告空间链连接、条件与复核项。",
+      "scope": "Static topology only; in_game=not_run. Does not simulate success-state timing, repair NBT or prove game scheduling. Review findings are not input errors.",
+      "usage": "path/to/graph.json --json path/to/graph-report.json"
+    },
+    {
+      "id": "nxs-geometry", "title": "NXS 曲率与误差预算", "runtime": "python",
+      "path": "scripts/nxs_geometry.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["NXS", "geometry", "curvature", "budget", "几何", "曲率", "误差", "预算"],
+      "evidence": ["DERIVED"], "summary": "计算理想球冠误差、半径与切向预算并核对数值不变量。",
+      "scope": "Ideal numerical geometry; not command, Molang, redstone, coordinate-domain or target-game execution.",
+      "usage": "self-test"
+    },
+    {
+      "id": "nxs-video-geometry", "title": "NXS 研究几何与成本计数", "runtime": "python",
+      "path": "scripts/nxs_video/geometry_check.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["NXS", "NX", "reflection", "cost", "几何", "反弹", "计数", "负坐标"],
+      "evidence": ["DERIVED"], "summary": "计算球面近似、满分叉树上下文数、理想反射和负坐标 floor。",
+      "scope": "Mathematics and context counts; no game runtime, command-cost timing or actual reflection collision.",
+      "usage": "nx-cost -b 2 -d 8"
+    },
+    {
+      "id": "nxs-coordinate-models", "title": "NXS 坐标模型", "runtime": "python",
+      "path": "scripts/nxs_video/coordinate_models.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["NXS", "coordinates", "compass", "polygon", "坐标", "大数圆规", "局部坐标", "凸区域"],
+      "evidence": ["DERIVED"], "summary": "计算 NX 网格、大数圆规理想读出、局部基和多边形数学模型。",
+      "scope": "Exact/high-precision numerical models only; does not prove target-version coordinate range, entity behavior or command sequence execution.",
+      "usage": "local-frame --yaw 90 --pitch 0"
+    },
+    {
+      "id": "nxs-noise-math", "title": "NXS 噪声与算术模型", "runtime": "python",
+      "path": "scripts/nxs_video/noise_math.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["NXS", "noise", "arithmetic", "噪声", "插值", "算术", "误差"],
+      "evidence": ["DERIVED"], "summary": "计算四角值/梯度噪声、fade 插值与小角平方差误差。",
+      "scope": "Deterministic mathematical model; no reconstruction or execution of a complete video command system.",
+      "usage": "self-test"
+    },
+    {
+      "id": "nxs-verify-geometry", "title": "NXS 数学不变量回归", "runtime": "python",
+      "path": "scripts/nxs_video/verify_geometry_invariants.py", "args": [], "files": ["scripts/nxs_video/geometry_check.py"], "dependencies": [],
+      "keywords": ["NXS", "invariant", "geometry", "验证", "回归", "不变量", "几何"],
+      "evidence": ["DERIVED"], "summary": "执行独立数值与高精度不变量核对。",
+      "scope": "Checks mathematics implemented in the research helper; does not start Minecraft or establish source-video/game equivalence.",
+      "usage": ""
+    },
+    {
+      "id": "fmbe-geometry", "title": "FMBE 中性几何与仿射矩阵", "runtime": "python",
+      "path": "scripts/fmbe_geometry.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["FMBE", "geometry", "affine", "matrix", "几何", "矩阵", "包围盒"],
+      "evidence": ["DERIVED"], "summary": "处理三维盒体、相机、仿射组合和相对变换。",
+      "scope": "Neutral numerical geometry; not an FMBE kernel simulator, model compiler, server collision model or rendered-client validation.",
+      "usage": "self-test"
+    },
+    {
+      "id": "extract-ex-prelude", "title": "本地 EX 前置提取", "runtime": "python",
+      "path": "scripts/extract_ex_prelude.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["EX", "FMBE", "HTML", "extract", "前置", "提取", "狐狸"],
+      "evidence": ["SRC"], "summary": "只从调用者提供的本地 EX HTML 提取匹配的前置与数值参数。",
+      "scope": "No bundled original HTML and no network fetching. Matching source extraction does not validate dynamic animation, external writers or client rendering.",
+      "usage": "--help"
+    },
+    {
+      "id": "molang-query", "title": "Molang 源表与解释检索", "runtime": "python",
+      "path": "scripts/molang_query.py", "args": [], "files": ["assets/molang-expression-catalog.json"], "dependencies": [],
+      "keywords": ["Molang", "query", "formula", "symbol", "公式", "符号", "源表", "查询"],
+      "evidence": ["USER_SOURCE", "DERIVED"], "summary": "按行、符号、动画与公式 ID 检索原始单元格、合并上下文和推导解释。",
+      "scope": "Reference and derived interpretation only; parser acceptance, offline evaluation and original animation-controller/game behavior are separate.",
+      "usage": "summary"
+    },
+    {
+      "id": "build-molang-catalog", "title": "重建 Molang 工作簿目录", "runtime": "python",
+      "path": "scripts/build_molang_catalog.py", "args": [],
+      "files": ["scripts/molang_semantics.py", "assets/molang-expression-source.xlsx"], "dependencies": ["openpyxl"],
+      "keywords": ["Molang", "XLSX", "catalog", "rebuild", "工作簿", "目录", "重建"],
+      "evidence": ["USER_SOURCE", "DERIVED"], "summary": "从 XLSX 重建原文、合并上下文、公式索引和数学解释；需要 openpyxl。",
+      "scope": "Writes catalog/provenance outputs. Spreadsheet reconstruction does not execute Molang or validate animation controllers; openpyxl is unnecessary for normal catalog queries.",
+      "usage": "--help"
+    },
+    {
+      "id": "ui-audio", "title": "UI 进度条与音效时间轴", "runtime": "python",
+      "path": "scripts/ui_audio.py", "args": [], "files": ["assets/audio-catalog.json"], "dependencies": [],
+      "keywords": ["UI", "HUD", "audio", "sound", "bar", "界面", "音效", "进度条", "时间轴"],
+      "evidence": ["STATIC"], "summary": "生成可编辑 rawtext 进度条与逐玩家声音命令时间轴。",
+      "scope": "Design output only; target syntax, fonts, sound IDs/timbre, receivers and actual visibility/audibility need target-client acceptance. UI/audio is the sole concrete design-example exception.",
+      "usage": "self-test"
+    },
+    {
+      "id": "artifact-inspect", "title": "Node 结构与 BDX 文件检查", "runtime": "node",
+      "path": "tools/mc-command-sim/artifacts.ts", "args": ["inspect"],
+      "files": ["tools/mc-command-sim/vendor/src/nbt/mcstructure.ts", "tools/mc-command-sim/vendor/src/nbt/nbt.ts", "tools/mc-command-sim/vendor/src/bdx/bdx.ts", "tools/mc-command-sim/vendor/src/convert/to-mcsim.ts", "tools/mc-command-sim/vendor/src/language/parser.ts"], "dependencies": [],
+      "keywords": ["artifact", "inspect", "NBT", "BDX", "mcstructure", "结构", "检查", "文件"],
+      "evidence": ["STATIC"], "summary": "以 Node 文件模型检查 .mcstructure 或 BDX；使用 Node 内置 Brotli。",
+      "scope": "Static file-model inspection only; no Python brotli dependency, game import or command execution. Force mode must be requested explicitly.",
+      "usage": "path/to/input.mcstructure --out path/to/inspection.json"
+    },
+    {
+      "id": "artifact-to-mcsim", "title": "结构文件转换为 MCSim 脚本", "runtime": "node",
+      "path": "tools/mc-command-sim/artifacts.ts", "args": ["to-mcsim"],
+      "files": ["tools/mc-command-sim/vendor/src/nbt/mcstructure.ts", "tools/mc-command-sim/vendor/src/nbt/nbt.ts", "tools/mc-command-sim/vendor/src/bdx/bdx.ts", "tools/mc-command-sim/vendor/src/convert/to-mcsim.ts", "tools/mc-command-sim/vendor/src/language/parser.ts"], "dependencies": [],
+      "keywords": ["artifact", "convert", "MCSim", "BDX", "mcstructure", "结构", "转换", "脚本"],
+      "evidence": ["STATIC"], "summary": "把 .mcstructure/BDX 转为 .mcsim 文件，支持显式偏移与实体选项。",
+      "scope": "Static format conversion only; generated DSL diagnostics return exit 2. Conversion does not execute the scene or validate physical scheduling/game equivalence.",
+      "usage": "path/to/input.mcstructure --out path/to/output.mcsim"
+    },
+    {
+      "id": "knowledge-query", "title": "随包研究文档与源码检索", "runtime": "python",
+      "path": "scripts/knowledge_query.py", "args": [], "files": [], "dependencies": [],
+      "keywords": ["knowledge", "search", "reference", "source", "研究", "文档", "源码", "检索", "目录"],
+      "evidence": ["SRC"], "summary": "对随包研究参考与源码进行关键词分页检索，并查看索引目录。",
+      "scope": "Text retrieval and source navigation only; a search hit is not parser, simulator or target-game evidence.",
+      "usage": "search QUERY --scope all --offset 0 --limit 10 --json"
+    },
+    {
+      "id": "verify-toolkit", "title": "工具集离线验证汇总", "runtime": "python",
+      "requires_runtimes": ["node"],
+      "path": "scripts/verify_toolkit.py", "args": [],
+      "files": ["scripts/skill_selfcheck.py", "scripts/fmbe_geometry.py", "scripts/nxs_geometry.py", "scripts/ui_audio.py"], "dependencies": [],
+      "keywords": ["verify", "toolkit", "quick", "full", "test", "验证", "工具集", "测试", "汇总"],
+      "evidence": ["OFFLINE"], "summary": "按 quick/full 模式运行包自检、Python 与 Node 测试，写 JSON 汇总并可保留完整日志。",
+      "scope": "Selected offline checks only; in_game=not_run. quick uses local Node tests; full also includes vendor Node tests and geometry/UI-audio self-tests. Node.js 24+ is needed by the selected suites; any failed step or missing Node returns exit 1. Optional Python dependencies retain their feature-specific boundaries. Not a mandatory gate for every task and not a game/performance certification.",
+      "usage": "--mode quick --out path/to/verification.json"
+    },
+    {
+      "id": "selfcheck", "title": "MCT 包完整性检查", "runtime": "python",
+      "path": "scripts/skill_selfcheck.py", "args": [], "files": ["SKILL.md", "manifest.json"], "dependencies": [],
+      "keywords": ["package", "selfcheck", "integrity", "manifest", "hash", "完整性", "清单", "校验"],
+      "evidence": ["STATIC"], "summary": "检查前置信息、清单路径、来源记录、已登记哈希与本地 Markdown 链接。",
+      "scope": "Package consistency only; no general YAML/content review, license determination or target-game execution.",
+      "usage": ""
+    }
+  ]
+}

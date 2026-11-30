@@ -1,5 +1,17 @@
 # MinecraftBE Commands & Building — AI Skill
 
+## 技术工程入口（mct/、mct/pv）
+
+本 skill 已融合 MCT 5.0 技术工具链：命令语法查询/解析/模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证和整包自检。
+
+```text
+python scripts/mct.py list -q <主题>
+python scripts/mct.py doctor
+python scripts/mct.py run <工具ID> -- <参数>
+```
+
+以 `mct/` 或 `mct/pv` 开头时优先使用技术工程模式；`mct/pv` 表示用户已选择预览流程。普通命令、建筑和 UI 仍走原有流程。技术工具需要 Python 3.10+，部分模拟工具需要 Node.js 24+。
+
 一个面向 AI 的 Minecraft 基岩版（Bedrock Edition）技能包：教模型写**基岩版命令**、设计**命令方块链**，并完成**建筑/内饰/奇观**的体素设计与导出。
 
 目标环境：**网易我的世界 1.21.130（协议 898）**。

@@ -1,0 +1,21 @@
+{
+  "schema": "mctskill.molang-expression-provenance.v2",
+  "source": {
+    "filename": "molang-expression-source.xlsx",
+    "sha256": "46bfc0dfb8a0568c00e2f526cdefcc957c329b84220edec6255e657f85c10065",
+    "bundled_path": "assets/molang-expression-source.xlsx",
+    "worksheet": "molang",
+    "header_row": [
+      "种类",
+      "变量/查询",
+      "所属动画ID",
+      "骨骼",
+      "效果表达式（position）",
+      "效果表达式（rotation）"
+    ],
+    "evidence": "USER_SOURCE text and merge relationships; DERIVED annotations; no target-game validation"
+  },
+  "rows_preserved": 1160,
+  "interpretation": "Workbook cell text is preserved with separate merge resolution. Symbol and formula explanations are derived or source-checked annotations, not official version-independent or game-tested semantics. Canonical formula interpretation is representative; each anchor retains its own analysis.",
+  "sha256": "46bfc0dfb8a0568c00e2f526cdefcc957c329b84220edec6255e657f85c10065"
+}
