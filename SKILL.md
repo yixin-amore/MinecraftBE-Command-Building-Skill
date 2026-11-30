@@ -1,6 +1,6 @@
 ---
 name: mcbe-command-blocks
-description: "Minecraft 基岩版（网易 1.21.130）命令 + 建筑 + 技术工程三栈。技术工程：命令解析/模拟、mcstructure/BDX 构建回读、NXS/FMBE 研究、几何/拓扑验证、证据分级；按任务意图选择技术工程模式，mct/ 与 mct/pv 只是可选快捷前缀。建筑：场地与体量、立面、屋顶、内饰、灯光、地形、schematic/BDX/mcstructure/fill。命令：DSL→spec→cbc、execute/选择器、dummy 计分板状态机、命令链、条件链、C-tick、数据化 RPG、菜单/门锁/波次。Use for Bedrock technical engineering, command blocks/systems, and Minecraft building. 静态建筑不要用命令方块逐块搭建。Do NOT use for Java Edition datapacks or Java-only syntax."
+description: "Minecraft 基岩版（网易 1.21.130）命令 + 建筑 + 技术工程三栈。技术工程：设计/生成/编译命令链、mcstructure/BDX 构建与回读、FMBE/NXS/Molang、几何/拓扑验证和证据分级；按任务意图选择技术工程模式，mct/ 与 mct/pv 只是可选快捷前缀。建筑：场地与体量、立面、屋顶、内饰、灯光、地形、schematic/BDX/mcstructure/fill。命令：DSL→spec→cbc、execute/选择器、dummy 计分板状态机、命令链、条件链、C-tick、数据化 RPG、菜单/门锁/波次。Use for Bedrock technical engineering, command blocks/systems, and Minecraft building. 静态建筑不要用命令方块逐块搭建。Do NOT use for Java Edition datapacks or Java-only syntax."
 whenToUse: "当用户要求网易/基岩版/MCBE 命令解析、离线模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究验证、命令方块链、计分板逻辑、建筑/内饰/地形/结构复刻、UI/菜单/HUD/音效时使用。mct/ 和 mct/pv 只是可选快捷前缀，不是使用技术工程模式的前提。"
 metadata:
   version: "5.0.0"
@@ -11,7 +11,15 @@ metadata:
 
 ## 技术工程模式
 
-按任务意图进入技术工程模式，不需要特定前缀。以下情况直接使用本 skill 的技术工具链：命令解析/离线模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证、证据分级。`mct/` 和 `mct/pv` 是可选快捷前缀，不是必需条件。
+技术工程模式负责**设计、生成、编译、预览和验证**，不只是检查：
+
+- 设计契约与状态模型，生成 DSL / spec / 命令链 / 命令方块布局；
+- 构建和回读 mcstructure / BDX / schematic，编译结构交付物；
+- 生成和校验 FMBE / NXS / Molang 参数与几何；
+- 解析命令、离线模拟 tick/分支、静态审计、拓扑检查；
+- 用 `mct/pv` 进入预览优先流程：先做可编辑网页/视觉交互预览，再实施命令和结构。
+
+按任务意图进入，不需要特定前缀。`mct/` 和 `mct/pv` 是可选快捷前缀，不是必需条件。
 
 ```text
 python scripts/mct.py list -q <主题>
@@ -19,7 +27,7 @@ python scripts/mct.py doctor
 python scripts/mct.py run <工具ID> -- <参数>
 ```
 
-使用 `mct/pv` 前缀时表示用户已选择预览流程，直接执行，不再询问是否预览；普通 `mct/` 不代表同意预览。自然语言技术任务按任务复杂度判断，大型且视觉/交互动画方案未定稿时，先简述流程并询问一次。
+使用 `mct/pv` 前缀时表示用户已选择**预览优先流程**，直接开始，不再询问；它服务于视觉、交互和动画构思，不等于只做检查，也不等于已经完成实机验证。普通 `mct/` 不代表同意预览。自然语言技术任务按任务复杂度判断，大型且视觉/交互动画方案未定稿时，先简述流程并询问一次。
 
 技术工程要求区分证据层级：命令可解析、模拟器已实现、静态审计通过、目标游戏实测是四件事；离线结果不得表述成 Minecraft 实机结果。工具目录、离线依赖、完整源码和整包验证见 [全量工具包](references/full-toolkit.md)、[通用工具链](references/toolchain.md)。
 

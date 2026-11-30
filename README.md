@@ -16,7 +16,7 @@ dependencies/            可选离线依赖
 
 ## 技术工程模式
 
-本 skill 包含技术工程工具链：命令语法查询/解析/模拟、mcstructure/BDX 构建与回读、NXS/FMBE 研究、几何/拓扑验证和整包自检。
+本 skill 包含技术工程工具链：设计/生成 DSL、spec、命令链和命令方块布局，构建/回读 mcstructure/BDX/schematic，生成/校验 FMBE、NXS、Molang 与几何，并做解析、离线模拟、拓扑审计和整包自检。
 
 ```text
 python scripts/mct.py list -q <主题>
@@ -24,7 +24,7 @@ python scripts/mct.py doctor
 python scripts/mct.py run <工具ID> -- <参数>
 ```
 
-技术工程模式按任务意图选择，不要求 `mct/` 前缀；`mct/`、`mct/pv` 只是可选快捷方式。`mct/pv` 表示用户已选择预览流程。普通命令、建筑和 UI 仍走原有流程。技术工具需要 Python 3.10+，部分模拟工具需要 Node.js 24+。
+技术工程模式按任务意图选择，不要求 `mct/` 前缀；`mct/`、`mct/pv` 只是可选快捷方式。`mct/pv` 表示用户已选择预览优先流程：先做网页/视觉交互预览，再实施命令与结构，不只是检查。普通命令、建筑和 UI 仍走原有流程。技术工具需要 Python 3.10+，部分模拟工具需要 Node.js 24+。
 
 一个面向 AI 的 Minecraft 基岩版（Bedrock Edition）技能包：教模型写**基岩版命令**、设计**命令方块链**，并完成**建筑/内饰/奇观**的体素设计与导出。
 
