@@ -1,6 +1,6 @@
 # 建筑模式 Playbook
 
-从 `pre-refactor-mct-5.0.0` 原样恢复的建筑部分。建筑任务先读本文；常规命令/技术工程仍按 `SKILL.md`。
+完整取自 `466467d` 的建筑能力（建筑文档、组件、类型学、编译链和示例）。建筑任务先读本文；常规命令/技术工程仍按 `SKILL.md`。
 
 ## 0.0.1 建筑任务入口（与命令系统并列）
 
@@ -108,3 +108,50 @@ ArchBuilder → arch_compile → .bdx
 - 避免土味：颜色 ≤5 家族；粒子/钟声只放 2~3 个点，节流。
 - 工程：fill + 隐藏命令方块；先离线渲染，再服务器回读。
 - 详见 `references/spectacle-design.md`；教堂案例见 `references/gothic-cathedral-case.md`。
+
+## 建筑组件库
+
+`scripts/arch_compile.py` 支持 8 个语义组件：
+
+```text
+curtain_wall / gatehouse / keep / cloister
+bay / portal / flying_buttress / dormer
+```
+
+## 建筑类型学
+
+- `references/33-architecture-typology.md`：日式/韩式/中式/古典/哥特/中世纪/庄园的类型卡 + 7 类山水园林
+- `scripts/arch_style.py`：`ARCHETYPES` + `find_typology()`
+
+## 5. 建筑：plan → BDX
+
+一份 `plan.json` 生成完整方块 BDX：
+
+```json
+{
+  "name": "My Build",
+  "fills": [
+    {"from": [0, 64, 0], "to": [8, 64, 8], "block": "stone_bricks"}
+  ],
+  "blocks": [
+    {"pos": [4, 65, 4], "block": "sea_lantern"}
+  ],
+  "commands": [
+    {"pos": [0, 65, 0], "type": "chain", "command": "say build ready"}
+  ]
+}
+```
+
+```bash
+python3 scripts/buildgen.py plan.json out.bdx
+```
+
+| 字段 | 说明 |
+|---|---|
+| `fills` | `from` / `to` / `block`，可加 `data` / `states` |
+| `blocks` | 单方块 `pos` / `block` |
+| `commands` | 命令方块 `pos` / `type` / `command` |
+
+- `buildgen.py` 把 plan 展开成普通方块 + 命令方块 BDX。
+- `bdxgen.py` 也可直接写 `BuildBlock` / `Block`。
+- 大建筑会展开成很多方块；脚本有 2,000,000 块上限，超了拆 plan。
