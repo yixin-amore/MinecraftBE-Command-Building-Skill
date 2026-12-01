@@ -12,6 +12,7 @@ tools/                   MCT Node 工具
 dependencies/            可选离线依赖
 ```
 
+建筑任务先读：[references/building-playbook.md](references/building-playbook.md)  
 详细索引：[references/README.md](references/README.md)
 
 ## 技术工程模式

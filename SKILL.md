@@ -68,7 +68,9 @@ execute as @p at @s run setblock ~ ~-1 ~ minecraft:stone
 
 完整规则、示例、反例见 `references/38-relative-coordinates.md`。
 
-## 0.0.1 建筑任务入口（与命令系统并列）
+## 0.0.1 建筑模式入口（与命令系统并列）
+
+> **建筑任务先读 [建筑模式 Playbook](references/building-playbook.md)。** 不要把建筑任务只当命令链；静态建筑走 ArchSpec/ArchBuilder，命令栈只做动态层。
 
 先判断任务：
 

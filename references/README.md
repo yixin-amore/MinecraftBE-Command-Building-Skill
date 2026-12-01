@@ -3,7 +3,8 @@
 ## 阅读顺序
 
 1. 先读根目录 `SKILL.md`，确定任务模式。
-2. 常规命令/建筑读本索引的 Core / Building。
+2. **建筑任务先读 [building-playbook.md](building-playbook.md)**，再读本索引的 Building。
+3. 常规命令读本索引的 Core。
 3. `mct/`、`mct/pv` 技术任务先读 `toolchain.md` 和 `full-toolkit.md`。
 4. 只在需要时打开具体参考，避免把全部资料塞进上下文。
 
@@ -74,6 +75,7 @@
 
 | 文件 | 什么时候读 |
 |---|---|
+| [building-playbook.md](building-playbook.md) | 从重构前恢复的完整建筑 playbook（优先） |
 | [building-design.md](building-design.md) | 场地、体量、立面、屋顶、动线 |
 | [building-corpus-learning.md](building-corpus-learning.md) | 建筑/指令语料索引和风格卡 |
 | [interior-design.md](interior-design.md) | 内饰、光、材质、教堂模板 |
