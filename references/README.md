@@ -5,8 +5,8 @@
 1. 先读根目录 `SKILL.md`，确定任务模式。
 2. **建筑任务先读 [building-playbook.md](building-playbook.md)**，再读本索引的 Building。
 3. 常规命令读本索引的 Core。
-3. `mct/`、`mct/pv` 技术任务先读 `toolchain.md` 和 `full-toolkit.md`。
-4. 只在需要时打开具体参考，避免把全部资料塞进上下文。
+4. `mct/`、`mct/pv` 技术任务先读 `toolchain.md` 和 `full-toolkit.md`。
+5. 只在需要时打开具体参考，避免把全部资料塞进上下文。
 
 ## Core
 
