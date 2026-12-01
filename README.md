@@ -94,6 +94,12 @@ bay / portal / flying_buttress / dormer
 - `references/33-architecture-typology.md`：日式/韩式/中式/古典/哥特/中世纪/庄园的类型卡 + 7 类山水园林
 - `scripts/arch_style.py`：`ARCHETYPES` + `find_typology()`
 
+## 世界建筑风格图谱
+
+- `references/39-world-architecture-styles.md`：18 个风格族 × 3 座名作 × 灵感/思路/技法/细节，附“MC 转译”（轮廓/材质/母题/避免）
+- 六大类：古代文明、西方中世纪与古典演进、东方传统、近现代、当代思潮、景观与地形
+- 用法：选 1 个结构母题 → 写 3 条硬约束 → 至少改 3 个条件 → 进 ArchSpec/ArchBuilder
+
 ## UI + 音效
 
 - `references/30-command-ui-design.md`：24 种版式 / 配色 / 符号

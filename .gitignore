@@ -9,3 +9,6 @@ references/mct/refs/
 scripts/extract_syntax.py
 scripts/syntax_guard.py
 scripts/syntax_lookup.py
+
+# local collaborator corpus (not redistributed)
+references/legacy-corpus/
