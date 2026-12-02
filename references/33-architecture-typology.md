@@ -2,6 +2,7 @@
 
 > 用途：把“参考建筑”拆成可执行的类型卡，而不是复制外观或描述。
 > 机器可读版本：`scripts/arch_style.py` 的 `ARCHETYPES`。
+> 世界范围的名作四维卡（18 风格 × 3 作品）见 `39-world-architecture-styles.md`。
 
 ## 0. 怎么用
 

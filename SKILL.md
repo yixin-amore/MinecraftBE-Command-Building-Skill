@@ -63,6 +63,8 @@ execute as @p at @s run setblock ~ ~-1 ~ minecraft:stone
 
 **建筑 6 问**：场地 / 风格 / 尺度 / 功能 / 主焦点 / 硬约束（版本·性能·高度·投放方式）。
 
+**世界名作/风格**：`references/39-world-architecture-styles.md`（18 个风格族 × 3 座名作 × 四维 + 可建参数 + MC 转译）；先选结构母题，不要把风格当贴皮。
+
 **最小交付**：
 
 ```text
@@ -127,6 +129,7 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 | NXS/递归几何 | `references/23-nxs.md` + `36-nxs-compiler.md` + `37-nxs-program.md` | `scripts/nxs_compile.py` / `nxs_program.py` |
 | BDX/文件 | `references/25-bdx-bridge.md` | `cbjson_to_bdx.py`（文件回读） |
 | 建筑类型/风格 | `references/33-architecture-typology.md` + `29-architecture-corpus.md` | `scripts/arch_style.py` |
+| 世界名作/风格 | `references/39-world-architecture-styles.md` | brief 风格约束 + ArchSpec/ArchBuilder |
 | 建筑组件 | `references/35-architecture-components.md` | `scripts/arch_compile.py` |
 | 山水/园林 | `references/33-architecture-typology.md` §8 | `Site` + `Water/Rock/Plant` 模块 |
 
@@ -648,6 +651,7 @@ linter 会检查：Java 残留语法、Bedrock 不存在的命令/选择器参�
 | `references/31-command-ui-modern.md` | 网易 1.21.130 现代 UI 模板/%%2/%%9/HUD 互斥 |
 | `references/32-ui-sound-design.md` | UI 通道/标题顺序 + 音效分层/旋律目录/音量预算 |
 | `references/33-architecture-typology.md` | 建筑类型卡：日/韩/中/古典/哥特/中世纪/庄园，场地/序列/剖面/结构 |
+| `references/39-world-architecture-styles.md` | 世界建筑/景观风格卡：18 族 × 3 名作 × 4 维 + 可建参数 |
 | `references/34-fmbe-compiler.md` | FMBE IR / 校验 / pose+setup / BDX / 回读 |
 | `references/38-relative-coordinates.md` | 默认相对坐标 / `~` vs `^` / 锚点例外 / 选择器相对 |
 | `references/35-architecture-components.md` | 8 个建筑组件：幕墙/门楼/主堡/回廊/开间/门廊/飞扶壁/老虎窗 |
