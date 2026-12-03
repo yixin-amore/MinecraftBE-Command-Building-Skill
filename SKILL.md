@@ -678,3 +678,11 @@ linter 会检查：Java 残留语法、Bedrock 不存在的命令/选择器参�
 - [Commands/scoreboard — Minecraft Wiki](https://minecraft.wiki/w/Commands/scoreboard)（仅 `dummy`、`random`、`test`、`operation`）
 - [Minecraft Creator Docs — Commands](https://learn.microsoft.com/en-us/minecraft/creator/commands/)（各命令的基岩版签名）
 - [网易开发者官网 — 命令列表及概述](https://dev.mc.163.com/dev/mcmanual/mc-dev/mconline/10-addon教程/第04章：指令系统，你的创作管家/课程04.命令列表及概述.html)（网易 1.21.130 命令边界；明确列出 `schedule`，标注 `fog` 未实装）
+
+## License
+
+**PolyForm Noncommercial License 1.0.0**（SPDX: `PolyForm-Noncommercial-1.0.0`）
+
+个人学习、研究、教学、参考和非商业使用允许。商业使用需单独联系作者取得书面授权。  
+必须保留许可证中的 Required Notice：原作者 **yixin-amore**，项目地址 https://github.com/yixin-amore/MinecraftBE-Command-Building-Skill 。  
+完整条款见 [LICENSE](LICENSE)。
