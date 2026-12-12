@@ -669,6 +669,23 @@ python scripts/check_props.py 结构.mcstructure             # 箱子/告示牌�
 **其他**：`selfcheck_fishrod.py` / `selfcheck_katana.py`（专项自检）· `build_compat.py`（兼容层）· `build_chain_split_demo.py` / `build_refacing_demo.py`（教学演示）· `extract_docx.py`（从 docx 抽原文）。
 
 
+### 章号 → 文件
+
+| 章号 | 文件 |
+|---|---|
+| 0 ~ 7 | `01-save-format.md` |
+| 8 · 58 · 66 | `02-chain-break.md` |
+| 9 · 10 · 64 · 65 · 74 | `03-layout.md` |
+| 11 ~ 26 | `04-scoreboard.md` |
+| 27 ~ 43 | `05-ui.md` |
+| 44 ~ 51 · 84 ~ 86 · 102 | `06-combat.md` |
+| 52 ~ 57 · 76 | `07-audio.md` |
+| 77 | `08-particles.md` |
+| 59 · 60 · 82 · 83 · 87 ~ 97 | `10-original.md` |
+| 67 ~ 73 · 75 · 78 ~ 81 · 脚本清单 | `09-tricks.md` |
+| 98 ~ 101 | `11-nbt-props.md` |
+| Z.2 · Z.3 | `12-ledger.md` |
+
 ## 一、两条路线
 
 | 路线              | 产物             | 玩家怎么用          | 何时用        |
