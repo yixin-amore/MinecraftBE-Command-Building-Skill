@@ -1,0 +1,7 @@
+# Minimal smoke scene for the external MC Command Simulator.
+# Run: python3 scripts/mcsim_bridge.py check examples/mcsim/smoke.mcsim
+pos = (0, 0, 0)
+ent(type=armor_stand, position=pos, name=subject)
+/scoreboard objectives add smoke dummy
+/scoreboard players set @e[name=subject] smoke 1
+/execute as @e[name=subject] at @s run say SMOKE_OK

@@ -126,6 +126,7 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 | FMBE/展示体 | `references/24-fmbe-model-ir.md` + `34-fmbe-compiler.md` | `scripts/fmbe_compile.py` |
 | NXS/递归几何 | `references/23-nxs.md` + `36-nxs-compiler.md` + `37-nxs-program.md` | `scripts/nxs_compile.py` / `nxs_program.py` |
 | BDX/文件 | `references/25-bdx-bridge.md` | `cbjson_to_bdx.py`（文件回读） |
+| 命令链离线模拟 | `references/40-command-simulator.md` + `scripts/mcsim_bridge.py` | 外部 `mcsim check/run/test` |
 | 建筑类型/风格 | `references/33-architecture-typology.md` + `29-architecture-corpus.md` | `scripts/arch_style.py` |
 | 建筑组件 | `references/35-architecture-components.md` | `scripts/arch_compile.py` |
 | 山水/园林 | `references/33-architecture-typology.md` §8 | `Site` + `Water/Rock/Plant` 模块 |
@@ -486,6 +487,8 @@ scoreboard players operation fb_state obj %= fb_two obj
 
 **交付纪律**：先冻结 spec，生成完整 BDX，离线回读；服务器只做验收，不边调边交付。
 
+**离线行为验证（可选）**：静态 `lint_commands.py` / `check_chain_break.py` 通过后，可用外部 MIT 的 MC Command Simulator 跑 `check/run/test`（见 `references/40-command-simulator.md`、`scripts/mcsim_bridge.py`）。需要 Node；worker 镜像不内置，模拟通过也不等于网易真机通过。
+
 - **单区块盘旋**：命令方块按 16×16 水平格蛇形排布，行尾折返；不同链放不同垂直层，避免互相指向。
 - **初始化分离**：
   - 一次性初始化（计分板、tickingarea、生成实体/部件）用 **impulse + chain**；
@@ -656,6 +659,7 @@ linter 会检查：Java 残留语法、Bedrock 不存在的命令/选择器参�
 | `references/misc-map-systems.md` | 杂项地图系统：菜单/选人、商店/彩票、开箱、反作弊/领地/卡密门、匹配/密室、拔刀剑、死亡动画 |
 | `references/one-pass-delivery.md` | 一遍过交付：执行位置、导入 repair、性能、实体/物品、UI、视觉校准清单 |
 | `references/bdx-chain-packaging.md` | BDX 打包：单区块盘旋、初始化/FMBE/主体分离、验收 |
+| `references/40-command-simulator.md` | 外部 MIT 命令模拟器桥：check/run/test、能力边界、许可 |
 | `references/building-design.md` | 建筑设计：场地/体量/轮廓/材质/立面/屋顶/动线/建造顺序 |
 | `references/building-corpus-learning.md` | 建筑/指令语料：索引、归类、风格卡、模仿、建造 |
 | `references/gothic-cathedral-case.md` | 案例：300 样本→哥特教堂重做、fill 导入、回读 |
