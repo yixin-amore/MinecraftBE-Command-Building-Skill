@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Thin bridge to the MIT `MC Command Simulator` CLI.
 
-The simulator is an *external* tool: it is not vendored in this skill (and the
-worker image does not ship Node.js).  Point MCSIM_BIN at a built
-`dist-cli/mcsim.mjs` (or an executable named `mcsim`) and this wrapper will run
-`check`, `run`, `test` or `export` with the CLI's normal exit codes.
+External tool; not vendored and not available in the worker image.  Point
+MCSIM_BIN at a built `dist-cli/mcsim.mjs` (or an executable named `mcsim`) and
+this wrapper runs `check`, `run`, `test` or `export` with the CLI exit codes.
 
 Examples:
     python3 scripts/mcsim_bridge.py check examples/mcsim/smoke.mcsim
@@ -75,11 +74,8 @@ def main(argv: list[str] | None = None) -> int:
     runner = find_runner(ns.bin)
     if runner is None:
         print(
-            "mcsim not found. Build the MIT simulator and set MCSIM_BIN:\n"
-            "  git clone https://github.com/guantou-guantou/Minecraft-Command-Simulator\n"
-            "  npm ci --ignore-scripts && npm run cli:build\n"
-            "  export MCSIM_BIN=$PWD/dist-cli/mcsim.mjs\n"
-            "See references/40-command-simulator.md.",
+            "mcsim unavailable: set MCSIM_BIN or skip this check "
+            "(see references/40-command-simulator.md).",
             file=sys.stderr,
         )
         return 3
