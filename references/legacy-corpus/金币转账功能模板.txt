@@ -1,0 +1,176 @@
+金币转账功能模板
+/scoreboard objectives add 金币 dummy
+/scoreboard objectives add 金币a dummy
+/scoreboard objectives add 转账 dummy
+/scoreboard objectives add 转账a dummy
+/scoreboard objectives add 转账b dummy
+/scoreboard objectives add 转账c dummy
+/scoreboard objectives add 转账e dummy
+/scoreboard objectives add 转账f dummy
+/scoreboard players set 转账 金币 10
+
+[第一个循环，其他全部连锁 0延迟 无条件]
+
+execute @a ~ ~ ~ scoreboard players operation @s 金币a =@s 金币
+
+execute @a[scores={转账=12},rx=-88] ~ ~ ~ scoreboard players set @s 转账 0
+
+execute @a[scores={转账=12},rx=-88] ~ ~ ~ scoreboard players set @s 转账a 0
+
+execute @a[scores={转账=12},rx=-88] ~ ~ ~ scoreboard players set @s 转账b 0
+
+execute @a[scores={转账=1..10},rx=-88] ~ ~ ~ scoreboard players operation @s 转账a *=转账 金币
+
+execute @a[scores={转账=1..9},rx=-88] ~ ~ ~ scoreboard players operation @s 转账a +=@s 转账
+
+execute @a[scores={转账=1..10},rx=-88] ~ ~ ~ scoreboard players operation @s 转账b =@s 转账a
+
+execute @a[scores={转账=1..10},rx=-88] ~ ~ ~ scoreboard players set @s 转账 0
+
+execute @a[scores={转账=11},rx=-88] ~ ~ ~ scoreboard players set @s 转账a 0
+
+execute @a[scores={转账=11},rx=-88] ~ ~ ~ scoreboard players operation @s 转账c =@s 转账b
+
+execute @a[scores={转账=11},rx=-88] ~ ~ ~ scoreboard players operation @s 金币a -=@s 转账c
+
+execute @a[scores={金币a=..-1,转账=11},rx=-88] ~ ~ ~ title @s title §l§o§d转账失败§e金币§c不足
+
+execute @a[scores={转账e=1..},tag=转账,rx=-88] ~~~ title @s title §l§o§d转账§a成功
+
+execute @a[scores={金币a=0..,转账=11},rx=-88] ~ ~ ~ tag @s add 转账
+
+execute @a[scores={金币a=0..,转账=11},rx=-88] ~ ~ ~ scoreboard players set @s 转账e 0
+
+execute @a[scores={金币a=0..,转账=11},rx=-88] ~ ~ ~ scoreboard players set @s 转账c -1
+
+execute @a[scores={转账=11},rx=-88] ~ ~ ~ scoreboard players set @s 转账 -1
+
+scoreboard players set @a[scores={转账=0..},rxm=88] 转账 -1
+
+scoreboard players set @a[scores={转账a=1..},rxm=88] 转账a 0
+
+scoreboard players set @a[scores={转账b=1..},rxm=88] 转账b 0
+
+scoreboard players set @a[scores={转账e=0..},rxm=88] 转账e -1
+
+execute @a[scores={转账e=1},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=1}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=2},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=2}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=3},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=3}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=4},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=4}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=5},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=5}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=6},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=6}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=7},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=7}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=8},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=8}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=9},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=9}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=10},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=10}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=11},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=11}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=12},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=12}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=13},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=13}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=14},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=14}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=15},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=15}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=16},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=16}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=17},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=17}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=18},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=18}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=19},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=19}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=20},tag=转账,rx=-88] ~~~ scoreboard players operation @p[scores={转账f=20}] 金币 +=@s 转账b
+
+execute @a[scores={转账e=1..},tag=转账,rx=-88] ~~~ scoreboard players operation @s 金币 -=@s 转账b
+
+execute @a[scores={转账e=1..},tag=转账,rx=-88] ~~~ scoreboard players set @s 转账b 0
+
+execute @a[scores={转账e=1..},tag=转账,rx=-88] ~~~ scoreboard players set @s 转账e -1
+
+tag @a[scores={转账e=-1},tag=转账,rx=-88] remove 转账
+
+scoreboard players set @p[scores={转账e=21..}] 转账e 1
+
+scoreboard players set @p[scores={转账=13..}] 转账 1
+
+[T显1]♥
+execute @a[scores={转账=0..}] ~ ~ ~ titleraw @s actionbar {"rawtext":[{"text":"§l§d             ◤§e金币§d转账§d◢§r§l§r§e"},{"text":"\n§l§a     转账金额§l§r:§b"},{"score":{"name":"@s","objective":"转账b"}},{"text":"§r"},{"text":"§l§o§7/99998§r"},{"text":"\n§l§e     现有金币§l§r:§f"},{"score":{"name":"@s","objective":"金币"}},{"text":"\n§l§o§7§r"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=1}]"},{"text":"\n§l§o§d         1§r"},{"text":"\n§l§o         1§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=2}]"},{"text":"§l§o§d       2§r"},{"text":"§l§o       2§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=3}]"},{"text":"§l§o§d       3§r"},{"text":"§l§o       3§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=4}]"},{"text":"\n§l§o§d         4§r"},{"text":"\n§l§o         4§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=5}]"},{"text":"§l§o§d       5§r"},{"text":"§l§o       5§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=6}]"},{"text":"§l§o§d       6§r"},{"text":"§l§o       6§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=7}]"},{"text":"\n§l§o§d         7§r"},{"text":"\n§l§o         7§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=8}]"},{"text":"§l§o§d       8§r"},{"text":"§l§o       8§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=9}]"},{"text":"§l§o§d       9§r"},{"text":"§l§o       9§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=10}]"},{"text":"\n§l§o§d                 0§r"},{"text":"\n§l§o                 0§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=11}]"},{"text":"\n§l§o§d            确认§r"},{"text":"\n§l§o            确认§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账=12}]"},{"text":"§l§o§d  重置    §r"},{"text":"§l§o  重置    §r"}]}},{"text":"\n
+§r§l§c    《§6抬头确认§c 》       《§6低头取消§c》§r"}]}
+
+[T显2]♥
+execute @a[scores={转账e=0..}]~ ~ ~ titleraw @s actionbar {"rawtext":[{"text":"§l§d         ◤§b请选择转账用户§d◢§r§l§r§e"},{"text":"\n\n\n              §r"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=0}]"},{"text":"§l§o§a下翻选择用户"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=1}]"},{"selector":"@p[scores={转账f=1}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=2}]"},{"selector":"@p[scores={转账f=2}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=3}]"},{"selector":"@p[scores={转账f=3}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=4}]"},{"selector":"@p[scores={转账f=4}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=5}]"},{"selector":"@p[scores={转账f=5}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=6}]"},{"selector":"@p[scores={转账f=6}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=7}]"},{"selector":"@p[scores={转账f=7}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=8}]"},{"selector":"@p[scores={转账f=8}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=9}]"},{"selector":"@p[scores={转账f=9}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=10}]"},{"selector":"@p[scores={转账f=10}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=11}]"},{"selector":"@p[scores={转账f=11}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=12}]"},{"selector":"@p[scores={转账f=12}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=13}]"},{"selector":"@p[scores={转账f=13}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=14}]"},{"selector":"@p[scores={转账f=14}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=15}]"},{"selector":"@p[scores={转账f=15}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=16}]"},{"selector":"@p[scores={转账f=16}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=17}]"},{"selector":"@p[scores={转账f=17}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=18}]"},{"selector":"@p[scores={转账f=18}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=19}]"},{"selector":"@p[scores={转账f=19}]"},{"text":"§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={转账e=20}]"},{"selector":"@p[scores={转账f=20}]"},{"text":"§r"}]}},{"text":""},{"text":"\n              §7"},{"translate":"%%9","with":{"rawtext":[{"selector":"@s[scores={转账e=..0}]"},{"selector":"@s[scores={转账e=..1}]"},{"selector":"@s[scores={转账e=..2}]"},{"selector":"@s[scores={转账e=..3}]"},{"selector":"@s[scores={转账e=..4}]"},{"selector":"@s[scores={转账e=..5}]"},{"selector":"@s[scores={转账e=..6}]"},{"selector":"@s[scores={转账e=..7}]"},{"selector":"@p[scores={转账f=1}]"},{"selector":"@p[scores={转账f=2}]"},{"selector":"@p[scores={转账f=3}]"},{"selector":"@p[scores={转账f=4}]"},{"selector":"@p[scores={转账f=5}]"},{"selector":"@p[scores={转账f=6}]"},{"selector":"@p[scores={转账f=7}]"},{"selector":"@p[scores={转账f=8}]"},{"text":"§7"}]}},{"translate":"%%9","with":{"rawtext":[{"selector":"@s[scores={转账e=..7}]"},{"selector":"@s[scores={转账e=..8}]"},{"selector":"@s[scores={转账e=..9}]"},{"selector":"@s[scores={转账e=..10}]"},{"selector":"@s[scores={转账e=..11}]"},{"selector":"@s[scores={转账e=..12}]"},{"selector":"@s[scores={转账e=..13}]"},{"selector":"@s[scores={转账e=..14}]"},{"text":"§7"},{"selector":"@p[scores={转账f=9}]"},{"selector":"@p[scores={转账f=10}]"},{"selector":"@p[scores={转账f=11}]"},{"selector":"@p[scores={转账f=12}]"},{"selector":"@p[scores={转账f=13}]"},{"selector":"@p[scores={转账f=14}]"},{"selector":"@p[scores={转账f=15}]"},{"selector":"@p[scores={转账f=16}]"},{"text":"§7"}]}},{"translate":"%%8","with":{"rawtext":[{"selector":"@s[scores={转账e=..14}]"},{"selector":"@s[scores={转账e=..15}]"},{"selector":"@s[scores={转账e=..16}]"},{"selector":"@s[scores={转账e=..17}]"},{"selector":"@s[scores={转账e=..18}]"},{"selector":"@p[scores={转账e=..19}]"},{"selector":"@s[scores={转账e=..20}]"},{"text":"§7"},{"selector":"@p[scores={转账f=16}]"},{"selector":"@p[scores={转账f=17}]"},{"selector":"@p[scores={转账f=18}]"},{"selector":"@p[scores={转账f=19}]"},{"selector":"@p[scores={转账f=20}]"},{"text":"§l§o§d到底了 ！"}]}},{"text":"\n\n\n§r§l§c    《§6抬头确认§c 》       《§6低头取消§c》§r"},{"text":"§r"}]}
+
+
+———————划分线———————
+[循环检测玩家]
+testfor @a
+►[红石比较器]◄
+►红石线路连接侦测器◄
+►[侦测器]◄
+   Ⅱ            ∥
+scoreboard players set @a 转账f 0
+
+scoreboard players set @r[c=1] 转账f 1
+
+execute @p[scores={转账f=1}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 2
+
+execute @p[scores={转账f=2}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 3
+
+execute @p[scores={转账f=3}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 4
+
+execute @p[scores={转账f=4}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 5
+
+execute @p[scores={转账f=5}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 6
+
+execute @p[scores={转账f=6}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 7
+
+execute @p[scores={转账f=7}]~~~  scoreboard players set @r[c=1,scores={转账f=0}] 转账f 8
+
+execute @p[scores={转账f=8}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 9
+
+execute @p[scores={转账f=9}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 10
+
+execute @p[scores={转账f=10}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 11
+
+execute @p[scores={转账f=11}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 12
+
+execute @p[scores={转账f=12}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 13
+
+execute @p[scores={转账f=13}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 14
+
+execute @p[scores={转账f=14}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 15
+
+execute @p[scores={转账f=15}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 16
+
+execute @p[scores={转账f=16}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 17
+
+execute @p[scores={转账f=17}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 18
+
+execute @p[scores={转账f=18}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 19
+
+execute @p[scores={转账f=19}] ~~~ scoreboard players set @r[c=1,scores={转账f=0}] 转账f 20
+
+scoreboard players set @a 转账 -1
+
+scoreboard players set @a 转账e -1
+
+———————划分线————————
+[玩家操作部份]
+
+[第一个红石脉冲，其他全部连锁，无条件0延迟]
+
+scoreboard players add @p[scores={转账e=-1}] 转账 1
+
+scoreboard players add @p[scores={转账=-1,转账e=0..}] 转账e 1

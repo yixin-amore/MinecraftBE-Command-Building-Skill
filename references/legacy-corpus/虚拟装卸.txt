@@ -1,0 +1,153 @@
+拆下/查询:里面的指令是坐标是黑色羊毛上面
+
+装卸判定:里面的指令是在木桶上方
+
+(注意不是黑色玻璃上方/木桶上方)
+
+创建积分版
+
+----------------------------------------------------------------
+
+/scoreboard objectives add 装卸菜单 dummy
+
+/scoreboard objectives add 装卸 dummy
+
+/scoreboard objectives add 装卸判定 dummy
+
+----------------------------------------------------------------
+
+装卸菜单
+
+----------------------------------------------------------------
+
+replaceitem entity @a slot.hotbar 8 destroy experience_bottle 1 0 {"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+execute as @e[type=xp_bottle] at @s run scoreboard players add @p[r=1.8] 装卸菜单 1
+
+execute as @e[type=xp_bottle] at @s run playsound item.book.page_turn @p[r=1.8]
+
+kill @e[type=xp_bottle]
+
+execute as @a[scores={装卸菜单=1..4}] at @s run titleraw @s actionbar {"rawtext":[{"text":"装 卸 系 统 §7▕§f §g* §f选择 ≫§f "},{"text":"§f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={装卸菜单=2}]"},{"text":"§7"}]}},{"text":"# 装卸 "},{"text":"§f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={装卸菜单=3}]"},{"text":"§7"}]}},{"text":"# 装下 "},{"text":"§f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={装卸菜单=4}]"},{"text":"§7"}]}},{"text":"# 查询 §b* §7>>§f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={装卸=0}]"},{"text":" 当前为 §7[§f空§7] §f抬头并丢出即可装卸"},{"text":" 当前为 §7[§f已装卸§7] §f选择卸下抬头即可卸掉"}]}}]}
+
+scoreboard players set @a[scores={装卸菜单=5}] 装卸菜单 2
+
+scoreboard players add @a 装卸 0
+
+execute as @a[scores={装卸菜单=3..4,装卸=0},rx=-88] at @s run tellraw @s {"rawtext":[{"text":"§7|§f 目标 * §7≫ §f当前为 §7[§f空§7]"}]}
+
+execute as @a[scores={装卸菜单=2,装卸=0},rx=-88,tag=!装卸] at @s run tag @s add 装卸
+
+execute as @a[scores={装卸菜单=3,装卸=1..},rx=-88] at @s run tag @s add 卸下
+
+execute as @a[scores={装卸菜单=4,装卸=1..},rx=-88] at @s run tag @s add 查询
+
+execute as @a[scores={装卸菜单=1..},rxm=88] at @s run titleraw @s actionbar {"rawtext":[{"text":"装 卸 菜 单 §7▕ * §f已关闭Closed"}]}
+
+execute as @a[scores={装卸菜单=1..},rxm=88] at @s run scoreboard players reset @s 装卸菜单
+
+----------------------------------------------------------------
+
+卸下/查询
+
+----------------------------------------------------------------
+
+execute as @p[scores={装卸菜单=3..4,装卸=1..},rx=-88] at @s unless entity @e[name=装卸] run summon armor_stand "装卸" (请查看视[频或者照片]生成坐标)
+
+有条件.execute as @p[scores={装卸菜单=3..4,装卸=1..},rx=-88] at @s run scoreboard players operation @e[type=armor_stand,name=装卸] 装卸判定 = @s 装卸
+
+有条件.execute as @p[scores={装卸菜单=3..4,装卸=1..},rx=-88] at @s run tag @s add 执行目标
+
+execute as @a[scores={装卸菜单=3..4},rx=-88] at @s run scoreboard players set @s 装卸菜单 1
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=8..}] at @s run tp @s ~~~8
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=8..}] at @s run scoreboard players remove @s 装卸判定 8
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=4..}] at @s run tp @s ~~~4
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=4..}] at @s run scoreboard players remove @s 装卸判定 4
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=2..}] at @s run tp @s ~~~2
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=2..}] at @s run scoreboard players remove @s 装卸判定 2
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=1..}] at @s run tp @s ~~~1
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=1..}] at @s run scoreboard players remove @s 装卸判定 1
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run clone ~1~~ ~1~~ ~~~
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run setblock ~~~ air 0 destroy
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run kill @e[name=木桶]
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tellraw @a[tag=执行目标,tag=卸下] {"rawtext":[{"text":"| 已拆下"},{"text":" "},{"selector":"@e[y=~9,c=1]"}]}
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tp @e[r=1,type=item] @a[tag=执行目标,tag=卸下]
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run scoreboard players set @a[tag=执行目标,tag=卸下] 装卸 0
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tellraw @a[tag=执行目标,tag=查询] {"rawtext":[{"text":"§7| §f已查询§7 *§f > "},{"selector":"@e[r=1,type=item]"}]}
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tag @a remove 卸下
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tag @a remove 查询
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run tag @a remove 执行目标
+
+execute as @e[type=armor_stand,name=装卸,scores={装卸判定=0}] at @s run kill @e[r=1]
+
+----------------------------------------------------------------
+
+装卸判定
+
+----------------------------------------------------------------
+
+execute as @a[tag=装卸,scores={装卸菜单=2},rx=-88] at @s unless entity @e[type=item,tag=装卸物品2] run tag @e[type=item,y=~1.2,r=1] add 装卸物品
+
+有条件.execute as @a[scores={装卸菜单=2},rx=-88] at @s run tp @e[type=item,y=~1.2,r=1,tag=装卸物品] (请查看视[频或者照片]传送坐标
+
+execute as @e[type=item,tag=装卸物品2,tag=!装卸物品] at @s run tag @s add 装卸物品
+
+execute as @e[type=item,tag=装卸物品] at @s run scoreboard players add @s 装卸判定 1
+
+有条件.testfor @e[type=item,tag=装卸物品]
+
+execute as @e[type=item,tag=装卸物品,tag=!装卸物品2] at @s run tag @s add 装卸物品2
+
+execute as @e[type=item,tag=装卸物品] at @s run tag @s remove 装卸物品
+
+execute as @e[type=item,tag=装卸物品2] at @s run clone ~~-1~ ~~-1~ ~~~
+
+execute as @e[type=item,tag=装卸物品2] at @s run setblock ~~~ air 0 destroy
+
+execute as @e[type=item,tag=装卸物品2] at @s run tag @e[r=1,type=item,name=!木桶,tag=!装卸物品2] add 装卸物品
+
+有条件.testfor @e[type=item,tag=装卸物品]
+
+(请注意 x  z 检测的方向是否相对)有条件.testforblocks ~~~-1 ~~~-1 ~~~-7   
+
+有条件.execute as @e[type=item,tag=装卸物品2] at @s run tellraw @a[tag=装卸] {"rawtext":[{"text":"§7| §f装卸系统 §7* §f已装卸 §7>§f"},{"selector":"@s"}]}
+
+有条件.execute as @e[type=item,tag=装卸物品2] at @s run scoreboard players operation @a[tag=装卸] 装卸 = @s 装卸判定
+
+有条件.execute as @e[type=item,tag=装卸物品2] at @s run kill @e[r=1,type=item]
+
+有条件.execute as @a[tag=装卸] at @s run tag @s remove 装卸
+
+execute as @e[type=item,tag=装卸物品] at @s run kill @s
+
+execute as @e[type=item,tag=装卸物品2] at @s if block ~~-1~ air run tellraw @a[tag=装卸] {"rawtext":[{"text":"§7|§f 装卸系统§f §7>§f "},{"selector":"@s"},{"text":" 装卸失败"}]}
+
+有条件.execute as @e[type=item,tag=装卸物品2] at @s if block ~~-1~ air run tp @s @a[tag=装卸]
+
+有条件.execute as @e[type=item,tag=装卸物品2] at @s run tag @s remove 装卸物品2
+
+有条件.execute as @a[tag=装卸] at @s run tag @s remove 装卸
+
+execute as @e[type=item,tag=装卸物品2] at @s run tp @s ~~~1
+
+kill @e[name=木桶]
+
+----------------------------------------------------------------

@@ -1,0 +1,192 @@
+命名
+	中文ID
+	游戏内中文名
+	英文ID
+	价格
+	完整指令
+	§r§6［贵金属工艺雕像］§r §e１５４０¥
+	贵金属工艺雕像
+	金锭
+	gold_ingot
+	1540
+	execute as @a[hasitem={item=gold_ingot}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1540execute as @a[hasitem={item=gold_ingot}] at @s if block ~~~ yellow_carpet run clear @s gold_ingot 0 1
+	§r§6［加密数据芯片］§r §e２８００¥
+	加密数据芯片
+	回响碎片
+	echo_shard
+	2800
+	execute as @a[hasitem={item=echo_shard}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 2800execute as @a[hasitem={item=echo_shard}] at @s if block ~~~ yellow_carpet run clear @s echo_shard 0 1
+	§r§6［古董机械腕表］§r §e１３８０¥
+	古董机械腕表
+	钟
+	clock
+	1380
+	execute as @a[hasitem={item=clock}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1380execute as @a[hasitem={item=clock}] at @s if block ~~~ yellow_carpet run clear @s clock 0 1
+	§r§6［高纯度宝石原料］§r §e２２００¥
+	高纯度宝石原料
+	紫水晶碎片
+	amethyst_shard
+	2200
+	execute as @a[hasitem={item=amethyst_shard}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 2200execute as @a[hasitem={item=amethyst_shard}] at @s if block ~~~ yellow_carpet run clear @s amethyst_shard 0 1
+	§r§6［精密电子模块］§r §e１７５０¥
+	精密电子模块
+	红石中继器
+	repeater
+	1750
+	execute as @a[hasitem={item=repeater}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1750execute as @a[hasitem={item=repeater}] at @s if block ~~~ yellow_carpet run clear @s repeater 0 1
+	§r§6［稀有合金零件］§r §e１２５０¥
+	稀有合金零件
+	铁锭
+	iron_ingot
+	1250
+	execute as @a[hasitem={item=iron_ingot}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1250execute as @a[hasitem={item=iron_ingot}] at @s if block ~~~ yellow_carpet run clear @s iron_ingot 0 1
+	§r§6［密封实验样本］§r §e２６００¥
+	密封实验样本
+	烈焰棒
+	blaze_rod
+	2600
+	execute as @a[hasitem={item=blaze_rod}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 2600execute as @a[hasitem={item=blaze_rod}] at @s if block ~~~ yellow_carpet run clear @s blaze_rod 0 1
+	§r§6［高级光学镜片］§r §e１９００¥
+	高级光学镜片
+	望远镜
+	spyglass
+	1900
+	execute as @a[hasitem={item=spyglass}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1900execute as @a[hasitem={item=spyglass}] at @s if block ~~~ yellow_carpet run clear @s spyglass 0 1
+	§r§6［旧式密码本］§r §e８５０¥
+	旧式密码本
+	书
+	book
+	850
+	execute as @a[hasitem={item=book}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 850execute as @a[hasitem={item=book}] at @s if block ~~~ yellow_carpet run clear @s book 0 1
+	§r§6［隐藏档案资料］§r §e１１５０¥
+	隐藏档案资料
+	书与笔
+	writable_book
+	1150
+	execute as @a[hasitem={item=writable_book}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1150execute as @a[hasitem={item=writable_book}] at @s if block ~~~ yellow_carpet run clear @s writable_book 0 1
+	命名
+	中文ID
+	游戏内中文名
+	英文ID
+	价格
+	完整指令
+	§r§6［黑市交易凭证］§r §e５５０¥
+	黑市交易凭证
+	纸
+	paper
+	550
+	execute as @a[hasitem={item=paper}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 550execute as @a[hasitem={item=paper}] at @s if block ~~~ yellow_carpet run clear @s paper 0 1
+	§r§6［精工铜制组件］§r §e９８０¥
+	精工铜制组件
+	铜锭
+	copper_ingot
+	980
+	execute as @a[hasitem={item=copper_ingot}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 980execute as @a[hasitem={item=copper_ingot}] at @s if block ~~~ yellow_carpet run clear @s copper_ingot 0 1
+	§r§6［稀有矿物碎片］§r §e１４５０¥
+	稀有矿物碎片
+	石英
+	quartz
+	1450
+	execute as @a[hasitem={item=quartz}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1450execute as @a[hasitem={item=quartz}] at @s if block ~~~ yellow_carpet run clear @s quartz 0 1
+	§r§6［电子线路板］§r §e７５０¥
+	电子线路板
+	红石粉
+	redstone
+	750
+	execute as @a[hasitem={item=redstone}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 750execute as @a[hasitem={item=redstone}] at @s if block ~~~ yellow_carpet run clear @s redstone 0 1
+	§r§6［动力核心碎片］§r §e２５００¥
+	动力核心碎片
+	下界之星
+	nether_star
+	2500
+	execute as @a[hasitem={item=nether_star}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 2500execute as @a[hasitem={item=nether_star}] at @s if block ~~~ yellow_carpet run clear @s nether_star 0 1
+	§r§6［特殊定位装置］§r §e１６００¥
+	特殊定位装置
+	恢复指南针
+	recovery_compass
+	1600
+	execute as @a[hasitem={item=recovery_compass}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1600execute as @a[hasitem={item=recovery_compass}] at @s if block ~~~ yellow_carpet run clear @s recovery_compass 0 1
+	§r§6［精密传感器］§r §e１３２０¥
+	精密传感器
+	红石比较器
+	comparator
+	1320
+	execute as @a[hasitem={item=comparator}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 1320execute as @a[hasitem={item=comparator}] at @s if block ~~~ yellow_carpet run clear @s comparator 0 1
+	§r§6［医疗试剂瓶］§r §e９００¥
+	医疗试剂瓶
+	恶魂之泪
+	ghast_tear
+	900
+	execute as @a[hasitem={item=ghast_tear}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 900execute as @a[hasitem={item=ghast_tear}] at @s if block ~~~ yellow_carpet run clear @s ghast_tear 0 1
+	§r§6［强化药剂材料］§r §e６８０¥
+	强化药剂材料
+	荧石粉
+	glowstone_dust
+	680
+	execute as @a[hasitem={item=glowstone_dust}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 680execute as @a[hasitem={item=glowstone_dust}] at @s if block ~~~ yellow_carpet run clear @s glowstone_dust 0 1
+	§r§6［特殊金属碎屑］§r §e４２０¥
+	特殊金属碎屑
+	金粒
+	gold_nugget
+	420
+	execute as @a[hasitem={item=gold_nugget}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 420execute as @a[hasitem={item=gold_nugget}] at @s if block ~~~ yellow_carpet run clear @s gold_nugget 0 1
+	§r§6［机械轴承组件］§r §e３６０¥
+	机械轴承组件
+	铁粒
+	iron_nugget
+	360
+	execute as @a[hasitem={item=iron_nugget}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 360execute as @a[hasitem={item=iron_nugget}] at @s if block ~~~ yellow_carpet run clear @s iron_nugget 0 1
+	§r§6［废旧线路束］§r §e２８０¥
+	废旧线路束
+	线
+	string
+	280
+	execute as @a[hasitem={item=string}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 280execute as @a[hasitem={item=string}] at @s if block ~~~ yellow_carpet run clear @s string 0 1
+	§r§6［破损电路板］§r §e６００¥
+	破损电路板
+	海晶碎片
+	prismarine_shard
+	600
+	execute as @a[hasitem={item=prismarine_shard}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 600execute as @a[hasitem={item=prismarine_shard}] at @s if block ~~~ yellow_carpet run clear @s prismarine_shard 0 1
+	§r§6［工业火药残留］§r §e５００¥
+	工业火药残留
+	火药
+	gunpowder
+	500
+	execute as @a[hasitem={item=gunpowder}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 500execute as @a[hasitem={item=gunpowder}] at @s if block ~~~ yellow_carpet run clear @s gunpowder 0 1
+	§r§6［旧式金属盒］§r §e３００¥
+	旧式金属盒
+	砖块
+	brick
+	300
+	execute as @a[hasitem={item=brick}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 300execute as @a[hasitem={item=brick}] at @s if block ~~~ yellow_carpet run clear @s brick 0 1
+	§r§6［塑料封装材料］§r §e１５０¥
+	塑料封装材料
+	兔皮
+	rabbit_hide
+	150
+	execute as @a[hasitem={item=rabbit_hide}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 150execute as @a[hasitem={item=rabbit_hide}] at @s if block ~~~ yellow_carpet run clear @s rabbit_hide 0 1
+	§r§6［废弃电子元件］§r §e１００¥
+	废弃电子元件
+	燧石
+	flint
+	100
+	execute as @a[hasitem={item=flint}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 100execute as @a[hasitem={item=flint}] at @s if block ~~~ yellow_carpet run clear @s flint 0 1
+	§r§6［普通金属片］§r §e８０¥
+	普通金属片
+	煤炭
+	coal
+	80
+	execute as @a[hasitem={item=coal}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 80execute as @a[hasitem={item=coal}] at @s if block ~~~ yellow_carpet run clear @s coal 0 1
+	§r§6［旧纸质文件］§r §e３０¥
+	旧纸质文件
+	羽毛
+	feather
+	30
+	execute as @a[hasitem={item=feather}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 30execute as @a[hasitem={item=feather}] at @s if block ~~~ yellow_carpet run clear @s feather 0 1
+	§r§6［空置容器］§r §e１０¥
+	空置容器
+	玻璃瓶
+	glass_bottle
+	10
+	execute as @a[hasitem={item=glass_bottle}] at @s if block ~~~ yellow_carpet run scoreboard players add @s 回收 10execute as @a[hasitem={item=glass_bottle}] at @s if block ~~~ yellow_carpet run clear @s glass_bottle 0 1

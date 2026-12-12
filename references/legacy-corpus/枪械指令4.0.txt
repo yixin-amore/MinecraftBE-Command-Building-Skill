@@ -1,0 +1,520 @@
+枪械指令4.0
+
+[积分板]
+/scoreboard objectives add 分配点 dummy
+
+/scoreboard objectives add 列表 dummy
+
+/scoreboard objectives add 时刻a dummy
+
+/scoreboard objectives add 时刻b dummy
+
+/scoreboard objectives add 时刻c dummy
+
+/scoreboard objectives add 时刻d dummy
+
+/scoreboard objectives add 伤害 dummy
+
+/scoreboard objectives add 射程 dummy
+
+/scoreboard objectives add 射速 dummy
+
+/scoreboard objectives add 容量 dummy
+
+/scoreboard objectives add 弹药 dummy
+
+/scoreboard objectives add 弹药种类 dummy
+
+/scoreboard objectives add 受伤 dummy
+
+[腐竹常用指令]
+/scoreboard players add @s 分配点 9999
+
+
+⛔[部分1]⛔[共30个命令方块]
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88] at @s unless entity @s[scores={时刻a=100..,列表=0..}] run scoreboard players add @s 时刻a 1
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rxm=-88,scores={时刻a=0..}] 时刻a
+
+scoreboard players add @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={时刻a=100}] 列表 0
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={时刻a=100}] 时刻a
+
+execute as @a[scores={时刻a=40}] run tellraw @s {"rawtext":[{"text":"§b即将打开§e武器升级§b界面\n§b保持抬头持续§f三秒§e开启"}]}
+
+execute as @a[scores={列表=0..}] at @s unless entity @s[scores={分配点=0..}] unless entity @s[scores={伤害=1..}] unless entity @s[scores={射程=1..}] unless entity @s[scores={容量=1..}] run scoreboard players set @s 分配点 50
+
+execute as @a[scores={列表=1..4,分配点=..0},rx=-88] at @s run tellraw @s {"rawtext":[{"text":"§b点数§c不足"}]}
+
+scoreboard players set @a[scores={列表=6..}] 列表 1
+
+scoreboard players add @a[scores={列表=1,分配点=1..,伤害=50},rx=-88] 分配点 1
+
+execute as @a[scores={列表=1,分配点=1..},rx=-88] at @s unless entity @s[scores={伤害=50..}] run scoreboard players add @s 伤害 1
+
+scoreboard players add @a[scores={列表=2,分配点=1..,射程=80},rx=-88] 分配点 1
+
+execute as @a[scores={列表=2,分配点=1..},rx=-88] at @s unless entity @s[scores={射程=80..}] run scoreboard players add @s 射程 1
+
+scoreboard players add @a[scores={列表=3,分配点=1..,射速=20},rx=-88] 分配点 1
+
+execute as @a[scores={列表=3,分配点=1..},rx=-88] at @s unless entity @s[scores={射速=20..}] run scoreboard players add @s 射速 1
+
+scoreboard players add @a[scores={列表=4,分配点=1..,容量=150},rx=-88] 分配点 1
+
+execute as @a[scores={列表=4,分配点=1..},rx=-88] at @s unless entity @s[scores={容量=150..}] run scoreboard players add @s 容量 3
+
+scoreboard players remove @a[scores={列表=1..,分配点=1..},rx=-88] 分配点 1
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] 分配点
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] 伤害
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] 射程
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] 射速
+
+scoreboard players reset @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] 容量
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=5}] at @s run tellraw @s {"rawtext":[{"text":"§e点数§c已重置"}]}
+
+execute as @a[scores={列表=0..},rx=88,rxm=-88] at @s run titleraw @s actionbar {"rawtext":[{"text":"§b ◤§7-------- "},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={列表=..0}]"},{"selector":"@s[scores={列表=..1}]"},{"selector":"@s[scores={列表=..2}]"},{"selector":"@s[scores={列表=..3}]"},{"selector":"@s[scores={列表=..4}]"},{"text":"§a︻≐┳═─-"},{"text":"§e︻§a≐┳═─-"},{"text":"§a︻§e≐§a┳═─-"},{"text":"§a︻≐┳§e═─-"},{"text":"§a︻≐§e┳§a═─-"},{"text":"§c︻≐┳═─-"}]}},{"text":"§7 --------§b◥ \n"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=1}]"},{"text":"§b  "},{"text":"§7  "}]}},{"text":"伤害§f: §750↑§3/§f"},{"score":{"name":"@s","objective":"伤害"}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=1}]"},{"text":"§e ⬆"},{"text":"§7"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=2}]"},{"text":"§b  "},{"text":"§7  "}]}},{"text":"\n  射程§f: §780↑§3/§f"},{"score":{"name":"@s","objective":"射程"}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=2}]"},{"text":"§e ⬆"},{"text":"§7"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=3}]"},{"text":"§b  "},{"text":"§7  "}]}},{"text":"\n  射速§f: §720↑§3/§f"},{"score":{"name":"@s","objective":"射速"}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=3}]"},{"text":"§e ⬆"},{"text":"§7"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=4}]"},{"text":"§b  "},{"text":"§7  "}]}},{"text":"\n  容量§f: §7150↑§3/§f"},{"score":{"name":"@s","objective":"容量"}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=4}]"},{"text":"§e ⬆"},{"text":"§7"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=5}]"},{"text":"§c  "},{"text":"§7  "}]}},{"text":"\n  重置所有点数"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={列表=5}]"},{"text":"§e ⬆"},{"text":"§7"}]}},{"text":"§e\n  剩余分配点§f: "},{"score":{"name":"@s","objective":"分配点"}},{"text":"\n§b ◣ §7---§e【§f抬头§a✔§e】§7--§e【§f低头§c✘§e】§7--- §b◢\n\n\n\n"}]}
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=88,rxm=-88] at @s unless entity @s[scores={列表=0..}] run titleraw @s actionbar {"rawtext":[{"text":"§f ◤§7------------------------- §f武器信息§7 -------------------------§f◥"},{"text":"\n§a  "},{"text":"︻≐┳═─- "},{"text":"§c 伤害§f▷§d"},{"score":{"name":"@s","objective":"伤害"}},{"text":"§b 射程§f▷§d"},{"score":{"name":"@s","objective":"射程"}},{"text":"§e 射速§f▷§d"},{"score":{"name":"@s","objective":"射速"}},{"text":"§3   弹夹§f剩余弹药§f▷§b"},{"score":{"name":"@s","objective":"弹药"}},{"text":"§3/§7"},{"score":{"name":"@s","objective":"容量"}},{"text":"\n§f ◣§7------§3弹夹§f使用§7[§f"},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={弹药种类=..0}]"},{"selector":"@s[scores={弹药种类=..1}]"},{"selector":"@s[scores={弹药种类=..2}]"},{"selector":"@s[scores={弹药种类=..3}]"},{"selector":"@s[scores={弹药种类=..4}]"},{"text":"§f 普通子弹 "},{"text":"§b  穿甲弹  "},{"text":"§e  水银弹  "},{"text":"§c  火油弹  "},{"text":"§d  裂爆弹  "},{"text":"§7未装填子弹"}]}},{"text":"§7]-----[§f换弹进度§7] §f"},{"translate":"%%8","with":{"rawtext":[{"selector":"@s[scores={时刻c=..71}]"},{"selector":"@s[scores={时刻c=..60}]"},{"selector":"@s[scores={时刻c=..50}]"},{"selector":"@s[scores={时刻c=..40}]"},{"selector":"@s[scores={时刻c=..30}]"},{"selector":"@s[scores={时刻c=..20}]"},{"selector":"@s[scores={时刻c=..10}]"},{"selector":"@s[scores={时刻c=..0}]"},{"text":"§f▅▅▅▅▅▅"},{"text":"§a▅▅▅▅▅▅"},{"text":"§e▅▅▅▅▅§f▅"},{"text":"§g▅▅▅▅§f▅▅"},{"text":"§6▅▅▅§f▅▅▅"},{"text":"§c▅▅§f▅▅▅▅"},{"text":"§4▅§f▅▅▅▅▅"},{"text":"§f▅▅▅▅▅▅"}]}},{"text":"§7 -----§f◢"}]}
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=0..}] at @s run playsound note.cow_bell @a[r=5] ~~~
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rx=-88,scores={列表=0..}] at @s run tp @s ~ ~ ~ ~ 0
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},rxm=88,scores={列表=0..}] at @s run playsound note.bit @a[r=5] ~~~
+
+title @a[rxm=88,scores={列表=0..}] actionbar §b界面已关闭§c✘
+
+scoreboard players reset @a[rxm=88,scores={列表=0..}] 列表
+
+
+⛔[部分2]⛔[共166个命令方块]
+give @a[hasitem={item=fishing_rod,quantity=..0}] fishing_rod 1 0 {"minecraft:item_lock":{"mode":"lock_in_inventory"},"minecraft:keep_on_death":{}}
+
+tag @a[tag=射击] remove 射击
+
+execute as @e[type=minecraft:fishing_hook] at @s as @p[r=3,hasitem={item=fishing_rod,location=slot.weapon.mainhand}] if entity @s[scores={弹药=1..,伤害=1..,射程=1..,容量=1..}] unless entity @s[scores={列表=0..}] unless entity @s[scores={时刻b=0..}] run tag @s add 射击
+
+execute as @e[type=minecraft:fishing_hook] at @s run scoreboard players add @p[r=3,hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={列表=0..}] 列表 1
+
+execute as @e[type=minecraft:fishing_hook] at @s as @p[r=3,hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={列表=0..}] at @s run playsound bubble.pop @a[r=5] ~~~
+
+execute as @e[type=minecraft:fishing_hook] at @s run tp @s ~~-1000~
+
+scoreboard players set @a[tag=射击] 时刻b 21
+
+execute as @a[tag=射击] run scoreboard players operation @s 时刻b -= @s 射速
+
+scoreboard players remove @a[scores={时刻b=1..}] 时刻b 1
+
+scoreboard players reset @a[scores={时刻b=..0}] 时刻b
+
+scoreboard players remove @a[tag=射击] 弹药 1
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run summon boat ^ ^ ^
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run tag @e[type=boat,r=3,tag=!标签a] add 标签a
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run summon armor_stand "弹道" ^ ^ ^30
+
+execute as @e[type=boat,tag=标签a,tag=!标签b] at @s run tp @s ~~~ facing @e[c=1,r=31,rm=29,type=armor_stand,name="弹道"]
+
+execute as @e[type=armor_stand,name="弹道"] at @s run kill @s
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run scoreboard players operation @e[type=boat,r=6,c=1,tag=标签a,tag=!标签b] "伤害" = @s "伤害"
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run scoreboard players operation @e[type=boat,r=6,c=1,tag=标签a,tag=!标签b] "射程" = @s "射程"
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run scoreboard players operation @e[type=boat,r=6,c=1,tag=标签a,tag=!标签b] "弹药种类" = @s "弹药种类"
+
+execute as @a[tag=射击] at @s positioned ~ ~100 ~ run tag @e[type=boat,r=6,c=1,tag=标签a,tag=!标签b] add 标签b
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run tp @s ^^^1
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run scoreboard players operation @s 受伤 = @e[type=boat,tag=标签b,c=1] "伤害"
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 穿甲弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 水银弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 火油弹
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run tag @s add 裂爆弹
+
+execute as @e[type=boat,tag=标签b] at @s as @e[tag=!射击,family=!inanimate,x=~,y=~-99.2,z=~,r=1.2,c=1] run kill @e[type=boat,tag=标签b,c=1]
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=0}] at @s positioned ~ ~-100 ~ run particle minecraft:shulker_bullet ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=1}] at @s positioned ~ ~-100 ~ run particle minecraft:blue_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=2}] at @s positioned ~ ~-100 ~ run particle minecraft:soul_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=3}] at @s positioned ~ ~-100 ~ run particle minecraft:basic_flame_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b,scores={弹药种类=4}] at @s positioned ~ ~-100 ~ run particle minecraft:redstone_ore_dust_particle ^^1.5^
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.4 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.6 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^0.8 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b] at @s positioned ^ ^1.5 ^1.2 unless block ~ ~-100 ~ air run kill @s
+
+execute as @e[type=boat,tag=标签b,scores={射程=1..}] at @s run scoreboard players remove @s 射程 1
+
+execute as @e[type=boat,tag=标签b,scores={射程=..0}] at @s run kill @s
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=128..}] 128 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=128..}] 受伤 128
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=64..}] 64 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=064..}] 受伤 64
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=32..}] 32 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=32..}] 受伤 32
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=16..}] 16 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=16..}] 受伤 16
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=8..}] 8 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=8..}] 受伤 8
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=4..}] 4 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=4..}] 受伤 4
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=2..}] 2 projectile
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=0..}] 0 projectile
+
+scoreboard players remove @e[scores={受伤=2..}] 受伤 2
+
+damage @e[type=!boat,tag=!射击,family=!inanimate,scores={受伤=1..}] 1 projectile
+
+scoreboard players remove @e[scores={受伤=1..}] 受伤 1
+
+scoreboard players reset @a[scores={受伤=0..}] 受伤
+
+scoreboard players reset @e[scores={受伤=0..}] 受伤
+ 
+ execute as @a[tag=射击] at @s run playsound mob.zombie.woodbreak @a[r=30] ~~~ 1 2.5
+
+execute as @a[tag=射击] at @s run camerashake add @s 0.5 0.06 positional
+
+⛔[部分3]⛔[共24个命令方块]
+
+tag @a[tag=换弹夹] remove 换弹夹
+
+tag @a[hasitem={item=white_candle,location=slot.weapon.mainhand}] add 换弹夹
+
+tag @a[hasitem={item=light_blue_candle,location=slot.weapon.mainhand}] add 换弹夹
+
+tag @a[hasitem={item=yellow_candle,location=slot.weapon.mainhand}] add 换弹夹
+
+tag @a[hasitem={item=red_candle,location=slot.weapon.mainhand}] add 换弹夹
+
+tag @a[hasitem={item=purple_candle,location=slot.weapon.mainhand}] add 换弹夹
+
+scoreboard players remove @a[scores={时刻c=1..}] 时刻c 1
+
+execute as @a[tag=换弹夹] unless score @s 弹药 = @s 容量 unless entity @s[scores={时刻c=-1..}] run scoreboard players set @s 时刻c 72
+
+scoreboard players reset @a[tag=!换弹夹,scores={时刻c=1..}] 时刻c
+
+execute as @a[tag=换弹夹,scores={时刻c=60}] at @s run playsound random.door_open @a[r=15] ~ ~ ~ 1 2
+
+execute as @a[tag=换弹夹,scores={时刻c=2}] at @s run playsound armor.equip_gold @a[r=10] ~ ~ ~
+
+execute as @a[tag=换弹夹,scores={时刻c=1}] run scoreboard players operation @s "弹药" = @s "容量"
+
+scoreboard players set @a[tag=换弹夹,hasitem={item=white_candle,location=slot.weapon.mainhand},scores={时刻c=1}] 弹药种类 0
+
+clear @a[tag=换弹夹,hasitem={item=white_candle,location=slot.weapon.mainhand},scores={时刻c=1}] white_candle 0 1
+
+scoreboard players set @a[tag=换弹夹,hasitem={item=light_blue_candle,location=slot.weapon.mainhand},scores={时刻c=1}] 弹药种类 1
+
+clear @a[tag=换弹夹,hasitem={item=light_blue_candle,location=slot.weapon.mainhand},scores={时刻c=1}] light_blue_candle 0 1
+
+scoreboard players set @a[tag=换弹夹,hasitem={item=yellow_candle,location=slot.weapon.mainhand},scores={时刻c=1}] 弹药种类 2
+
+clear @a[tag=换弹夹,hasitem={item=yellow_candle,location=slot.weapon.mainhand},scores={时刻c=1}] yellow_candle 0 1
+
+scoreboard players set @a[tag=换弹夹,hasitem={item=red_candle,location=slot.weapon.mainhand},scores={时刻c=1}] 弹药种类 3
+
+clear @a[tag=换弹夹,hasitem={item=red_candle,location=slot.weapon.mainhand},scores={时刻c=1}] red_candle 0 1
+
+scoreboard players set @a[tag=换弹夹,hasitem={item=purple_candle,location=slot.weapon.mainhand},scores={时刻c=1}] 弹药种类 4
+
+clear @a[tag=换弹夹,hasitem={item=purple_candle,location=slot.weapon.mainhand},scores={时刻c=1}] purple_candle 0 1
+
+scoreboard players reset @a[scores={时刻c=0}] 时刻c
+
+execute as @a[tag=换弹夹,rx=88,rxm=-88] at @s unless entity @s[scores={列表=0..}] run titleraw @s actionbar {"rawtext":[{"text":"§f ◤§7------------------------- §f武器信息§7 -------------------------§f◥"},{"text":"\n§a  "},{"text":"︻≐┳═─- "},{"text":"§c 伤害§f▷§d"},{"score":{"name":"@s","objective":"伤害"}},{"text":"§b 射程§f▷§d"},{"score":{"name":"@s","objective":"射程"}},{"text":"§e 射速§f▷§d"},{"score":{"name":"@s","objective":"射速"}},{"text":"§3   弹夹§f剩余弹药§f▷§b"},{"score":{"name":"@s","objective":"弹药"}},{"text":"§3/§7"},{"score":{"name":"@s","objective":"容量"}},{"text":"\n§f ◣§7------§3弹夹§f使用§7[§f"},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={弹药种类=..0}]"},{"selector":"@s[scores={弹药种类=..1}]"},{"selector":"@s[scores={弹药种类=..2}]"},{"selector":"@s[scores={弹药种类=..3}]"},{"selector":"@s[scores={弹药种类=..4}]"},{"text":"§f 普通子弹 "},{"text":"§b  穿甲弹  "},{"text":"§e  水银弹  "},{"text":"§c  火油弹  "},{"text":"§d  裂爆弹  "},{"text":"§7未装填子弹"}]}},{"text":"§7]-----[§f换弹进度§7] §f"},{"translate":"%%8","with":{"rawtext":[{"selector":"@s[scores={时刻c=..71}]"},{"selector":"@s[scores={时刻c=..60}]"},{"selector":"@s[scores={时刻c=..50}]"},{"selector":"@s[scores={时刻c=..40}]"},{"selector":"@s[scores={时刻c=..30}]"},{"selector":"@s[scores={时刻c=..20}]"},{"selector":"@s[scores={时刻c=..10}]"},{"selector":"@s[scores={时刻c=..0}]"},{"text":"§f▅▅▅▅▅▅"},{"text":"§a▅▅▅▅▅▅"},{"text":"§e▅▅▅▅▅§f▅"},{"text":"§g▅▅▅▅§f▅▅"},{"text":"§6▅▅▅§f▅▅▅"},{"text":"§c▅▅§f▅▅▅▅"},{"text":"§4▅§f▅▅▅▅▅"},{"text":"§f▅▅▅▅▅▅"}]}},{"text":"§7 -----§f◢"}]}
+
+⛔[部分4]⛔[共19个命令方块]
+
+damage @e[tag=穿甲弹] 3 suicide
+
+tag @e[tag=穿甲弹] remove 穿甲弹
+
+tag @a[tag=穿甲弹] remove 穿甲弹
+
+effect @e[tag=水银弹] wither 20 0 true
+
+tag @e[tag=水银弹] remove 水银弹
+
+tag @a[tag=水银弹] remove 水银弹
+
+scoreboard players remove @e[scores={时刻d=1..}] 时刻d 1
+
+scoreboard players set @e[tag=火油弹] 时刻d 170
+
+tag @e[tag=火油弹] remove 火油弹
+
+tag @a[tag=火油弹] remove 火油弹
+
+execute as @e[scores={时刻d=!1..19,时刻d=!21..39,时刻d=!41..59,时刻d=!61..79,时刻d=!81..99,时刻d=!101..119,时刻d=!121..139,时刻d=!141..159,时刻d=!161..}] at @s run particle minecraft:mobflame_single ~~0.3~
+
+damage @e[scores={时刻d=!1..19,时刻d=!21..39,时刻d=!41..59,时刻d=!61..79,时刻d=!81..99,时刻d=!101..119,时刻d=!121..139,时刻d=!141..159,时刻d=!161..}] 1 suicide
+
+scoreboard players reset @e[scores={时刻d=..0}] 时刻d
+
+execute as @e[tag=裂爆弹] at @s run particle minecraft:knockback_roar_particle ~~0.2~
+
+execute as @e[tag=裂爆弹] at @s run particle minecraft:huge_explosion_lab_misc_emitter ~~0.2~
+
+execute as @e[tag=裂爆弹] at @s @a[r=40] at @s run playsound random.explode @s ~~~ 1 3
+
+execute as @e[tag=裂爆弹] at @s run damage @e[r=5,family=!inanimate] 3 block_explosion
+
+tag @e[tag=裂爆弹] remove 裂爆弹
+
+tag @a[tag=裂爆弹] remove 裂爆弹

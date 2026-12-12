@@ -1,0 +1,27 @@
+execute if entity @a[hasitem={item=compass,location=slot.weapon.mainhand,slot=0}] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ glowstone
+
+kill @e[type=armor_stand,name=测量]
+
+scoreboard objectives remove d
+
+scoreboard objectives add d dummy
+
+scoreboard players set @r[hasitem={item=compass,location=slot.weapon.mainhand}] d 1
+
+execute at @a[scores={d=1}] run scoreboard players add @a[c=2] d 0
+
+execute at @e[scores={d=1}] facing entity @e[scores={d=0}] feet run summon armor_stand ~~1000~ ~~ name 测量
+
+execute at @e[scores={d=0}] facing entity @e[scores={d=1}] feet run summon armor_stand ~~1000~ ~~ name 测量
+
+execute positioned as @e[scores={d=1}] facing entity @e[scores={d=0}] feet positioned ^^^-128 rotated as @e[type=armor_stand,name=测量] positioned ^^^0.5 rotated as @e[type=armor_stand,name=测量] positioned ^^^1 rotated as @e[type=armor_stand,name=测量] positioned ^^^2 rotated as @e[type=armor_stand,name=测量] positioned ^^^4 rotated as @e[type=armor_stand,name=测量] positioned ^^^8 rotated as @e[type=armor_stand,name=测量] positioned ^^^16 rotated as @e[type=armor_stand,name=测量] positioned ^^^32 rotated as @e[type=armor_stand,name=测量] positioned ^^^64 if entity @e[scores={d=0},rm=256] run scoreboard players add d d 1
+
+execute as @a[scores={d=1}] at @s facing entity @e[scores={d=0}] feet rotated ~ 0 positioned ^^^1 rotated as @s rotated ~90 0 positioned ^^^1 if entity @s[r=1.414] run scoreboard players set @s d 2
+
+execute as @a[scores={d=1..2}] at @s facing entity @e[scores={d=0},c=1] feet rotated ~ 0 positioned ^^^1 rotated as @s rotated ~ 0 positioned ^^^1 run titleraw @s actionbar {"rawtext":[{"text":"实体："},{"selector":"@e[scores={d=0},c=1]"},{"text":"\n"},{"translate":"%%2","with":{"rawtext" :[{"selector":"@s[scores={d=2},r=1.6]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=2},r=1.8,rm=1.6]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=2},r=1.9,rm=1.8]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=2},r=1.99,rm=1.9]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[rm=1.99]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=1},r=1.99,rm=1.9]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=1},r=1.9,rm=1.8]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=1},r=1.8,rm=1.6]"},{"text":"§e+§f"},{"text":"-"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={d=1},r=1.6]"},{"text":"§e+§f"},{"text":"-"}]}},{"text":"\n距离: "},{"translate":"%%1","with":{"rawtext":[{"score":{"name":"d","objective":"d"}},{"text":"0"}]}}]}
+
+20清理实体
+
+kill @e[name=测量,type=armor_stand]

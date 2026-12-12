@@ -1,0 +1,119 @@
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=1..}] at @s positioned ^^^1 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=2..}] at @s positioned ^^^2 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=3..}] at @s positioned ^^^3 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=4..}] at @s positioned ^^^4 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=5..}] at @s positioned ^^^5 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=6..}] at @s positioned ^^^6 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=7..}] at @s positioned ^^^7 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=8..}] at @s positioned ^^^8 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=9..}] at @s positioned ^^^9 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=10..}] at @s positioned ^^^10 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=11..}] at @s positioned ^^^11 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=12..}] at @s positioned ^^^12 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=13..}] at @s positioned ^^^13 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=14..}] at @s positioned ^^^14 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=15..}] at @s positioned ^^^15 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=16..}] at @s positioned ^^^16 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=17..}] at @s positioned ^^^17 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=18..}] at @s positioned ^^^18 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=19..}] at @s positioned ^^^19 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=20..}] at @s positioned ^^^20 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=21..}] at @s positioned ^^^21 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=22..}] at @s positioned ^^^22 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=23..}] at @s positioned ^^^23 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=24..}] at @s positioned ^^^24 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=25..}] at @s positioned ^^^25 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=26..}] at @s positioned ^^^26 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=27..}] at @s positioned ^^^27 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=28..}] at @s positioned ^^^28 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=29..}] at @s positioned ^^^29 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=30..}] at @s positioned ^^^30 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=31..}] at @s positioned ^^^31 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=32..}] at @s positioned ^^^32 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=33..}] at @s positioned ^^^33 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=34..}] at @s positioned ^^^34 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=35..}] at @s positioned ^^^35 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=36..}] at @s positioned ^^^36 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=37..}] at @s positioned ^^^37 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=38..}] at @s positioned ^^^38 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=39..}] at @s positioned ^^^39 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=40..}] at @s positioned ^^^40 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=41..}] at @s positioned ^^^41 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=42..}] at @s positioned ^^^42 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=43..}] at @s positioned ^^^43 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=44..}] at @s positioned ^^^44 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=45..}] at @s positioned ^^^45 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=46..}] at @s positioned ^^^46 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=47..}] at @s positioned ^^^47 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=48..}] at @s positioned ^^^48 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=49..}] at @s positioned ^^^49 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=50..}] at @s positioned ^^^50 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=51..}] at @s positioned ^^^51 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=52..}] at @s positioned ^^^52 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=53..}] at @s positioned ^^^53 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=54..}] at @s positioned ^^^54 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=55..}] at @s positioned ^^^55 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=56..}] at @s positioned ^^^56 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=57..}] at @s positioned ^^^57 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=58..}] at @s positioned ^^^58 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=59..}] at @s positioned ^^^59 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子1=1,射程备份=60..}] at @s positioned ^^^60 run particle minecraft:endrod ~~-498.5~

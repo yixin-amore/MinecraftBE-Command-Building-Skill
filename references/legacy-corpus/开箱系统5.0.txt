@@ -1,0 +1,49 @@
+开箱系统5.0
+⛔[设置积分板]⛔
+/scoreboard objectives add 开宝库 dummy
+
+/scoreboard objectives add 物品 dummy
+
+⛔[部分1]⛔
+execute unless block ~12 ~ ~ air run setblock ~12 ~ ~ air 0 destroy
+
+tag @e[x=~11,y=~,z=~,r=3,name=!"木桶"] add 物品
+
+kill @e[x=~10,y=~,z=~,r=3,name="木桶"]
+
+[次条根据场景有坐标要求，具体看视频介绍]
+execute as @e[type=leash_knot,scores={物品=1..}] at @s run tp @e[type=item,x=12,y=-60,z=0,r=3,tag=物品] ~~2.5~
+
+scoreboard players reset @e[type=leash_knot,scores={物品=1..}] 物品
+
+[次条根据场景有坐标要求，具体看视频介绍]
+execute as @e[type=item,tag=!物品] at @s if block ~ ~-0.5 ~ vault unless blocks ~~-0.5~ ~~-0.5~ 0 -59 0 all unless entity @e[y=~-2,r=1.5,type=leash_knot] run summon leash_knot ~ ~-2 ~
+
+execute as @e[type=leash_knot] at @s if block ~ ~2 ~ vault run scoreboard players add @s 开宝库 1
+
+[设置概率随机数范围1至100]
+execute as @e[type=leash_knot,scores={开宝库=!2..20,开宝库=!22..40,开宝库=!42..60,开宝库=!62..80,开宝库=!82..99}] at @s if entity @e[type=item,tag=!物品,y=~2.12,r=0.02] run scoreboard players random @s 物品 1 100
+
+[设定宝库刷新时间 我这里设置的是5秒 ]
+execute as @e[type=leash_knot,scores={开宝库=!2..20,开宝库=!22..40,开宝库=!42..60,开宝库=!62..80,开宝库=!82..99}] at @s unless entity @e[type=item,tag=!物品,y=~2.12,r=0.02] run structure load 宝库 ~~2~ 0_degrees none layer_by_layer 5
+
+execute as @e[type=leash_knot,scores={开宝库=!2..20,开宝库=!22..40,开宝库=!42..60,开宝库=!62..80,开宝库=!82..99}] at @s unless entity @e[type=item,tag=!物品,y=~2.12,r=0.02] run clone 0 -59 0 0 -59 0 ~~2~
+
+execute as @e[type=leash_knot,scores={开宝库=!2..20,开宝库=!22..40,开宝库=!42..60,开宝库=!62..80,开宝库=!82..99}] at @s unless entity @e[type=item,tag=!物品,y=~2.12,r=0.02] run kill @s
+
+execute as @e[type=leash_knot,scores={开宝库=!2..20,开宝库=!22..40,开宝库=!42..60,开宝库=!62..80,开宝库=!82..99}] at @s run kill @e[type=item,tag=!物品,y=~2.12,r=0.02,c=1]
+
+
+
+⛔[部分2]⛔
+[以下是我设置物品与物品概率 仅供参考]
+
+execute if entity @e[type=leash_knot,scores={物品=1..20}] run clone ~~1~ ~~1~ 12 -60 0
+
+execute if entity @e[type=leash_knot,scores={物品=21..40}] run clone ~~1~ ~~1~ 12 -60 0
+
+execute if entity @e[type=leash_knot,scores={物品=41..60}] run clone ~~1~ ~~1~ 12 -60 0
+
+execute if entity @e[type=leash_knot,scores={物品=61..80}] run clone ~~1~ ~~1~ 12 -60 0
+
+execute if entity @e[type=leash_knot,scores={物品=81..100}] run clone ~~1~ ~~1~ 12 -60 0

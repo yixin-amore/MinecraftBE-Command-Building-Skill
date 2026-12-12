@@ -1,0 +1,69 @@
+[1个积分板，聊天框输入]
+/scoreboard objectives add 清箱 dummy
+
+
+–––划分线–––
+[第一个循环，其它均为连锁]
+
+scoreboard players add @a 清箱 0
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 0 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 1 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 2 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 3 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 4 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 5 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 6 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 7 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 8 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 9 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 10 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 11 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 12 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 13 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 14 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 15 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 16 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 17 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 18 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 19 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 20 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 21 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 22 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 23 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 24 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 25 air
+
+execute @a[scores={清箱=0}] ~~~ replaceitem entity @s slot.enderchest 26 air
+
+scoreboard players set @a[scores={清箱=0}] 清箱 0
+
+———划分线———
+想再次清末影箱
+聊天框输入
+/scoreboard players reset * 清箱

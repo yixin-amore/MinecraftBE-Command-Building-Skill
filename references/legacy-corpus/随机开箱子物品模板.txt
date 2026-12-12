@@ -1,0 +1,61 @@
+﻿随机开箱子物品模板
+
+JAVA版或基岩版，需要更改execute的格式即可
+
+
+
+[1个计分版]
+
+/scoreboard objectives add 箱子 dummy
+
+
+
+[开箱部分]
+
+第一个 脉冲 无条件 红石激活，0延迟
+
+setblock ~ ~1 ~ air 0 replace
+
+
+
+连锁 无条件 0延迟[随机量自由更改]
+
+scoreboard players random @p 箱子 1 100
+
+
+
+连锁 无条件 ●延迟[延迟自由设置]
+
+setblock ~ ~3 ~ trapped_chest 0 replace
+
+
+
+–––––––––划分线––––––
+
+
+
+[后台运行部分]第一个循环，后面全部连锁，无条件，常开
+
+
+
+execute @a[scores={箱子=●}] ~~~ structure load 箱子● ~~~
+
+
+
+execute @a[scores={箱子=●}] ~~~ structure load 箱子● ~~~
+
+
+
+execute @a[scores={箱子=●}] ~~~ structure load 箱子● ~~~
+
+
+
+execute @a[scores={箱………可以无限设置物品循环下去
+
+
+
+
+
+♥[结尾]重点！不能遗漏，需要连锁这套指令的最后面
+
+scoreboard players set @a[scores={箱子=1..}] 箱子 0

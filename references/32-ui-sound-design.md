@@ -1,6 +1,5 @@
 # 32 · UI + 音效设计（并入）
 
-> 来源：协作者提供的 `bedrock-ui-sound-design.skill`。
 > 与 `30-command-ui-design.md`（版式/配色/符号）和 `31-command-ui-modern.md`（现代 execute）互补：30 管“长什么样”，31 管“命令怎么写”，本篇管“通道调度、标题顺序、UI/音效联动”。
 >
 > **网易色码安全线**：默认只用标准 16 色。扩展色 `§g §i §p §q §u §v` 先在目标版本/目标设备实测；不支持时按下面降级：
@@ -14,9 +13,8 @@
 > | `§u` | `§b` | 分隔线/强调 |
 > | `§v` | `§e` | 警告/换弹 |
 >
-> **音效白名单**：本篇列出的 57 个音效名中，`block.anvil.land`、`block.beehive.shear`、`entity.player.attack.strong`、`hit.amethyst_block`、`mob.enderdragon.flap`、`random.door_open`、`random.enderchestclosed`、`random.totem`、`ui.loom.take_result` 不在当前 `scripts/lint_commands.py` 的 `SOUNDS` 白名单内；原文也标了“先实机验证”。未验证前不要用。
+> **音效白名单**：本篇列出的 57 个音效名中，`block.anvil.land`、`block.beehive.shear`、`entity.player.attack.strong`、`hit.amethyst_block`、`mob.enderdragon.flap`、`random.door_open`、`random.enderchestclosed`、`random.totem`、`ui.loom.take_result` 不在当前 `scripts/lint_commands.py` 的 `SOUNDS` 白名单内。未验证前不要用。
 >
-> 原文的 `%%2` 兜底、`title times → subtitle → title` 顺序、动作栏同刻互斥、音量预算、旋律 `pitch=2^(n/12)` 全部保留。
 
 # 基岩版 UI + 音效设计
 

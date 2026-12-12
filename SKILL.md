@@ -135,8 +135,8 @@ python3 scripts/build_pipeline.py --build-script build_x.py --outdir out --name 
 
 | 层 | 路径 | 用途 |
 |---|---|---|
-| 语料 | `work/command-corpus/`（2,517 文件 / 1,644 训练记录；可用 `CMD_CORPUS` 指定） | 意图/命名检索；不照抄旧字符串 |
-| 语言优先参考 | `references/mct-playbook.md` + `references/mct/` | DSL / cbc / 链布局 / UI / 调试全表 |
+| 语料 | `work/command-corpus/`（可用 `CMD_CORPUS` 指定） | 意图/命名检索；不照抄旧字符串 |
+| 语言优先参考 | `references/mct-playbook.md` | DSL / cbc / 链布局 / UI / 调试全表 |
 
 ### 边界
 
@@ -673,20 +673,3 @@ linter 会检查：Java 残留语法、Bedrock 不存在的命令/选择器参�
 | `references/netease-corpus-patterns.md` | 真实网易地图的菜单/状态/结构/表现惯用法 |
 | `assets/chain-spec.schema.json` | 写 spec.json 时 |
 | `examples/` | 需要完整范例：倒计时、商店、开关灯、噪声地形、FMBE Boss |
-
-## 8. 主要事实来源
-
-- [Command Block — Minecraft Wiki](https://minecraft.wiki/w/Command_Block)（类型、条件、延迟、C-tick、链式触发）
-- [Commands/execute — Minecraft Wiki](https://minecraft.wiki/w/Commands/execute)（基岩版 11 个子命令、深度优先 fork）
-- [Target selectors — Minecraft Wiki](https://minecraft.wiki/w/Target_selectors)（基岩版参数：`r/rm`、`c`、`family`、`hasitem`、`haspermission`）
-- [Commands/scoreboard — Minecraft Wiki](https://minecraft.wiki/w/Commands/scoreboard)（仅 `dummy`、`random`、`test`、`operation`）
-- [Minecraft Creator Docs — Commands](https://learn.microsoft.com/en-us/minecraft/creator/commands/)（各命令的基岩版签名）
-- [网易开发者官网 — 命令列表及概述](https://dev.mc.163.com/dev/mcmanual/mc-dev/mconline/10-addon教程/第04章：指令系统，你的创作管家/课程04.命令列表及概述.html)（网易 1.21.130 命令边界；明确列出 `schedule`，标注 `fog` 未实装）
-
-## License
-
-**PolyForm Noncommercial License 1.0.0**（SPDX: `PolyForm-Noncommercial-1.0.0`）
-
-个人学习、研究、教学、参考和非商业使用允许。商业使用需单独联系作者取得书面授权。  
-必须保留许可证中的 Required Notice：原作者 **yixin-amore**，项目地址 https://github.com/yixin-amore/MinecraftBE-Command-Building-Skill 。  
-完整条款见 [LICENSE](LICENSE)。

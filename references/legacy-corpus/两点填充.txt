@@ -1,0 +1,59 @@
+方块填充
+
+execute if entity @a[hasitem={item=bat_spawn_egg,location=slot.weapon.mainhand,slot=0}] run setblock ~-1~~ chain_command_block 4
+
+setblock ~1~~ glowstone
+
+execute at @e[type=bat,name="选取方块",c=1] run clone ~ ~-1 ~ ~ ~-1 ~ 1000 100 1000 replace force
+
+kill @e[type=bat,name="选取方块"]
+
+execute at @e[type=bat,name="生成"] run summon minecraft:armor_stand "点" ~ ~ ~
+
+tp @e[type=bat,name="生成"] ~ ~ ~
+
+kill  @e[type=bat,name="生成"]
+
+execute as @e[name="点"] at @s align xyz run tp ~0.5 ~0.5 ~0.5
+
+execute at @e[name="点"] as @e[name="点",x=~-32,dx=64,y=-64,dy=384,z=~-32,dz=64] if entity @s[rm=0.5] run scoreboard players set @s "填充" 0
+
+scoreboard players set @e[scores={"填充"=0},c=1] "填充" 1
+
+scoreboard players reset @e[scores={"填充"=0}] "填充"
+
+execute at @e[scores={"填充"=1}] run scoreboard players set @e[name="点",rm=0.5,c=1] "填充" 0
+
+tag @e[type=minecraft:item,name="骨粉",tag=!"掉落物"] add "掉落物"
+
+execute at @e[scores={"填充"=1}] positioned ~ ~ ~100000 facing entity @e[scores={"填充"=0}] feet rotated ~ 0 run fill ~ ~ ~-100000 ^ ^ ^100000 composter ["composter_fill_level"=8]
+
+execute at @e[scores={"填充"=1}] positioned ~ ~ ~100000 facing entity @e[scores={"填充"=0}] feet rotated ~ 0 run fill ~ ~ ~-100000 ^ ^ ^100000 air []
+
+execute at @e[type=minecraft:item,name="骨粉",tag=!"掉落物"] run clone 1000 100 1000 1000 100 1000 ~ ~ ~ replace force
+
+kill @e[type=minecraft:item,name="骨粉",tag=!"掉落物"]
+
+execute at @e[scores={"填充"=1}] positioned ~ ~ ~100000 facing entity @e[scores={"填充"=0}] feet rotated ~ 0 run structure save "mystructure:线" ~ ~ ~-100000 ^ ^ ^100000 false memory true
+
+execute as @e[scores={"填充"=1}] at @s run scoreboard players operation @s "填充" >< @e[scores={"填充"=0..1},x=~-100000,c=1] "填充"
+
+execute at @e[scores={"填充"=1}] positioned ~100000 ~ ~ facing entity @e[scores={"填充"=0}] feet rotated ~ 0 run fill ~-100000 ~ ~ ^ ^ ^100000 composter ["composter_fill_level"=8]
+
+execute at @e[scores={"填充"=1}] positioned ~100000 ~ ~ facing entity @e[scores={"填充"=0}] feet rotated ~ 0 run fill ~-100000 ~ ~ ^ ^ ^100000 air []
+
+execute at @e[type=minecraft:item,name="骨粉",tag=!"掉落物"] run structure load "mystructure:线" ~ ~ ~ 0_degrees none false true false 100.00
+
+kill @e[type=minecraft:item,name="骨粉",tag=!"掉落物"]
+
+execute at @e[scores={"填充"=1}] positioned ~ ~100000 ~ facing entity @e[scores={"填充"=0}] feet run structure save "mystructure:面" ~ ~-100000 ~ ^ ^ ^100000 false memory true
+
+execute at @e[scores={"填充"=1}] as @e[scores={"填充"=0..1},z=~-150000,c=1] positioned ~150000 ~ ~ facing entity @s feet rotated ~ 0 positioned ^ ^ ^150000 positioned ~150000 ~ ~ facing entity @e[scores={"填充"=0}] feet rotated 90 ~ run fill ~-150000 ~ ~ ^ ^ ^150000 composter ["composter_fill_level"=8]
+
+execute at @e[scores={"填充"=1}] as @e[scores={"填充"=0..1},z=~-150000,c=1] positioned ~150000 ~ ~ facing entity @s feet rotated ~ 0 positioned ^ ^ ^150000 positioned ~150000 ~ ~ facing entity @e[scores={"填充"=0}] feet rotated 90 ~ run fill ~-150000 ~ ~ ^ ^ ^150000 air []
+
+execute at @e[type=minecraft:item,name="骨粉",tag=!"掉落物"] run structure load "mystructure:面" ~ ~ ~ 0_degrees none false true false 100.00
+
+kill @e[type=minecraft:item,name="骨粉",tag=!"掉落物"]
+
+kill @e[scores={"填充"=0..1}]

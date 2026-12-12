@@ -1,0 +1,167 @@
+===== 抽奖机5.0/文本文件.txt =====
+抽奖机5.0
+注：本次文本并非全面 可通过 本地存档文件 或者bdx文件 配合视频讲解了解如何使用
+
+
+[积分板 聊天框输入即可]
+/scoreboard objectives add "抽奖" dummy
+
+/scoreboard objectives add "抽奖池" dummy
+
+/scoreboard objectives add "抽奖框a" dummy
+
+/scoreboard objectives add "抽奖框b" dummy
+
+/scoreboard objectives add "抽奖框c" dummy
+
+
+
+⛔[部分1]⛔
+[检测异常物品投入 并给予返还]
+execute unless blocks ~14~1~ ~14~1~ ~11~~1 all unless blocks ~14~1~ ~14~1~ ~11~~ all run title @a[x=~15,y=~1,z=~-3,dx=1,dy=1,dz=4] actionbar §b物品检测中§f...
+
+[红石比较器]
+
+[脉冲 红石激活 延迟15]
+setblock ~12 ~1 ~ air 0 replace
+
+fill ~11~1~ ~11~1~ decorated_pot
+
+
+title @a[x=~11,y=~1,z=~-3,dx=1,dy=1,dz=4] actionbar §c物品异常 §a已返还
+
+tp @e[type=item,x=~8,y=~,z=~-3,dx=3,dy=3,dz=4] ~10~1.2~-1
+
+
+⛔[部分2]⛔
+execute unless entity @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=1..},c=1] if blocks ~14~1~3 ~14~1~3 ~11~~3 all run title @p[x=~15,y=~1,z=~,dx=1,dy=1,dz=4] actionbar §a开始抽奖
+
+[有条件]
+fill ~13~1~3 ~13~1~3 air
+
+[有条件]
+fill ~12~1~3 ~12~1~3 decorated_pot
+
+[有条件]
+kill @e[name="§d一键三连",x=~10,y=~,z=~,dx=3,dy=3,dz=4]
+
+[有条件]
+execute as @e[type=armor_stand,name="抽奖机5.0"] at @s unless entity @s[scores={抽奖=-1..}] run scoreboard players set @s 抽奖 -1
+
+scoreboard players add @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=-1..}] 抽奖 1
+
+scoreboard players reset @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=151..}] 抽奖
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!1..14,抽奖=!16..29,抽奖=!31..44,抽奖=!46..59,抽奖=!61..74,抽奖=!76..089,抽奖=!91..104,抽奖=!106..}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..4,抽奖=!6..19,抽奖=!21..34,抽奖=!36..49,抽奖=!51..64,抽奖=!66..79,抽奖=!81..94,抽奖=!96..109,抽奖=!111..}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..9,抽奖=!11..24,抽奖=!26..39,抽奖=!41..54,抽奖=!56..69,抽奖=!71..84,抽奖=!86..99,抽奖=!101..114,抽奖=!116..}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=115}] at @s run scoreboard players random @s "抽奖框a" 1 3
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=115,抽奖框a=1}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=115,抽奖框a=2}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=115,抽奖框a=3}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..15,抽奖=!17..30,抽奖=!32..45,抽奖=!47..60,抽奖=!62..75,抽奖=!77..90,抽奖=!92..105,抽奖=!107..120,抽奖=!122..}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..20,抽奖=!22..35,抽奖=!37..50,抽奖=!52..65,抽奖=!67..80,抽奖=!82..95,抽奖=!97..110,抽奖=!112..125,抽奖=!127..}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..25,抽奖=!27..40,抽奖=!42..55,抽奖=!57..70,抽奖=!72..85,抽奖=!87..100,抽奖=!102..115,抽奖=!117..130,抽奖=!132..}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=131}] at @s run scoreboard players random @s "抽奖框b" 1 3
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=131,抽奖框b=1}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=131,抽奖框b=2}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=131,抽奖框b=3}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..31,抽奖=!33..46,抽奖=!48..61,抽奖=!63..76,抽奖=!78..91,抽奖=!93..106,抽奖=!108..121,抽奖=!123..136,抽奖=!138..}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..36,抽奖=!38..51,抽奖=!53..66,抽奖=!68..81,抽奖=!83..96,抽奖=!98..111,抽奖=!113..126,抽奖=!128..141,抽奖=!143..}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..41,抽奖=!43..56,抽奖=!58..71,抽奖=!73..86,抽奖=!88..101,抽奖=!103..116,抽奖=!118..131,抽奖=!133..146,抽奖=!148..}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=147}] at @s run scoreboard players random @s "抽奖框c" 1 3
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=147,抽奖框c=1}] at @s run clone ~-1~2~ ~-1~2~ ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=147,抽奖框c=2}] at @s run clone ~-1~2~1 ~-1~2~1 ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=147,抽奖框c=3}] at @s run clone ~-1~2~2 ~-1~2~2 ~2~2~
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!0..114,抽奖=!116..130,抽奖=!132..146,抽奖=!148..}] at @s run playsound random.door_open @a ~4~1~1 1 1.5
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=!1..4,抽奖=!6..9,抽奖=!11..14,抽奖=!17..19,抽奖=!22..24,抽奖=!27..29,抽奖=!33..34,抽奖=!38..39,抽奖=!43..44,抽奖=!48..49,抽奖=!53..54,抽奖=!58..59,抽奖=!63..064,抽奖=!68..69,抽奖=!73..74,抽奖=!78..79,抽奖=!83..84,抽奖=!88..089,抽奖=!93..94,抽奖=!98..99,抽奖=!103..104,抽奖=!108..109,抽奖=!113..114,抽奖=!118..120,抽奖=!123..125,抽奖=!128..130,抽奖=!133..136,抽奖=!138..141,抽奖=!143..146,抽奖=!148..}] at @s run playsound note.hat @a ~4~1~1 1 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=150}] at @s run playsound random.anvil_land @a ~4~1~1 1 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148}] at @s run scoreboard players set @s 抽奖池 0
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=1}] at @s run scoreboard players add @s 抽奖池 1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=2}] at @s run scoreboard players add @s 抽奖池 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=3}] at @s run scoreboard players add @s 抽奖池 4
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框b=1}] at @s run scoreboard players add @s 抽奖池 1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框b=2}] at @s run scoreboard players add @s 抽奖池 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框b=3}] at @s run scoreboard players add @s 抽奖池 4
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框c=1}] at @s run scoreboard players add @s 抽奖池 1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框c=2}] at @s run scoreboard players add @s 抽奖池 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框c=3}] at @s run scoreboard players add @s 抽奖池 4
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=3,抽奖框b=3,抽奖框c=3}] at @s run scoreboard players set @s 抽奖池 1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=2,抽奖框b=2,抽奖框c=2}] at @s run scoreboard players set @s 抽奖池 2
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=148,抽奖框a=1,抽奖框b=1,抽奖框c=1}] at @s run scoreboard players set @s 抽奖池 3
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖=150,抽奖池=1..}] at @s run tellraw @a[x=~4,y=~1,z=~-1,dx=2,dy=1,dz=4] {"rawtext":[{"text":"§f本次抽奖§3评分§f: "},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=1}]"},{"text":"§eS S S"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=2}]"},{"text":"§eS S"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=3}]"},{"text":"§eS"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=10}]"},{"text":"§dA§f⁺"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=9}]"},{"text":"§dA"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=8}]"},{"text":"§bB§f⁺"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=5}]"},{"text":"§bB"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=6}]"},{"text":"§aC§f⁺"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=4}]"},{"text":"§aC"},{"text":"§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={抽奖池=7}]"},{"text":"§cD"},{"text":"§f"}]}}]}
+
+⛔[部分3]⛔
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=1}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~6~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=2}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~5~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=3}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~4~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=10}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~3~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=9}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~2~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=8}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~1~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=5}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=6}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~-1~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=4}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~-2~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=7}] unless entity @s[scores={抽奖=1..}] run clone ~~1~ ~~1~ ~-3~~-1
+
+execute as @e[type=armor_stand,name="抽奖机5.0",scores={抽奖池=1..}] unless entity @s[scores={抽奖=1..}] run scoreboard players reset @s 抽奖池
+
+⛔[奖池规则]⛔
+3钻石 S S S
+3金锭 S S
+3粗铁 S
+2钻石1金锭 A⁺
+2钻石1粗铁 A
+2金锭1钻石 B⁺
+2金锭1粗铁 B
+2粗铁1钻石 C⁺
+2粗铁1金锭 C
+1钻石1金锭1粗铁 D
+
+===== 抽奖机5.0/本地存档/PRn6aFMtagA=/levelname.txt =====
+抽奖机5.0

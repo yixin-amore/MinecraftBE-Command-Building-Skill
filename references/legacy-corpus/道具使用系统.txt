@@ -1,0 +1,44 @@
+道具使用系统
+
+[本次功能使用的积分板 聊天框输入即可]
+/scoreboard objectives add 使用进度 dummy
+
+⛔[部分1]⛔
+[注：检测到手持物品添加使用进度]
+scoreboard players add @a[tag=手持道具] 使用进度 1
+
+[注：检测中断手持物品清除T显]
+execute as @a[scores={使用进度=1..}] unless entity @s[tag=手持道具] run title @s clear
+
+[注：检测手持物品使用进度完毕清除T显]
+execute as @a[scores={使用进度=72..}] at @s run title @s clear
+
+[注：检测中断手持物品重置进度]
+execute as @a[scores={使用进度=1..}] unless entity @s[tag=手持道具] run scoreboard players reset @s 使用进度
+
+tag @a[tag=手持道具] remove 手持道具
+
+title @a[scores={使用进度=1..}] times 0 40 0
+
+title @a[scores={使用进度=1..}] title §r
+
+[注：使用进度T显]
+execute as @a[scores={使用进度=1..71}] at @s run titleraw @s subtitle {"rawtext":[{"text":"§b正在使用§f道具"},{"text":"\n§l§f"},{"translate":"%%9","with":{"rawtext":[{"selector":"@s[scores={使用进度=12..}]"},{"selector":"@s[scores={使用进度=20..}]"},{"selector":"@s[scores={使用进度=28..}]"},{"selector":"@s[scores={使用进度=36..}]"},{"selector":"@s[scores={使用进度=44..}]"},{"selector":"@s[scores={使用进度=52..}]"},{"selector":"@s[scores={使用进度=60..}]"},{"selector":"@s[scores={使用进度=68..}]"},{"text":"▃▃▃▃▃▃▃▃"},{"text":"▃▃▃▃▃▃▃§7▃"},{"text":"▃▃▃▃▃▃§7▃▃"},{"text":"▃▃▃▃▃§7▃▃▃"},{"text":"▃▃▃▃§7▃▃▃▃"},{"text":"▃▃▃§7▃▃▃▃▃"},{"text":"▃▃§7▃▃▃▃▃▃"},{"text":"▃§7▃▃▃▃▃▃▃"},{"text":"§7▃▃▃▃▃▃▃▃"}]}}]}
+
+[注：使用间隔冷却]
+execute as @a[scores={使用进度=100..}] at @s run scoreboard players set @s 使用进度 0
+
+⛔[注：以下是添加道具功能模板 每添加一个道具 +4CD连锁下去即可]
+【图标解析 ●=物品ID、▲=物品特殊值、◉=物品数量、▣=设置物品功能 如:添加Buff 或者 添加分数 等等】
+
+[手持物品检测给予标签]
+tag @a[hasitem={location=slot.weapon.mainhand,item=●,data=▲}] add 手持道具
+
+[设置物品使用功能 也可以多加几条设置更多功能]
+execute as @a[hasitem={location=slot.weapon.mainhand,item=●,data=▲},scores={使用进度=70}] at @s run ▣
+
+[添加使用完成音效 不需要可以取消 -1CD]
+execute as @a[hasitem={location=slot.weapon.mainhand,item=●,data=▲},scores={使用进度=70}] at @s run playsound random.eat @a[r=10]
+
+[扣除使用的道具物品]
+clear @a[hasitem={location=slot.weapon.mainhand,item=●,data=▲},scores={使用进度=70}] ● ▲ ◉

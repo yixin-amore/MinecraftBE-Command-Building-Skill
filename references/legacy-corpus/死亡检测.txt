@@ -1,0 +1,17 @@
+tag @e[type=player] remove 活着
+
+tag @a[tag=死亡,tag=!活着] add 活着
+
+tag @a add 死亡
+
+tag @e[type=player] remove 死亡
+
+execute as @a[scores={攻击uid=1..}] at @s if score @s uid = @a[tag=死亡,tag=!活着,c=1] 攻击uid run tellraw @a {"rawtext":[{"selector":"@a[tag=死亡,tag=!活着,scores={攻击uid=1..},c=1]"},{"text":" §7被 §f"},{"selector":"@s"},{"text":" §7使用 §b"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=1}]"},{"text":"冲锋枪 - T79"},{"text":""}]}},{"text":" §7射杀"}]}
+
+tag @a[type=player] remove 死亡
+
+tag @a[type=player] remove 活着
+
+tag @e[type=player] remove 死亡
+
+tag @e[type=player] remove 活着

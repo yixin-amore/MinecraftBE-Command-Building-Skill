@@ -1,0 +1,100 @@
+32 
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+ 
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+ 
+execute as @a[scores={回收=20000..},tag=!回收] run tellraw @a {"rawtext":[{"text":"§c[系统管理员] §a"},{"selector":"@s"},{"text":"§f获得了一笔巨额收入§a "},{"score":{"objective":"回收","name":"@s"}},{"text":" §7（不含市场管理费），请注意"}]}
+ 
+ 
+
+ 
+
+排行榜 1200
+ 
+scoreboard objectives add 金币排行榜 dummy §eＣｏｉｎ꧂Ｒａｎｋｉｎｇ 
+
+execute as @a run scoreboard players operation @s 金币排行榜 = @s 金币
+ 
+scoreboard objectives setdisplay list 金币排行榜
+ e
+scoreboard objectives remove 金币排行榜
+
+scoreboard objectives add 经验排行榜 dummy  §aＥｘｐ꧂Ｒａｎｋｉｎｇ
+
+execute as @a run scoreboard players operation @s 经验排行榜 = @s 经验
+
+scoreboard objectives setdisplay list 经验排行榜
+
+scoreboard objectives remove 经验排行榜
+
+ 
+
+ 
+
+ 
+
+ 
+ 
+
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1
+ 
+ 
+/scoreboard players add @a[hasitem={item=,quantity=1..,data=0},tag=回收] 回收 
+
+/clear @a[hasitem={item=,quantity=1..,data=0},tag=回收]  0 1

@@ -1,0 +1,73 @@
+execute as @a[scores={枪械编号=1..,zd=1..}] if score @s zd > @s 弹匣容量 run tag @s add 子弹溢出
+
+testfor @a[tag=子弹溢出]
+
+execute as @a[tag=子弹溢出] run scoreboard players operation @s zd备份2 = @s zd
+
+execute as @a[tag=子弹溢出] run scoreboard players operation @s zd = @s 弹匣容量
+
+execute as @a[tag=子弹溢出] run scoreboard players operation @s zd备份2 -= @s 弹匣容量
+
+execute as @a[tag=子弹溢出] run scoreboard players operation @s zdmax += @s zd备份2
+
+tag @a[tag=子弹溢出] remove 子弹溢出
+
+execute as @a[scores={枪械编号=1..,zdmax=1..},rxm=88,hasitem={item=fishing_rod,location=slot.weapon.mainhand}] if score @s zd < @s 弹匣容量 unless score @s 换弹 matches 1.. unless score @s 连发a matches 1.. run scoreboard players operation @s 换弹 = @s 换弹时间
+
+testfor @a[scores={换弹=1..}]
+
+scoreboard players remove @a[scores={换弹=1..}] 换弹 1
+
+execute at @a[scores={换弹=1..}] run playsound armor.equip_iron @a[r=20] ~~~ 1 1.5
+
+testfor @a[scores={换弹=1}]
+
+execute at @a[scores={换弹=1}] run playsound armor.equip_iron @a[r=20] ~~~ 1 0.8
+
+execute as @a[scores={换弹=1}] run scoreboard players operation @s zd备份 = @s 弹匣容量
+
+execute as @a[scores={换弹=1}] run scoreboard players operation @s zd备份 -= @s zd
+
+execute as @a[scores={换弹=1}] if score @s zdmax < @s zd备份 run tag @s add addzd
+
+execute as @a[tag=addzd] run scoreboard players operation @s zd += @s zdmax
+
+execute as @a[tag=addzd] run scoreboard players set @s zdmax 0
+
+execute as @a[tag=addzd] run scoreboard players set @s 换弹 0
+
+tag @a[tag=addzd] remove addzd
+
+execute as @a[scores={换弹=1}] if score @s zdmax >= @s zd备份 run tag @s add addzd2
+
+execute as @a[tag=addzd2] run scoreboard players operation @s zd备份 = @s zd
+
+execute as @a[tag=addzd2] run scoreboard players operation @s zd = @s 弹匣容量
+
+execute as @a[tag=addzd2] run scoreboard players operation @s zd -= @s zd备份
+
+execute as @a[tag=addzd2] run scoreboard players operation @s zdmax -= @s zd
+
+execute as @a[tag=addzd2] run scoreboard players operation @s zd = @s 弹匣容量
+
+execute as @a[tag=addzd2] run scoreboard players set @s 换弹 0
+
+tag @a[tag=addzd2] remove addzd2
+
+execute as @a[scores={弹夹=1..,zdcd=0},tag=cxzd,tag=!zdse] at @s run titleraw @s actionbar {"rawtext":[{"text":"§8▏ §f当前:§7未上膛§f/§7弹夹    ➢   "},{"text":" §8▌§f -§7 "},{"score":{"name":"@s","objective":"zdsl"}},{"text":".Bullet_clip§f | "},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zd=0}]"},{"text":"§c0§7/§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zd=0}]"},{"score":{"name":"@s","objective":"zdsl"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds=0..2,zd=1..}]"},{"text":"基本空了"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds=3..4}]"},{"text":"少于一半"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds=5..6}]"},{"text":"还剩一半"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds=7..8}]"},{"text":"剩一半多"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds=9..10,zds2=!0}]"},{"text":"基本全满"}]}},{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds2=0}]"},{"score":{"name":"@s","objective":"zd"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds2=0}]"},{"text":"§7/§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={zds2=0}]"},{"score":{"name":"@s","objective":"zdsl"}}]}}]}
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand}] unless score @s menu matches 1.. run titleraw @s actionbar {"rawtext":[{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=25..35}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=14..24}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=7..13}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=0..6}]"},{"text":"§8"}]}},{"text":" \u2588§f "},{"score":{"name":"@s","objective":"headhp"}},{"text":"  §d\u25b7 §f"},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=1}]"},{"text":"冲锋枪 §7-T79"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=2}]"},{"text":"冲锋枪 §7-MP5"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=3}]"},{"text":"冲锋枪 §7-Vector9"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=4}]"},{"text":"冲锋枪 §7-MPX"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=5}]"},{"text":"冲锋枪 §7-P90"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=6}]"},{"text":"战斗步枪 §7-H416"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=7}]"},{"text":"战斗步枪 §7-FAL"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=8}]"},{"text":"战斗步枪 §7-M4A1"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=9}]"},{"text":"战斗步枪 §7-AEK"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=10}]"},{"text":"战斗步枪 §7-AKM"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=11}]"},{"text":"射手步枪 §7-VSS"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=12}]"},{"text":"射手步枪 §7-MK14"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=13}]"},{"text":"射手步枪 §7-M110"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=14}]"},{"text":"卡宾枪 §7-M14"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=15}]"},{"text":"卡宾枪 §7-BM59"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=16}]"},{"text":"霰弹枪 §7-USAS12"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=17}]"},{"text":"霰弹枪 §7-DP12"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=18}]"},{"text":"霰弹枪 §7-S12K"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=19}]"},{"text":"霰弹枪 §7-M870"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=20}]"},{"text":"霰弹枪 §7-AA12"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=21}]"},{"text":"轻机枪 §7-RPK16"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=22}]"},{"text":"轻机枪 §7-MG3"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=23}]"},{"text":"轻机枪 §7-RPD"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=24}]"},{"text":"轻机枪 §7-M249"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=25}]"},{"text":"轻机枪 §7-EVOLYS"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=26}]"},{"text":"手枪 §7-G18C"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=27}]"},{"text":"手枪 §7-沙漠之鹰"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=28}]"},{"text":"手枪 §7-M300"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=29}]"},{"text":"手枪 §7-F57"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=30}]"},{"text":"手枪 §7-MP9"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=31}]"},{"text":"栓动步枪 §7-SJ16"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=32}]"},{"text":"栓动步枪 §7-AR30"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=33}]"},{"text":"栓动步枪 §7-M24"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=34}]"},{"text":"栓动步枪 §7-AX50"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=35}]"},{"text":"栓动步枪 §7-莫辛纳甘"}]}},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=36}]"},{"text":"战斗步枪 §7-t951"}]}},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=37}]"},{"text":"战斗步枪 §7-QBZ191"}]}},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=38}]"},{"text":"战斗步枪 §7-QBZ192"}]}},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=39}]"},{"text":"QBU191"}]}},
+
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪备份=40}]"},{"text":"战斗步枪 §7-T03"}]}}
+
+,{"text":"  §i["},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=!..40}]"},{"text":"§f状态"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=21..40}]"},{"text":"§f骨折§6I§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=0..20}]"},{"text":"§f骨折§cII§r"}]}},{"text":"§i]\n"},{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=155..205}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=80..154}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=15..79}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=0..14}]"},{"text":"§8"}]}},{"text":"\u258d\u2588\u258c §f"},{"score":{"name":"@s","objective":"chesthp"}},{"text":" §8一一一一一一一一一一一一一一一一\n"},{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=80..130}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=30..79}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=15..30}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=0..15}]"},{"text":"§8"}]}},{"text":" \u258d\u258c §f"},{"score":{"name":"@s","objective":"leghp"}},{"text":"  §fAMMO§I"},{"text":" §i- §f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i<§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"score":{"name":"@s","objective":"zd"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i/"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"score":{"name":"@s","objective":"zdmax"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i>§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=1..}]"},{"text":"§cReloading..."}]}}]}

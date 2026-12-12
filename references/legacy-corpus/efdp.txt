@@ -1,0 +1,145 @@
+保护
+
+execute as @a at @s run scoreboard players operation @s 保护b = @s 保护a
+
+execute as @e[name="地皮保护",type=armor_stand,scores={保护a=0}] at @s run scoreboard players operation @s 保护a = "保护" 保护a
+
+execute as @e[name="地皮保护",type=armor_stand] at @s run scoreboard players operation @a[dx=56,dy=1000,dz=56] 保护b -= @s 保护a
+
+execute as @e[name="地皮保护",type=armor_stand,scores={保护a=1..}] at @s run tp @a[dx=56,dy=1000,dz=56,scores={保护b=!0,地皮x=0,地皮z=0},m=!1] 0 -60 0
+
+返回地皮
+
+/tag @p add 反
+
+title @a[tag=反] title 你还没有地皮
+
+条件约束title @a[tag=已创造] title §
+
+条件约束setblock -46 -60 16 redstone_block
+
+条件约束/tag @a[tag=反] remove 反
+
+title @p[tag=!已创造,tag=反] title 你还没有地皮哦
+
+tag @p[tag=已创造,scores={地皮次数=1..}] add 返回
+
+execute as @a[tag=返回] run scoreboard players operation @s 地皮x  = @s 返回x
+
+execute as @a[tag=返回] run scoreboard players operation @s 地皮z  = @s 返回z
+
+title @a[tag=返回] title 返回中…
+
+tp @a[tag=返回] -250 -50 -250
+
+条件约束 setblock -44 -60 16 redstone_block
+
+setblock ~~~8 air
+
+创建地皮
+
+title @a[tag=开] title 创建成功
+
+tag @a[tag=开] add 创建地皮
+
+scoreboard players operation 备份x 地皮 = 记录x 地皮
+
+scoreboard players operation 备份x 地皮 -= 记录z 地皮
+
+scoreboard players test 备份x 地皮 1 *
+
+条件约束scoreboard players operation 记录x 地皮 >< 记录z 地皮
+
+scoreboard players test 备份x 地皮 * -1
+
+条件约束scoreboard players add 记录x 地皮 1
+
+条件约束scoreboard players operation 记录x 地皮>< 记录z 地皮
+
+scoreboard players test 备份x 地皮 0 0
+
+条件约束scoreboard players add 记录x 地皮 1
+
+条件约束scoreboard players set 记录z 地皮 1
+
+scoreboard players operation @a[tag=创建地皮] 地皮x = 记录x 地皮
+
+scoreboard players operation @a[tag=创建地皮] 地皮z = 记录z 地皮
+
+execute as @a[tag=创建地皮] run scoreboard players operation @s 返回x = @s 地皮x
+
+execute as @a[tag=创建地皮] run scoreboard players operation @s 返回z = @s 地皮z
+
+tp @a[tag=创建地皮] -250 -58 -250
+
+setblock -44 -60 16 redstone_block
+
+effect @a[tag=创建地皮] slow_falling 10 255 true
+
+tag @a[tag=创建地皮] add 已创造
+
+setblock ~~~20 air
+
+二分法部分
+
+execute as @a[scores={地皮x=16..}] at @s run tp @s  ~880 10 ~
+
+execute as @a[scores={地皮x=16..}] run scoreboard players remove @s 地皮x 16
+
+execute as @a[scores={地皮x=8..}] at @s run tp @s  ~440 10 ~
+
+execute as @a[scores={地皮x=8..}] run scoreboard players remove @s 地皮x 8
+
+execute as @a[scores={地皮x=4..}] at @s run tp @s  ~220 10 ~
+
+execute as @a[scores={地皮x=4..}] run scoreboard players remove @s 地皮x 4
+
+execute as @a[scores={地皮x=2..}] at @s run tp @s  ~110 10 ~
+
+execute as @a[scores={地皮x=2..}] run scoreboard players remove @s 地皮x 2
+
+execute as @a[scores={地皮x=1..}] at @s run tp @s  ~55 10 ~
+
+execute as @a[scores={地皮x=1..}] run scoreboard players remove @s 地皮x 1
+
+execute as @a[scores={地皮z=16..}] at @s run tp @s  ~880 10 ~
+
+execute as @a[scores={地皮z=16..}] run scoreboard players remove @s 地皮z 16
+
+execute as @a[scores={地皮z=8..}] at @s run tp @s  ~ 10 ~440
+
+execute as @a[scores={地皮z=8..}] run scoreboard players remove @s 地皮z 8
+
+execute as @a[scores={地皮z=4..}] at @s run tp @s  ~ 10 ~220
+
+execute as @a[scores={地皮z=4..}] run scoreboard players remove @s 地皮z 4
+
+execute as @a[scores={地皮z=2..}] at @s run tp @s  ~ 10 ~110
+
+execute as @a[scores={地皮z=2..}] run scoreboard players remove @s 地皮z 2
+
+execute as @a[scores={地皮z=1..}] at @s run tp @s  ~ 10 ~55
+
+execute as @a[scores={地皮z=1..}] run scoreboard players remove @s 地皮z 1
+
+execute as @a[tag=创建地皮] at @s run structure load 地皮 ~-27~-9~-27
+
+execute as @a[tag=创建地皮]  at @s run structure load 地皮保护 ~~-8~
+
+execute as @a[tag=创建地皮] run scoreboard players add @s 地皮次数 1
+
+title @a[tag=创建地皮] title §a§l创建成功
+
+execute as @a[scores={地皮x=0,地皮z=0},tag=创建地皮] at @s run scoreboard players add "保护" 保护a 1
+
+execute as @a[scores={地皮x=0,地皮z=0},tag=创建地皮] at @s run scoreboard players operation @s 保护a = "保护" 保护a
+
+scoreboard players add @e[name="地皮保护",type=armor_stand] 保护a 0
+
+tag @a remove 创建地皮
+
+execute as @a[scores={地皮=0}] at @s run tp @s ~10~~10
+
+title @p[tag=返回] title 返回成功
+
+scoreboard players reset @a 地皮z

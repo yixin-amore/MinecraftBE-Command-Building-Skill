@@ -1,0 +1,425 @@
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 1
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=2..}] at @s positioned ^^^2 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=2..}] at @s positioned ^^^2 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=2..}] at @s positioned ^^^2 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 2
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=3..}] at @s positioned ^^^3 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=3..}] at @s positioned ^^^3 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=3..}] at @s positioned ^^^3 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 3
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=4..}] at @s positioned ^^^4 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=4..}] at @s positioned ^^^4 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=4..}] at @s positioned ^^^4 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 4
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=5..}] at @s positioned ^^^5 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=5..}] at @s positioned ^^^5 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=5..}] at @s positioned ^^^5 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 5
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=6..}] at @s positioned ^^^6 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=6..}] at @s positioned ^^^6 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=6..}] at @s positioned ^^^6 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 6
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=7..}] at @s positioned ^^^7 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=7..}] at @s positioned ^^^7 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=7..}] at @s positioned ^^^7 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 7
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=8..}] at @s positioned ^^^8 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=8..}] at @s positioned ^^^8 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=8..}] at @s positioned ^^^8 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 8
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=9..}] at @s positioned ^^^9 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=9..}] at @s positioned ^^^9 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=9..}] at @s positioned ^^^9 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 9
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=10..}] at @s positioned ^^^10 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=10..}] at @s positioned ^^^10 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=10..}] at @s positioned ^^^10 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 10
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=11..}] at @s positioned ^^^11 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=11..}] at @s positioned ^^^11 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=11..}] at @s positioned ^^^11 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 11
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=12..}] at @s positioned ^^^12 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=12..}] at @s positioned ^^^12 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=12..}] at @s positioned ^^^12 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 12
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=13..}] at @s positioned ^^^13 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=13..}] at @s positioned ^^^13 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=13..}] at @s positioned ^^^13 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 13
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=14..}] at @s positioned ^^^14 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=14..}] at @s positioned ^^^14 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=14..}] at @s positioned ^^^14 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 14
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=15..}] at @s positioned ^^^15 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=15..}] at @s positioned ^^^15 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=15..}] at @s positioned ^^^15 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 15
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=16..}] at @s positioned ^^^16 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=16..}] at @s positioned ^^^16 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=16..}] at @s positioned ^^^16 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 16
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=17..}] at @s positioned ^^^17 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=17..}] at @s positioned ^^^17 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=17..}] at @s positioned ^^^17 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 17
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=18..}] at @s positioned ^^^18 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=18..}] at @s positioned ^^^18 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=18..}] at @s positioned ^^^18 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 18
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=19..}] at @s positioned ^^^19 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=19..}] at @s positioned ^^^19 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=19..}] at @s positioned ^^^19 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 19
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=20..}] at @s positioned ^^^20 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=20..}] at @s positioned ^^^20 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=20..}] at @s positioned ^^^20 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 20
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=21..}] at @s positioned ^^^21 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=21..}] at @s positioned ^^^21 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=21..}] at @s positioned ^^^21 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 21
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=22..}] at @s positioned ^^^22 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=22..}] at @s positioned ^^^22 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=22..}] at @s positioned ^^^22 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 22
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=23..}] at @s positioned ^^^23 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=23..}] at @s positioned ^^^23 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=23..}] at @s positioned ^^^23 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 23
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=24..}] at @s positioned ^^^24 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=24..}] at @s positioned ^^^24 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=24..}] at @s positioned ^^^24 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 24
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=25..}] at @s positioned ^^^25 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=25..}] at @s positioned ^^^25 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=25..}] at @s positioned ^^^25 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 25
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=26..}] at @s positioned ^^^26 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=26..}] at @s positioned ^^^26 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=26..}] at @s positioned ^^^26 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 26
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=27..}] at @s positioned ^^^27 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=27..}] at @s positioned ^^^27 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=27..}] at @s positioned ^^^27 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 27
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=28..}] at @s positioned ^^^28 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=28..}] at @s positioned ^^^28 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=28..}] at @s positioned ^^^28 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 28
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=29..}] at @s positioned ^^^29 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=29..}] at @s positioned ^^^29 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=29..}] at @s positioned ^^^29 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 29
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=30..}] at @s positioned ^^^30 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=30..}] at @s positioned ^^^30 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=30..}] at @s positioned ^^^30 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 30
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=31..}] at @s positioned ^^^31 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=31..}] at @s positioned ^^^31 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=31..}] at @s positioned ^^^31 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 31
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=32..}] at @s positioned ^^^32 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=32..}] at @s positioned ^^^32 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=32..}] at @s positioned ^^^32 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 32
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=33..}] at @s positioned ^^^33 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=33..}] at @s positioned ^^^33 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=33..}] at @s positioned ^^^33 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 33
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=34..}] at @s positioned ^^^34 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=34..}] at @s positioned ^^^34 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=34..}] at @s positioned ^^^34 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 34
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=35..}] at @s positioned ^^^35 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=35..}] at @s positioned ^^^35 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=35..}] at @s positioned ^^^35 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 35
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=36..}] at @s positioned ^^^36 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=36..}] at @s positioned ^^^36 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=36..}] at @s positioned ^^^36 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 36
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=37..}] at @s positioned ^^^37 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=37..}] at @s positioned ^^^37 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=37..}] at @s positioned ^^^37 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 37
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=38..}] at @s positioned ^^^38 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=38..}] at @s positioned ^^^38 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=38..}] at @s positioned ^^^38 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 38
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=39..}] at @s positioned ^^^39 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=39..}] at @s positioned ^^^39 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=39..}] at @s positioned ^^^39 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 39
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=40..}] at @s positioned ^^^40 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=40..}] at @s positioned ^^^40 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=40..}] at @s positioned ^^^40 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 40
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=41..}] at @s positioned ^^^41 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=41..}] at @s positioned ^^^41 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=41..}] at @s positioned ^^^41 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 41
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=42..}] at @s positioned ^^^42 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=42..}] at @s positioned ^^^42 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=42..}] at @s positioned ^^^42 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 42
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=43..}] at @s positioned ^^^43 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=43..}] at @s positioned ^^^43 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=43..}] at @s positioned ^^^43 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 43
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=44..}] at @s positioned ^^^44 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=44..}] at @s positioned ^^^44 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=44..}] at @s positioned ^^^44 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 44
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=45..}] at @s positioned ^^^45 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=45..}] at @s positioned ^^^45 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=45..}] at @s positioned ^^^45 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 45
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=46..}] at @s positioned ^^^46 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=46..}] at @s positioned ^^^46 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=46..}] at @s positioned ^^^46 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 46
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=47..}] at @s positioned ^^^47 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=47..}] at @s positioned ^^^47 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=47..}] at @s positioned ^^^47 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 47
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=48..}] at @s positioned ^^^48 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=48..}] at @s positioned ^^^48 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=48..}] at @s positioned ^^^48 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 48
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=49..}] at @s positioned ^^^49 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=49..}] at @s positioned ^^^49 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=49..}] at @s positioned ^^^49 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 49
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=50..}] at @s positioned ^^^50 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=50..}] at @s positioned ^^^50 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=50..}] at @s positioned ^^^50 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 50
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=51..}] at @s positioned ^^^51 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=51..}] at @s positioned ^^^51 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=51..}] at @s positioned ^^^51 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 51
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=52..}] at @s positioned ^^^52 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=52..}] at @s positioned ^^^52 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=52..}] at @s positioned ^^^52 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 52
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=53..}] at @s positioned ^^^53 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=53..}] at @s positioned ^^^53 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=53..}] at @s positioned ^^^53 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 53
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=54..}] at @s positioned ^^^54 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=54..}] at @s positioned ^^^54 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=54..}] at @s positioned ^^^54 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 54
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=55..}] at @s positioned ^^^55 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=55..}] at @s positioned ^^^55 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=55..}] at @s positioned ^^^55 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 55
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=56..}] at @s positioned ^^^56 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=56..}] at @s positioned ^^^56 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=56..}] at @s positioned ^^^56 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 56
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=57..}] at @s positioned ^^^57 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=57..}] at @s positioned ^^^57 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=57..}] at @s positioned ^^^57 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 57
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=58..}] at @s positioned ^^^58 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=58..}] at @s positioned ^^^58 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=58..}] at @s positioned ^^^58 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 58
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=59..}] at @s positioned ^^^59 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=59..}] at @s positioned ^^^59 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=59..}] at @s positioned ^^^59 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 59
+
+ 
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=60..}] at @s positioned ^^^60 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=60..}] at @s positioned ^^^60 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=60..}] at @s positioned ^^^60 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 60
+
+ 
+ 
+
+ 
+
+tag @e[tag=子弹,scores={判定=3}] add 命中

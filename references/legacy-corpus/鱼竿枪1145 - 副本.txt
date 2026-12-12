@@ -1,0 +1,661 @@
+宋体宋体;05000000000000000000WingdingsWingdings;00000000000000000000HelveticaArial;Default Paragraph Font;Strong;Normal (Web);Normal;heading 1;heading 2;heading 3;heading 4;heading 5;heading 6;heading 7;heading 8;heading 9;index 1;index 2;index 3;index 4;index 5;index 6;index 7;index 8;index 9;toc 1;toc 2;toc 3;toc 4;toc 5;toc 6;toc 7;toc 8;toc 9;Normal Indent;footnote text;annotation text;header;footer;index heading;caption;table of figures;envelope address;envelope return;footnote reference;annotation reference;line number;page number;endnote reference;endnote text;table of authorities;macro;toa heading;List;List Bullet;List Number;List 2;List 3;List 4;List 5;List Bullet 2;List Bullet 3;List Bullet 4;List Bullet 5;List Number 2;List Number 3;List Number 4;List Number 5;Title;Closing;Signature;Default Paragraph Font;Body Text;Body Text Indent;List Continue;List Continue 2;List Continue 3;List Continue 4;List Continue 5;Message Header;Subtitle;Salutation;Date;Body Text First Indent;Body Text First Indent 2;Note Heading;Body Text 2;Body Text 3;Body Text Indent 2;Body Text Indent 3;Block Text;Hyperlink;FollowedHyperlink;Strong;Emphasis;Document Map;Plain Text;E-mail Signature;Normal (Web);HTML Acronym;HTML Address;HTML Cite;HTML Code;HTML Definition;HTML Keyboard;HTML Preformatted;HTML Sample;HTML Typewriter;HTML Variable;Normal Table;annotation subject;No List;1 / a / i;1 / 1.1 / 1.1.1;Article / Section;Table Simple 1;Table Simple 2;Table Simple 3;Table Classic 1;Table Classic 2;Table Classic 3;Table Classic 4;Table Colorful 1;Table Colorful 2;Table Colorful 3;Table Columns 1;Table Columns 2;Table Columns 3;Table Columns 4;Table Columns 5;Table Grid 1;Table Grid 2;Table Grid 3;Table Grid 4;Table Grid 5;Table Grid 6;Table Grid 7;Table Grid 8;Table List 1;Table List 2;Table List 3;Table List 4;Table List 5;Table List 6;Table List 7;Table List 8;Table 3D effects 1;Table 3D effects 2;Table 3D effects 3;Table Contemporary;Table Elegant;Table Professional;Table Subtle 1;Table Subtle 2;Table Web 1;Table Web 2;Table Web 3;Balloon Text;Table Grid;Table Theme;Placeholder Text;No Spacing;Light Shading;Light List;Light Grid;Medium Shading 1;Medium Shading 2;Medium List 1;Medium List 2;Medium Grid 1;Medium Grid 2;Medium Grid 3;Dark List;Colorful Shading;Colorful List;Colorful Grid;Light Shading Accent 1;Light List Accent 1;Light Grid Accent 1;Medium Shading 1 Accent 1;Medium Shading 2 Accent 1;Medium List 1 Accent 1;List Paragraph;Quote;Intense Quote;Medium List 2 Accent 1;Medium Grid 1 Accent 1;Medium Grid 2 Accent 1;Medium Grid 3 Accent 1;Dark List Accent 1;Colorful Shading Accent 1;Colorful List Accent 1;Colorful Grid Accent 1;Light Shading Accent 2;Light List Accent 2;Light Grid Accent 2;Medium Shading 1 Accent 2;Medium Shading 2 Accent 2;Medium List 1 Accent 2;Medium List 2 Accent 2;Medium Grid 1 Accent 2;Medium Grid 2 Accent 2;Medium Grid 3 Accent 2;Dark List Accent 2;Colorful Shading Accent 2;Colorful List Accent 2;Colorful Grid Accent 2;Light Shading Accent 3;Light List Accent 3;Light Grid Accent 3;Medium Shading 1 Accent 3;Medium Shading 2 Accent 3;Medium List 1 Accent 3;Medium List 2 Accent 3;Medium Grid 1 Accent 3;Medium Grid 2 Accent 3;Medium Grid 3 Accent 3;Dark List Accent 3;Colorful Shading Accent 3;Colorful List Accent 3;Colorful Grid Accent 3;Light Shading Accent 4;Light List Accent 4;Light Grid Accent 4;Medium Shading 1 Accent 4;Medium Shading 2 Accent 4;Medium List 1 Accent 4;Medium List 2 Accent 4;Medium Grid 1 Accent 4;Medium Grid 2 Accent 4;Medium Grid 3 Accent 4;Dark List Accent 4;Colorful Shading Accent 4;Colorful List Accent 4;Colorful Grid Accent 4;Light Shading Accent 5;Light List Accent 5;Light Grid Accent 5;Medium Shading 1 Accent 5;Medium Shading 2 Accent 5;Medium List 1 Accent 5;Medium List 2 Accent 5;Medium Grid 1 Accent 5;Medium Grid 2 Accent 5;Medium Grid 3 Accent 5;Dark List Accent 5;Colorful Shading Accent 5;Colorful List Accent 5;Colorful Grid Accent 5;Light Shading Accent 6;Light List Accent 6;Light Grid Accent 6;Medium Shading 1 Accent 6;Medium Shading 2 Accent 6;Medium List 1 Accent 6;Medium List 2 Accent 6;Medium Grid 1 Accent 6;Medium Grid 2 Accent 6;Medium Grid 3 Accent 6;Dark List Accent 6;Colorful Shading Accent 6;Colorful List Accent 6;Colorful Grid Accent 6;WPS OfficeAdministrator!),.:;?]}¨·ˇˉ―‖’”…∶、。〃々〉》」』】〕〗！＂＇），．：；？］｀｜｝～￠([{·‘“〈《「『【〔〖（．［｛￡￥
+
+◆需要用到的计分版：
+/tellraw @a {"rawtext":[{"text":"消焰放物品栏第2格\n弹匣放物品栏第1格\n枪械放快捷栏第一格\ncome from：\n愤怒的u6额温枪4<煤炭王文宏>"}]}
+
+/scoreboard objectives add 连射 dummy
+
+/scoreboard objectives add 射击间隔 dummy
+
+/scoreboard objectives add 换弹时间 dummy
+
+/scoreboard objectives add 垂直散射 dummy
+
+/scoreboard objectives add 水平散射 dummy
+
+/scoreboard objectives add 枪 dummy
+
+/scoreboard objectives add 子弹 dummy
+
+/scoreboard objectives add 总子弹 dummy
+
+/scoreboard objectives add 最大子弹 dummy
+
+/scoreboard objectives add 抗偏移 dummy
+
+/scoreboard objectives add 号码 dummy
+
+/scoreboard objectives add 连射 dummy
+
+/scoreboard objectives add 音效 dummy
+
+/scoreboard objectives add 设置连射 dummy
+
+/scoreboard objectives add 设置射击间隔 dummy
+
+/scoreboard objectives add 设置射程 dummy
+
+/scoreboard objectives add 伤害 dummy
+
+/scoreboard objectives add 粒子 dummy
+
+/scoreboard objectives add 设置换弹时间 dummy
+
+/scoreboard objectives add 枪备份 dummy
+/scoreboard objectives add 口径 dummy
+
+/scoreboard objectives add 受伤 dummy
+
+/scoreboard objectives add 号码 dummy
+
+/scoreboard objectives add 攻击者 dummy
+
+/scoreboard objectives add 射程 dummy
+
+/scoreboard objectives add 减伤 dummy
+
+/scoreboard objectives add 延迟清除 dummy
+
+/scoreboard objectives add 攻击者 dummy
+
+/scoreboard objectives add 返还 dummy
+
+scoreboard players set 百 减伤 100
+
+常开指令 20
+
+execute as @r unless entity @s[hasitem={item=fishing_rod}] run give @s fishing_rod 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_inventory"}}
+
+scoreboard players remove @a[scores={延迟清除=1..}] 延迟清除 1
+
+scoreboard players set @a[scores={延迟清除=0}] 攻击者 0
+
+数据重置1 200
+
+切枪 空
+
+scoreboard players set @a[scores={枪备份=0}] 枪 114514
+
+execute if entity @a[scores={枪备份=114514}] unless score @r[scores={枪备份=114514}] 枪 matches 114514 run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+scoreboard players set @a[scores={枪=114514}] 音效 0
+
+scoreboard players set @a[scores={枪=114514}] 设置连射 0
+
+scoreboard players set @a[scores={枪=114514}] 设置射击间隔 0
+
+scoreboard players set @a[scores={枪=114514}] 设置射程 0
+
+scoreboard players set @a[scores={枪=114514}] 伤害 0
+
+scoreboard players set @a[scores={枪=114514}] 粒子 0
+
+scoreboard players set @a[scores={枪=114514}] 子弹 0
+
+scoreboard players set @a[scores={枪=114514}] 最大子弹 0
+
+scoreboard players set @a[scores={枪=114514}] 总子弹 0
+
+scoreboard players set @a[scores={枪=114514}] 设置换弹时间 0
+
+scoreboard players set @a[scores={枪=114514}] 抗偏移 0
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players operation @s 枪 = @s 枪备份
+
+数据重置2 20
+
+execute as @a run scoreboard players set 人数 号码 0
+
+execute as @a run scoreboard players add 人数 号码 1
+
+execute unless score 人数 号码 = 人数old 号码 run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a run scoreboard players operation 人数old 号码 = 人数 号码
+
+scoreboard players add @a 垂直散射 0
+
+scoreboard players add @a 水平散射 0
+
+scoreboard players add @a 枪 0
+
+scoreboard players add @a 子弹 0
+
+scoreboard players add @a 总子弹 0
+
+scoreboard players add @a 最大子弹 0
+
+scoreboard players add @a 抗偏移 0
+
+scoreboard players add @a 号码 0
+
+scoreboard players set @a[scores={连射=..-1}] 连射 0
+
+scoreboard players add @a 连射 0
+
+scoreboard players add @a 射击间隔 0
+
+scoreboard players add @a 队伍 0
+
+scoreboard players add @a 换弹时间 0
+
+scoreboard players set @a 最大生命 100
+
+scoreboard players operation 人数old 号码 = 人数 号码
+
+execute as @a[tag=号码] unless entity @s[scores={号码=1..}] run scoreboard players add 人数 号码 1
+
+execute as @a[tag=号码] unless entity @s[scores={号码=1..}]  run scoreboard players operation @s 号码 = 人数 号码
+
+tag @a remove 号码
+
+execute as @a run scoreboard players operation @s 队伍 = @s 号码
+
+散射+开火
+execute if entity @e[scores={连射=1..}] run setblock ~2~~ chain_command_block 5
+
+execute if entity @e[type=fishing_hook] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+开火
+
+execute as @a[hasitem={item=minecraft:lightning_rod,location=slot.inventory,slot=1}] run tag @s add 消焰
+
+execute as @e[type=fishing_hook] at @s run tag @p[hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={换弹时间=0,子弹=1..,连射=0,射击间隔=0},r=2,c=1] add 开火
+
+execute as @e[tag=开火,scores={连射=0}] at @s if score @s 子弹 < @s 设置连射 run scoreboard players operation @s 连射 = @s 子弹
+
+execute as @e[tag=开火,scores={连射=0}] at @s if score @s 子弹 >= @s 设置连射 run scoreboard players operation @s 连射 = @s 设置连射
+
+execute as @e[tag=开火,tag=消焰] at @s run particle minecraft:electric_spark_particle ^^1.5^1
+
+execute as @e[tag=开火,tag=!消焰] at @s run particle minecraft:large_explosion ^^1.5^1
+
+execute as @e[tag=开火] if score @e[type=boat] 攻击者 = @s 号码 run scoreboard players set @e[type=boat] 粒子 1145
+
+execute as @e[tag=开火,tag=!禁止开枪] at @s anchored eyes run structure load gun ~~~
+
+execute as @e[tag=开火,tag=!禁止开枪] at @s anchored eyes run effect @s slowness 1 0 true
+
+execute as @e[tag=开火] at @s run tp @e[r=2,type=boat] ^^^0.2 facing ~~~
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 水平散射 = @s 水平散射
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 垂直散射 = @s 垂直散射
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 伤害 = @s 伤害
+
+execute as @e[tag=开火] at @s run scoreboard players operation @e[r=2,type=boat] 设置射程 = @s 设置射程
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 队伍
+ = @s 队伍
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 粒子 = @s 粒子
+
+execute as @e[scores={连射=1..}] at @s run scoreboard players operation @e[r=2,type=boat] 攻击者 = @s 号码
+
+execute as @e[scores={连射=1..}] at @s run tp @e[r=2,type=boat] ~~1000~
+
+scoreboard players remove @e[scores={连射=1..}] 子弹 1
+
+scoreboard players remove @e[scores={连射=1..}] 连射 1
+
+execute as @e[scores={连射=0},tag=开火] at @s run scoreboard players operation @s 射击间隔 = @s 设置射击间隔
+
+scoreboard players remove @e[scores={射击间隔=1..}] 射击间隔 1
+
+scoreboard players random @e[scores={射击间隔=1..}]  音响 1 33
+
+execute as @e[scores={音效=1..},tag=开火] at @s run playsound crossbow.shoot @a[r=30] ~~~
+
+execute as @e[scores={音效=2},tag=开火] at @s run playsound item.trident.hit @a[r=30] ~~~ 1 1.5
+
+execute as @e[scores={音效=3},tag=开火] at @s run playsound block.stonecutter.use @a[r=30] ~~~ 1 5
+
+execute as @e[scores={音效=4},tag=开火] at @s run playsound tile.piston.out @a[r=30] ~~~ 1 2
+
+execute as @e[scores={音效=5},tag=开火] at @s run playsound mob.zombie.woodbreak @a[r=30] ~~~ 1 5
+
+execute as @e[scores={音效=6},tag=开火] at @s run playsound random.explode @a[r=30] ~~~ 1 2
+
+execute as @e[scores={音效=7},tag=开火] at @s run playsound ambient.weather.thunder @a[r=30] ~~~ 1 18
+
+execute as @e[scores={音效=8},tag=开火] at @s run playsound random.totem  @a[r=30] ~ ~ ~ 1 3.2 1
+
+execute as @e[scores={音效=9},tag=开火] at @s run playsound block.end_portal.spawn @a[r=30] ~~~ 1 7
+
+execute as @e[scores={音效=10},tag=开火] at @s run playsound mob.blaze.hit @a[r=30] ~~~ 1 2.5
+
+execute as @e[scores={音效=11},tag=开火] at @s run playsound tile.piston.out @a[r=30] ~~~ 1 2
+
+execute as @e[scores={音效=12},tag=开火] at @s run playsound tile.piston.out @a[r=30] ~~~ 1 2
+
+execute as @e[scores={音效=13},tag=开火] at @s run playsound mob.irongolem.hit @a[r=45] ~~~ 1 10
+
+execute as @e[scores={音效=14},tag=开火] at @s run playsound mob.wither.break_block @a[r=50] ~~~ 1 4
+
+execute as @e[scores={音效=15},tag=开火] at @s run playsound mob.wither.break_block @a[r=50] ~~~ 1 2
+
+execute as @e[scores={音效=16},tag=开火] at @s run playsound mob.wither.break_block @a[r=50] ~~~ 1 1
+
+execute as @e[scores={音效=17},tag=开火] at @s run playsound mob.zombie.wood @a[r=30] ~~~ 100 4.5
+
+execute as @e[scores={音效=18},tag=开火] at @s run playsound mob.zombie.wood @a[r=30] ~~~ 100 3
+
+execute as @e[scores={音效=19},tag=开火] at @s run playsound mob.zombie.wood @a[r=30] ~~~ 100 2
+
+execute as @e[scores={音效=20},tag=开火] at @s run playsound mob.zombie.wood @a[r=30] ~~~ 100 1.5
+
+execute as @e[scores={音效=21},tag=开火] at @s run playsound mob.ghast.fireball @a[r=30] ~~~ 100 4
+
+execute as @e[scores={音效=22},tag=开火] at @s run playsound mob.ghast.fireball @a[r=30] ~~~ 100 1.5
+
+execute as @e[scores={音效=23},tag=开火] at @s run playsound random.totem @a[r=30] ~~~ 100 11
+
+execute as @e[scores={音效=24},tag=开火] at @s run playsound random.totem @a[r=30] ~~~ 100 8
+
+execute as @e[scores={音效=25},tag=开火] at @s run playsound random.totem @a[r=30] ~~~ 100 6.5
+
+execute as @e[scores={音效=26},tag=开火] at @s run playsound random.totem @a[r=30] ~~~ 100 4.5
+
+execute as @e[scores={音效=27},tag=开火] at @s run playsound random.totem @a[r=30] ~~~ 100 3
+
+execute as @e[scores={音效=28},tag=开火] at @s run playsound ambient.weather.lightning.impact @a[r=30] ~~~ 100 5.5
+
+execute as @e[scores={音效=29},tag=开火] at @s run playsound ambient.weather.lightning.impact @a[r=30] ~~~ 100 4
+
+execute as @e[scores={音效=30},tag=开火] at @s run playsound ambient.weather.lightning.impact @a[r=30] ~~~ 100 3
+
+execute as @e[scores={音效=31},tag=开火] at @s run playsound ambient.weather.lightning.impact @a[r=30] ~~~ 100 2.5
+
+execute as @e[scores={音效=32},tag=开火] at @s run playsound ambient.weather.lightning.impact @a[r=30] ~~~ 100 1.8
+
+execute as @e[scores={音效=33},tag=开火] at @s run playsound random.break @a ~~~ 100 1.7
+
+camerashake add @a[tag=开火] 0.1 0.01
+
+tag @e[scores={连射=..0},tag=开火] remove 开火
+
+tag @a remove 消焰
+
+散射
+
+scoreboard players random @e[hasitem={item=fishing_rod}] 水平散射 -1260 1260
+
+scoreboard players random @e[hasitem={item=fishing_rod}] 垂直散射 -1888 1888
+
+execute as @e[hasitem={item=fishing_rod}] at @s run scoreboard players operation @s 水平散射 /= @s 抗偏移
+
+execute as @e[hasitem={item=fishing_rod}] at @s run scoreboard players operation @s 垂直散射 /= @s 抗偏移
+
+execute as @e[type=boat] at @s run tp @s ~~~
+
+execute as @e[scores={垂直散射=64..},type=boat] at @s run tp @s ~~~~~6.4
+
+execute as @e[scores={垂直散射=64..},type=boat] at @s run  scoreboard players remove @s 垂直散射 64
+
+execute as @e[scores={垂直散射=32..},type=boat] at @s run tp @s ~~~~~3.2
+
+execute as @e[scores={垂直散射=32..},type=boat] at @s run  scoreboard players remove @s 垂直散射 32
+
+execute as @e[scores={垂直散射=16..},type=boat] at @s run tp @s ~~~~~1.6
+
+execute as @e[scores={垂直散射=16..},type=boat] at @s run  scoreboard players remove @s 垂直散射 16
+
+execute as @e[scores={垂直散射=8..},type=boat] at @s run tp @s ~~~~~0.8
+
+execute as @e[scores={垂直散射=8..},type=boat] at @s run  scoreboard players remove @s 垂直散射 8
+
+execute as @e[scores={垂直散射=4..},type=boat] at @s run tp @s ~~~~~0.4
+
+execute as @e[scores={垂直散射=4..},type=boat] at @s run  scoreboard players remove @s 垂直散射 4
+
+execute as @e[scores={垂直散射=2..},type=boat] at @s run tp @s ~~~~~0.2
+
+execute as @e[scores={垂直散射=2..},type=boat] at @s run  scoreboard players remove @s 垂直散射 2
+
+execute as @e[scores={垂直散射=1..},type=boat] at @s run tp @s ~~~~~0.1
+
+execute as @e[scores={垂直散射=1..},type=boat] at @s run  scoreboard players remove @s 垂直散射 1
+
+execute as @e[scores={垂直散射=..-64},type=boat] at @s run tp @s ~~~~~-6.4
+
+execute as @e[scores={垂直散射=..-64},type=boat] at @s run  scoreboard players remove @s 垂直散射 -64
+
+execute as @e[scores={垂直散射=..-32},type=boat] at @s run tp @s ~~~~~-3.2
+
+execute as @e[scores={垂直散射=..-32},type=boat] at @s run  scoreboard players remove @s 垂直散射 -32
+
+execute as @e[scores={垂直散射=..-16},type=boat] at @s run tp @s ~~~~~-1.6
+
+execute as @e[scores={垂直散射=..-16},type=boat] at @s run  scoreboard players remove @s 垂直散射 -16
+
+execute as @e[scores={垂直散射=..-8},type=boat] at @s run tp @s ~~~~~-0.8
+
+execute as @e[scores={垂直散射=..-8},type=boat] at @s run  scoreboard players remove @s 垂直散射 -8
+
+execute as @e[scores={垂直散射=..-4},type=boat] at @s run tp @s ~~~~~-0.4
+
+execute as @e[scores={垂直散射=..-4},type=boat] at @s run  scoreboard players remove @s 垂直散射 -4
+
+execute as @e[scores={垂直散射=..-2},type=boat] at @s run tp @s ~~~~~-0.2
+
+execute as @e[scores={垂直散射=..-2},type=boat] at @s run  scoreboard players remove @s 垂直散射 -2
+
+execute as @e[scores={垂直散射=..-1},type=boat] at @s run tp @s ~~~~~-0.1
+
+execute as @e[scores={垂直散射=..-1},type=boat] at @s run  scoreboard players remove @s 垂直散射 -1
+
+execute as @e[scores={水平散射=64..},type=boat] at @s run tp @s ~~~~6.4
+
+execute as @e[scores={水平散射=64..},type=boat] at @s run  scoreboard players remove @s 水平散射 64
+
+execute as @e[scores={水平散射=32..},type=boat] at @s run tp @s ~~~~3.2
+
+execute as @e[scores={水平散射=32..},type=boat] at @s run  scoreboard players remove @s 水平散射 32
+
+execute as @e[scores={水平散射=16..},type=boat] at @s run tp @s ~~~~1.6
+
+execute as @e[scores={水平散射=16..},type=boat] at @s run  scoreboard players remove @s 水平散射 16
+
+execute as @e[scores={水平散射=8..},type=boat] at @s run tp @s ~~~~0.8
+
+execute as @e[scores={水平散射=8..},type=boat] at @s run  scoreboard players remove @s 水平散射 8
+
+execute as @e[scores={水平散射=4..},type=boat] at @s run tp @s ~~~~0.4
+
+execute as @e[scores={水平散射=4..},type=boat] at @s run  scoreboard players remove @s 水平散射 4
+
+execute as @e[scores={水平散射=2..},type=boat] at @s run tp @s ~~~~0.2
+
+execute as @e[scores={水平散射=2..},type=boat] at @s run  scoreboard players remove @s 水平散射 2
+
+execute as @e[scores={垂直散射=..-1},type=boat] at @s run tp @s ~~~~~-0.1
+
+execute as @e[scores={水平散射=1..},type=boat] at @s run  scoreboard players remove @s 水平散射 1
+
+execute as @e[scores={水平散射=..-64},type=boat] at @s run tp @s ~~~~-6.4
+
+execute as @e[scores={水平散射=..-64},type=boat] at @s run  scoreboard players remove @s 水平散射 -64
+
+execute as @e[scores={水平散射=..-32},type=boat] at @s run tp @s ~~~~-3.2
+
+execute as @e[scores={水平散射=..-32},type=boat] at @s run  scoreboard players remove @s 水平散射 -32
+
+execute as @e[scores={水平散射=..-16},type=boat] at @s run tp @s ~~~~-1.6
+
+execute as @e[scores={水平散射=..-16},type=boat] at @s run  scoreboard players remove @s 水平散射 -16
+
+execute as @e[scores={水平散射=..-8},type=boat] at @s run tp @s ~~~~-0.8
+
+execute as @e[scores={水平散射=..-8},type=boat] at @s run  scoreboard players remove @s 水平散射 -8
+
+execute as @e[scores={水平散射=..-4},type=boat] at @s run tp @s ~~~~-0.4
+
+execute as @e[scores={水平散射=..-4},type=boat] at @s run  scoreboard players remove @s 水平散射 -4
+
+execute as @e[scores={水平散射=..-2},type=boat] at @s run tp @s ~~~~-0.2
+
+execute as @e[scores={水平散射=..-2},type=boat] at @s run  scoreboard players remove @s 水平散射 -2
+
+execute as @e[scores={水平散射=..-1},type=boat] at @s run tp @s ~~~~-0.1
+
+execute as @e[scores={水平散射=..-1},type=boat] at @s run  scoreboard players remove @s 水平散射 -1
+
+kill @e[type=fishing_hook]
+
+t显 20
+
+execute if entity @e[hasitem={item=fishing_rod,location=slot.weapon.mainhand,slot=0}] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={枪=1..114514}] at @s run titleraw @s actionbar {"rawtext":[{"text":"§7丨 ▶ §r§7❖ §7§e"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=1}]"},{"text":"冲锋枪 §7-T79"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=2}]"},{"text":"冲锋枪 §7-MP5"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=3}]"},{"text":"冲锋枪 §7-Vector9"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=4}]"},{"text":"冲锋枪 §7-MPX"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=5}]"},{"text":"冲锋枪 §7-P90"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=6}]"},{"text":"战斗步枪 §7-H416"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=7}]"},{"text":"战斗步枪 §7-FAL"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=8}]"},{"text":"战斗步枪 §7-M4A1"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=9}]"},{"text":"战斗步枪 §7-AEK"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=10}]"},{"text":"战斗步枪 §7-AKM"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=11}]"},{"text":"射手步枪 §7-VSS"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=12}]"},{"text":"射手步枪 §7-MK14"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=13}]"},{"text":"射手步枪 §7-M110"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=14}]"},{"text":"卡宾枪 §7-M14"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=15}]"},{"text":"卡宾枪 §7-BM59"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=16}]"},{"text":"霰弹枪 §7-USAS12"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=17}]"},{"text":"霰弹枪 §7-DP12"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=18}]"},{"text":"霰弹枪 §7-S12K"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=19}]"},{"text":"霰弹枪 §7-M870"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=20}]"},{"text":"霰弹枪 §7-MP133"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=21}]"},{"text":"轻机枪 §7-RPK16"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=22}]"},{"text":"轻机枪 §7-MG3"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=23}]"},{"text":"轻机枪 §7-RPD"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=24}]"},{"text":"轻机枪 §7-M249"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=25}]"},{"text":"轻机枪 §7-EVOLYS"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=26}]"},{"text":"手枪 §7-G18C"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=27}]"},{"text":"手枪 §7-沙漠之鹰"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=28}]"},{"text":"手枪 §7-M300"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=29}]"},{"text":"手枪 §7-F57"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=30}]"},{"text":"手枪 §7-MP9"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=31}]"},{"text":"栓动步枪 §7-SJ16"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=32}]"},{"text":"栓动步枪 §7-AR30"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=33}]"},{"text":"栓动步枪 §7-M24"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=34}]"},{"text":"栓动步枪 §7-AX50"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=35}]"},{"text":"栓动步枪 §7-莫辛纳甘"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=36}]"},{"text":"实验品 §7-验证原型 RPG"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=37}]"},{"text":"实验品 §7-实验型 RPG"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=38}]"},{"text":"实验品 §7-T13 狙击榴"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=39}]"},{"text":"实验品 §7-验证原型 MPX"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=40}]"},{"text":"实验品 §7-验证原型 VSS"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={枪=114514}]"},{"text":"空枪 §7-无道具操作"}]}},{"text":"§7- "},{"score":{"name":"@s","objective":"子弹"}},{"text":"§f/§7"},{"score":{"name":"@s","objective":"总子弹"}},{"text":" ◀ 丨"}]}
+
+瞄具 20
+
+execute as @a at @s positioned ~ ~1.76 ~ unless entity @s [dy=1] run testfor @s
+
+条件约束
+
+setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a[hasitem={item=goat_horn,location=slot.inventory,slot=2}]  at @s positioned ~ ~1.76 ~ unless entity @s [dy=1] run title @s title §r
+
+execute as @a[hasitem={item=goat_horn,location=slot.inventory,slot=2}]  at @s positioned ~ ~1.76 ~ unless entity @s [dy=1] run title @a times 1 20 1
+
+execute as @a[hasitem={item=goat_horn,location=slot.inventory,slot=2,data=1}]  at @s positioned ~ ~1.76 ~ unless entity @s [dy=1] run titleraw @s title {"rawtext":[{"text":"\n§f>   <"}]}
+
+枪备份 20
+
+execute if entity @a[hasitem={item=diamond_horse_armor,location=slot.hotbar,slot=0}] run setblock ~5 ~ ~ chain_command_block 5
+
+execute if entity @a[hasitem={item=iron_horse_armor,location=slot.hotbar,slot=0}] run setblock ~4 ~ ~ chain_command_block 5
+
+execute if entity @a[hasitem={item=golden_horse_armor,location=slot.hotbar,slot=0}] run setblock ~3 ~ ~ chain_command_block 5
+
+execute if entity @a[hasitem={item=leather_horse_armor,location=slot.hotbar,slot=0}] run setblock ~2 ~ ~ chain_command_block 5
+
+execute if entity @a[hasitem={item=wolf_armor,location=slot.hotbar,slot=0}] run setblock ~1 ~ ~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+护甲
+ 
+execute as @e at @s run scoreboard players set @s 减伤 100
+
+scoreboard players add @a[hasitem={item=xxx,location=xxx,slot=0}] 减伤 -2
+
+scoreboard players set @a[hasitem={item=leather_horse_armor,data=1,location=slot.hotbar,slot=0}] 枪备份 1
+
+execute as @e[type=!item] at @s unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 run scoreboard players operation @s 受伤 *= @s 减伤
+
+execute as @e[type=!item] at @s unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 run scoreboard players operation @s 受伤 /= 百 减伤
+
+伤害部分
+
+execute if entity @e[scores={受伤=1..}] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+damage @e[scores={受伤=64..}] 64 override
+
+scoreboard players remove @e[scores={受伤=64..}] 受伤 64
+
+damage @e[scores={受伤=32..}] 32 override
+
+scoreboard players remove @e[scores={受伤=32..}] 受伤 32
+
+damage @e[scores={受伤=16..}] 16 override
+
+scoreboard players remove @e[scores={受伤=16..}] 受伤 16
+
+damage @e[scores={受伤=8..}] 8 override
+
+scoreboard players remove @e[scores={受伤=8..}] 受伤 8
+
+damage @e[scores={受伤=4..}] 4 override
+
+scoreboard players remove @e[scores={受伤=4..}] 受伤 4
+
+damage @e[scores={受伤=2..}] 2 override
+
+scoreboard players remove @e[scores={受伤=2..}] 受伤 2
+
+damage @e[scores={受伤=1..}] 1 override
+
+scoreboard players remove @e[scores={受伤=1..}] 受伤 1
+
+低头换弹 0
+
+execute if entity @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand,slot=0},rxm=85] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a[scores={枪=1..,子弹=1..},hasitem={item=fishing_rod,location=slot.weapon.mainhand}] at @s if score @s 最大子弹 > @s 子弹 run scoreboard players operation @s 总子弹 += @s 子弹
+
+execute as @a[scores={枪=1..,子弹=1..},hasitem={item=fishing_rod,location=slot.weapon.mainhand}] at @s if score @s 最大子弹 > @s 子弹 run scoreboard players operation @s 换弹时间 = @s 设置换弹时间
+
+execute as @a[scores={枪=1..,子弹=1..},hasitem={item=fishing_rod,location=slot.weapon.mainhand}] at @s if score @s 最大子弹 > @s 子弹 run scoreboard players operation @s 子弹 -= @s 子弹
+
+自动换弹 0
+
+execute if entity @e[hasitem={item=fishing_rod,location=slot.weapon.mainhand,slot=0}] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @e[scores={子弹=0,换弹时间=0,总子弹=1..}] at @s run scoreboard players operation @s 换弹时间 = @s 设置换弹时间
+
+scoreboard players remove @e[scores={换弹时间=1..}] 换弹时间 1
+execute as @e[scores={换弹时间=1}] at @s if score @s 总子弹 < @s 最大子弹 run scoreboard players operation @s 子弹 = @s 总子弹
+
+条件约束
+
+execute as @e[scores={换弹时间=1}] at @s if score @s 总子弹 < @s 最大子弹 run scoreboard players operation @s 总子弹 -= @s 总子弹
+
+execute as @e[scores={换弹时间=1}] at @s if score @s 总子弹 >= @s 最大子弹 run scoreboard players operation @s 子弹 = @s 最大子弹
+
+条件约束
+
+execute as @e[scores={换弹时间=1}] at @s if score @s 总子弹 >= @s 最大子弹 run scoreboard players operation @s 总子弹 -= @s 最大子弹
+
+execute as @a[scores={换弹时间=1..}] at @s run titleraw @s title {"rawtext":[{"text":" "}]}
+
+execute as @a[scores={换弹时间=1..}] at @s run titleraw @s subtitle {"rawtext":[{"text":"\n\n\n            §7正在换弹 §f"},{"score":{"objective":"换弹时间","name":"@s"}}]}
+
+title @a[scores={换弹时间=1..}] times 0 16 0
+
+加子弹 10
+
+execute if entity @a[rxm=85] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a[hasitem={item=white_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=1}] at @s run scoreboard players add @s 总子弹 10
+
+execute as @a[hasitem={item=yellow_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=2}] at @s run scoreboard players add @s 总子弹 10
+
+execute as @a[hasitem={item=blue_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=3}] at @s run scoreboard players add @s 总子弹 10
+
+execute as @a[hasitem={item=brown_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=4}] at @s run scoreboard players add @s 总子弹 10
+
+execute as @a[hasitem={item=pink_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=5}] at @s run scoreboard players add @s 总子弹 1
+
+execute as @a[hasitem={item=white_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=1}] at @s run clear @s white_candle 0 1
+
+execute as @a[hasitem={item=yellow_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=2}] at @s run clear @s yellow_candle 0 1
+
+execute as @a[hasitem={item=blue_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=3}] at @s run clear @s blue_candle 0 1
+
+execute as @a[hasitem={item=brown_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=4}] at @s run clear @s brown_candle 0 1
+
+execute as @a[hasitem={item=pink_candle,location=slot.weapon.mainhand},rxm=85,scores={口径=5}] at @s run clear @s pink_candle 0 1
+
+免举鱼竿枪模板
+
+切枪 MP5
+execute if entity @a[scores={枪备份=2}] unless score @r[scores={枪备份=2}] 枪 matches 2 run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 伤害 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 最大子弹 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 设置射程 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 设置连射 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 抗偏移 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 设置换弹时间 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 设置射击间隔 
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 子弹 0
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 总子弹 0
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 粒子 16
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 音效 33
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players set @s 口径 5
+
+execute as @a[scores={枪=1..}] at @s unless score @s 枪备份 = @s 枪 run scoreboard players operation @s 枪 = @s 枪备份
+
+子弹飞行
+
+execute if entity @e[type=boat,name=gun] run setblock ~1~~ chain_command_block 5
+
+setblock ~-1~~ bedrock
+
+execute as @e[scores={粒子=1145},type=boat] at @s run particle minecraft:falling_dust_gravel_particle ~ ~-998.5 ~
+
+execute as @e[scores={粒子=1},type=boat] at @s run particle minecraft:endrod ~ ~-998.5 ~
+
+execute as @e[scores={粒子=2},type=boat] at @s run particle minecraft:balloon_gas_particle ~~-998.5~
+
+execute as @e[scores={粒子=3},type=boat] at @s run particle minecraft:redstone_wire_dust_particle ~~-998.5~
+
+execute as @e[scores={粒子=4},type=boat] at @s run particle minecraft:dragon_breath_trail  ~~-998.5~
+
+execute as @e[scores={粒子=5},type=boat] at @s run particle minecraft:blue_flame_particle  ~~-998.5~
+
+execute as @e[scores={粒子=6},type=boat] at @s run particle minecraft:basic_crit_particle  ~~-998.5~
+
+execute as @e[scores={粒子=7},type=boat] at @s run particle minecraft:falling_dust  ~~-998.5~
+
+execute as @e[scores={粒子=8},type=boat] at @s run particle minecraft:redstone_wire_dust_particle ~~-998.5~
+
+execute as @e[scores={粒子=9},type=boat] at @s run particle minecraft:basic_flame_particle ~~-998.5~
+
+execute as @e[scores={粒子=10},type=boat] at @s run particle minecraft:colored_flame_particle ~~-998.5~
+
+execute as @e[scores={粒子=11},type=boat] at @s run particle minecraft:sparkler_emitter ~~-998.5~
+
+execute as @e[scores={粒子=12},type=boat] at @s run particle minecraft:large_explosion   ~~-998.5~
+execute as @e[type=!item] at @s unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 unless score @s 队伍 = @e[type=boat,y=~999.5,r=1.5,c=1] 队伍run scoreboard players operation @s 攻击者 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者
+
+条件约束
+
+execute as @e[type=!item] at @s if entity @e[type=boat,y=~999.5,r=1.5] unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 run particle minecraft:enchanting_table_particle ~~0.2~
+
+条件约束
+
+execute as @e[type=!item] at @s unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 unless score @s 队伍 = @e[type=boat,y=~999.5,r=1.5,c=1] 队伍run scoreboard players operation @s 受伤 = @e[type=boat,y=~999.5,r=1.5,c=1] 伤害
+
+execute as @e[type=!item] at @s if entity @e[type=boat,y=~999.5,r=8,c=1] run scoreboard players set @s 延迟清除 2
+
+条件约束
+
+execute as @e[type=!item] at @s if entity @e[type=boat,y=~999.5,r=1.5] unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 run kill @e[type=boat,y=~999.5,r=1.5,scores={射程=2..,粒子=!12}]
+
+execute as @e[type=boat,scores={垂直散射=0,水平散射=0,设置射程=1..,粒子=!12}] at @s run tp @s ^^^-1
+
+条件约束
+
+execute as @e[type=boat,scores={垂直散射=0,水平散射=0}] at @s run scoreboard players add @s 射程 1
+
+条件约束
+
+execute as @e[type=boat,scores={射程=3..,粒子=!12}] at @s if score @s 射程 > @s 设置射程 run kill @s
+
+execute as @e[type=boat,scores={射程=3..,粒子=12}] at @s if score @s 射程 > @s 设置射程 run tag @s add 爆炸
+
+execute as @e[type=!item] at @s if entity @e[type=boat,y=~999.5,r=1.5] unless score @s 号码 = @e[type=boat,y=~999.5,r=1.5,c=1] 攻击者 run tag @e[type=boat,y=~999.5,r=1.5,scores={射程=2..,粒子=12}] add 爆炸
+execute as @e[type=boat,scores={粒子=12}] at @s unless block ~~-998.5~ air run tag @s add 爆炸
+
+execute as @e[tag=爆炸,type=boat,scores={粒子=12}] at @s run particle minecraft:huge_explosion_emitter    ~ ~-996 ~
+
+execute as @e[tag=爆炸,type=boat,scores={粒子=12}] at @s positioned ~~-999.5~ run scoreboard players operation @e[r=6] 受伤 = @s 伤害
+
+execute as @e[tag=爆炸,type=boat,scores={粒子=12}] at @s positioned ~~-999.5~ run scoreboard players operation @a[r=6] 攻击者 = @s 攻击者
+
+execute as @e[tag=爆炸,type=boat,scores={粒子=12}] at @s run kill @s

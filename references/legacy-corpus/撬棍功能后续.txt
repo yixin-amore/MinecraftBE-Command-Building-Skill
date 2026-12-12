@@ -1,0 +1,173 @@
+<大致思路与结构>
+[结构储存]
+structure save "基岩" ~ ~1 ~ ~ ~1 ~ false disk true
+
+【预设25种箱子】
+[1,概率箱]45%   "scores={变量a=1..45}"
+分支五种小类    "scores={变量b=1..5}"
+structure save "箱子1" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子2" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子3" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子4" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子5" ~ ~1 ~ ~ ~1 ~ false disk true
+
+[2,概率箱]25%   "scores={变量a=46..70}"
+分支五种小类    "scores={变量b=6..10}"
+structure save "箱子6" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子7" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子8" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子9" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子10" ~ ~1 ~ ~ ~1 ~ false disk true
+
+
+[3,概率箱]15%   "scores={变量a=71..85}"
+分支五种小类    "scores={变量b=11..15}"
+
+structure save "箱子11" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子12" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子13" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子14" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子15" ~ ~1 ~ ~ ~1 ~ false disk true
+
+
+[4,概率箱]10%   "scores={变量a=86..95}"
+分支五种小类    "scores={变量b=16..20}"
+
+structure save "箱子16" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子17" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子18" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子19" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子20" ~ ~1 ~ ~ ~1 ~ false disk true
+
+
+[5,概率箱]5%   "scores={变量a=96..100}"
+分支五种小类  "scores={变量b=21..25}"
+
+structure save "箱子21" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子22" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子23" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子24" ~ ~1 ~ ~ ~1 ~ false disk true
+
+structure save "箱子25" ~ ~1 ~ ~ ~1 ~ false disk true
+
+———划分线
+[创建计分板聊天框输入即可]
+
+/scoreboard objectives add 变量a dummy
+
+/scoreboard objectives add 变量b dummy
+
+/scoreboard objectives add 撬棍 dummy
+
+———划分线
+[部分2,第一条循环其它全部连锁]
+[检测开箱是否满足开箱条件与手持撬棍]
+
+scoreboard players add @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand}] 撬棍 0
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=0..}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players add @s 撬棍 1
+
+execute @a[hasitem={item=stick,quantity=..0,location=slot.weapon.mainhand},scores={撬棍=1..}] ~ ~ ~ scoreboard players set @s 撬棍 0
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=1..}] ^ ^1.5 ^1 detect ~ ~ ~ air 0 scoreboard players set @s 撬棍 0
+
+[此条设置基岩刷新时间]
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "基岩" ~~~ 0_degrees none layer_by_layer 10
+
+[箱子种类与概率设置]
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量a" 1 100
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量a=1..45}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量b" 1 5
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量a=46..70}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量b" 6 10
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量a=71..85}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量b" 11 15
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量a=86..95}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量b" 16 20
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量a=96..100}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players random @s "变量b" 21 25
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=1}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子1" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=2}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子2" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=3}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子3" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=4}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子4" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=5}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子5" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=6}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子6" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=7}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子7" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=8}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子8" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=9}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子9" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=10}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子10" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=11}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子11" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=12}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子12" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=13}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子13" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=14}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子14" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=15}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子15" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=16}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子16" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=17}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子17" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=18}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子18" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=19}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子19" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=20}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子20" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=21}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子21" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=22}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子22" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=23}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子23" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=24}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子24" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=25}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 structure load "箱子25" ~~-1~
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100,变量b=1..}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 scoreboard players set @s 变量b 0
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100}] ~~~ playsound random.anvil_land @s ~~~ 1 3
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=100}] ~~~ scoreboard players set @s 撬棍 -100
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=-1}] ~~~ playsound random.levelup @s ~~~ 1 2
+
+scoreboard players add @a[scores={撬棍=..-1}] 撬棍 1
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=1..}] ~ ~ ~ titleraw @s actionbar {"rawtext":[{"translate":"%%7","with":{"rawtext":[{"selector":"@s[scores={撬棍=90..}]"},{"selector":"@s[scores={撬棍=70..}]"},{"selector":"@s[scores={撬棍=50..}]"},{"selector":"@s[scores={撬棍=30..}]"},{"selector":"@s[scores={撬棍=10..}]"},{"selector":"@s[scores={撬棍=1..}]"},{"text":"§l§a ▅▅▅▅▅§r"},{"text":"§l§a ▅▅▅▅▅§r"},{"text":"§l§e ▅▅▅▅§f▅§r"},{"text":"§l§g ▅▅▅§f▅▅§r"},{"text":"§l§6 ▅▅§f▅▅▅§r"},{"text":"§l§c ▅§f▅▅▅▅§r"},{"text":"§l§f ▅▅▅▅▅§r"}]}},{"text":"\n§c［§b正在撬开基岩§c］§r"}]}
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=..-1}] ~ ~ ~ titleraw @s actionbar {"rawtext":[{"translate":"%%7","with":{"rawtext":[{"selector":"@s[scores={撬棍=-90..}]"},{"selector":"@s[scores={撬棍=-70..}]"},{"selector":"@s[scores={撬棍=-50..}]"},{"selector":"@s[scores={撬棍=-30..}]"},{"selector":"@s[scores={撬棍=-10..}]"},{"selector":"@s[scores={撬棍=-1..}]"},{"text":"§l§a▅▅▅▅▅§r"},{"text":"§l§a▅▅▅▅▅§r"},{"text":"§l§e▅▅▅▅§f▅§r"},{"text":"§l§g▅▅▅§f▅▅§r"},{"text":"§l§6▅▅§f▅▅▅§r"},{"text":"§l§c▅§f▅▅▅▅§r"},{"text":"§l§f▅▅▅▅▅§r"}]}},{"text":"\n§c［§b撬棍冷却中§c］§r"}]}
+
+execute @a[hasitem={item=stick,quantity=1..,location=slot.weapon.mainhand},scores={撬棍=-99}] ^ ^1.5 ^1 detect ~ ~ ~ bedrock 0 fill ~ ~ ~ ~ ~ ~ air

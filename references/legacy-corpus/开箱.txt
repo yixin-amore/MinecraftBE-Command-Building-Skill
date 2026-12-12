@@ -1,0 +1,99 @@
+开箱 5
+
+scoreboard players set @a 开箱品质 0
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 if block ~ ~-1 ~ iron_block run scoreboard players set @s 开箱品质 1
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 if block ~ ~-1 ~ gold_block run scoreboard players set @s 开箱品质 2
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 if block ~ ~-1 ~ diamond_block run scoreboard players set @s 开箱品质 3
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 if block ~ ~-1 ~ emerald_block run scoreboard players set @s 开箱品质 4
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 if block ~ ~-1 ~ netherite_block run scoreboard players set @s 开箱品质 5
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 crafter positioned ^ ^ ^1.75 if block ~ ~-1 ~ raw_copper_block run scoreboard players set @s 开箱品质 6
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 fletching_table positioned ^ ^ ^1.75 if block ~ ~-1 ~ raw_iron_block run scoreboard players set @s 开箱品质 7
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 lodestone positioned  ^ ^ ^1.75 if block  ~ ~-1 ~ raw_gold_block run scoreboard players set @s 开箱品质 8
+
+execute as @a at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 respawn_anchor positioned ^ ^ ^1.75 if block  ~ ~-1 ~ glowstone run scoreboard players set @s 开箱品质 9
+
+execute as @a[scores={开箱品质=1..,开箱时=1..}] at @s run titleraw @s actionbar {"rawtext":[{"text":"     §7<§e开启箱子中§7>  \n§r"},{"score":{"name":"@s","objective":"开箱时"}},{"text":"/10"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=0}]"},{"text":" §7ࡇࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=1}]"},{"text":" §aࡇ§7ࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":" "}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=2}]"},{"text":"§aࡇࡇ§7ࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=3}]"},{"text":"§aࡇࡇࡇ§7ࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=4}]"},{"text":"§aࡇࡇࡇࡇ§7ࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=5}]"},{"text":"§aࡇࡇࡇࡇࡇ§7ࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=6}]"},{"text":"§aࡇࡇࡇࡇࡇࡇ§7ࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=7}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇ§7ࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=8}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇ§7ࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=9}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇࡇ§7ࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1..,开箱时=10}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"text":" "}]}
+
+execute as @a[scores={开箱品质=1,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 run structure load 物资箱 ~ ~ ~ 0_degrees none block_by_block 120
+
+execute as @a[scores={开箱品质=2,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 run structure load 物资箱 ~ ~ ~ 0_degrees none block_by_block 180
+
+execute as @a[scores={开箱品质=3,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 run structure load 物资箱 ~ ~ ~ 0_degrees none block_by_block 240
+
+execute as @a[scores={开箱品质=4,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive positioned ^ ^ ^1.75 run structure load 物资箱 ~ ~ ~ 0_degrees none block_by_block 300
+
+execute as @a[scores={开箱品质=5,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 物资箱 ^ ^ ^1.75 0_degrees none block_by_block 360
+
+execute as @a[scores={开箱品质=6,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 crafter run structure load 柜子 ^ ^ ^1.75 0_degrees none block_by_block 420
+
+execute as @a[scores={开箱品质=8,开箱时=9..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 lodestone run structure load 普通保险 ^ ^ ^1.75 0_degrees none block_by_block 480
+
+execute as @a[scores={开箱品质=9,开箱时=9..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 respawn_anchor run structure load 电子保险 ^ ^ ^1.75 0_degrees none block_by_block 540
+
+execute as @r[name=品质一,type=armor_stand] at @s positioned ~ ~-1 ~ rotated as @r[name=品质一,type=armor_stand] positioned ^^^0.5 rotated as @r[name=品质一,type=armor_stand] positioned ^^^1 rotated as @r[name=品质一,type=armor_stand] positioned ^^^2 rotated as @r[name=品质一,type=armor_stand] positioned ^^^4 rotated as @r[name=品质一,type=armor_stand] positioned ^^^8 run structure save 品质一 ~ ~ ~ ~ ~ ~
+
+execute as @a[scores={开箱品质=1,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 品质一 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=2,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 品质二 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=3,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 品质三 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=4,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 品质四 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=5,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 beehive run structure load 品质五 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=6,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 crafter run structure load 品质六 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=7,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 fletching_table run structure load 品质七 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=8,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 lodestone run structure load 品质八 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=9,开箱时=10..}] at @s positioned ~ ~1.5 ~ if block ^ ^ ^1.75 respawn_anchor run structure load 品质九 ^ ^ ^1.75
+
+execute as @a[scores={开箱品质=1..,开箱时=10}] at @s run titleraw @s actionbar {"rawtext":[{"text":"§7<§e成功开启§7-§a"},
+{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1}]"},{"text":"普通工具箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=2}]"},{"text":"置物箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=3}]"},{"text":"专业工具箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=4}]"},{"text":"运动背囊"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=5}]"},{"text":"旅行箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=6}]"},{"text":"抽屉柜"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=7}]"},{"text":"医疗箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=8}]"},{"text":"保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=9}]"},{"text":"电子保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=10}]"},{"text":"1"}]}}
+,{"text":"§7-§7>"}]}
+
+execute as @a[scores={开箱品质=9,开箱时=360..}] at @s run titleraw @s actionbar {"rawtext":[{"text":"§7<§e成功开启§7-§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1}]"},{"text":"置物箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=2}]"},{"text":"高级武器箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=3}]"},{"text":"专业工具箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=4}]"},{"text":"运动背囊"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=5}]"},{"text":"商务旅行箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=6}]"},{"text":"抽屉柜"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=7}]"},{"text":"医疗箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=8}]"},{"text":"保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=9}]"},{"text":"电子保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=10}]"},{"text":"1"}]}},{"text":"§7-§7>"}]}
+
+scoreboard players set @a[scores={开箱时=10..}] 开箱时 0
+
+scoreboard players set @a[scores={开箱品质=0}] 开箱时 0
+
+物资箱（蜂箱）-合金-钻石-绿宝石-金-铁
+柜子（合成器）-粗铜
+医疗箱 (制箭台)-粗铁
+普通保险（磁石）-粗金
+电子保险（重生锚）-萤石
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 1..30 run setblock ~~-1~ iron_block
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 31..50 run setblock ~~-1~ gold_block
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 51..60 run setblock ~~-1~ emerald_block
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 61..76 run setblock ~~-1~ diamond_block
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 77..80 run setblock ~~-1~ netherite_block
+
+execute at @e[type=bat,name=箱子] if score 随机品质 记录数据 matches 1..80 run setblock ~~~ beehive
+
+execute at @e[type=bat,name=箱子] if score 随机 记录数据 matches 80..100 run setblock ~~~ crafter
+
+execute at @e[type=bat,name=箱子] if score 随机 记录数据 matches 80..100 run setblock ~~-1~ raw_copper_block
+
+高级武器箱
+
+execute as @a[scores={开箱品质=1..,开箱时=10}] at @s run titleraw @s actionbar {"rawtext":[{"text":"§7<§e成功开启§7-§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=1}]"},{"text":"置物箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=2}]"},{"text":"高级武器箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=3}]"},{"text":"专业工具箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=4}]"},{"text":"运动背囊"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=5}]"},{"text":"商务旅行箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=6}]"},{"text":"抽屉柜"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=7}]"},{"text":"医疗箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=8}]"},{"text":"保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=9}]"},{"text":"电子保险箱"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={开箱品质=10}]"},{"text":"1"}]}},{"text":"§7-§7>"}]}
+
+九
+
+execute as @a[scores={撤离=1..99}] run titleraw @s actionbar {"rawtext":[{"text":"｜§d〖 §a 撤离点 §rEvacuation point§r§7.  ◆〉§e "},{"score":{"name":"@s","objective":"撤离"}},{"text":"/100"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=1..10}]"},{"text":" §7ࡇࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=11..20}]"},{"text":" §aࡇ§7ࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":" "}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=21..30}]"},{"text":"§aࡇࡇ§7ࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=31..40}]"},{"text":"§aࡇࡇࡇ§7ࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=41..50}]"},{"text":"§aࡇࡇࡇࡇ§7ࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=51..60}]"},{"text":"§aࡇࡇࡇࡇࡇ§7ࡇࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=61..70}]"},{"text":"§aࡇࡇࡇࡇࡇࡇ§7ࡇࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=71..80}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇ§7ࡇࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=81..90}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇ§7ࡇࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=91..94}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇࡇ§7ࡇ"},{"text":""}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={撤离=95..}]"},{"text":"§aࡇࡇࡇࡇࡇࡇࡇࡇࡇࡇ"},{"text":""}]}},{"text":" "}]}

@@ -1,0 +1,38 @@
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-500.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-500.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 1
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-500.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 1
+
+tag @e[tag=子弹,scores={判定=1}] add 命中
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 2
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499.5~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 1
+
+tag @e[tag=子弹,scores={判定=2}] add 命中
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] 攻击uid = @s uid
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 判定 3
+
+execute as @e[tag=子弹,tag=!命中,scores={射程备份=1..}] at @s positioned ^^^1 positioned ~~-499~ at @e[r=0.5,c=1,type=!item,type=!fishing_hook,type=!boat,type=!xp_orb,type=!snowball,type=!xp_bottle,type=!fox] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 1
+
+tag @e[tag=子弹,scores={判定=3}] add 命中
+
+execute as @e[tag=子弹,scores={判定=1..}] at @s at @a if score @a[c=1] uid = @s uid run title @a[c=1] title §l
+
+execute as @e[tag=子弹,scores={判定=1..}] at @s at @a if score @a[c=1] uid = @s uid run titleraw @a[c=1] subtitle {"rawtext":[{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={判定=1}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={判定=2}]"},{"text":"§b"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={判定=3}]"},{"text":"§f"}]}},{"text":"\u25b6        \u25c0
+
+"}]}
+execute as @e[tag=子弹,scores={判定=1}] at @s at @e[scores={攻击uid=1..}] if score @e[c=1] 攻击uid = @s uid run scoreboard players operation @e[c=1] headhp -= @s 伤害
+
+execute as @e[tag=子弹,scores={判定=2}] at @s at @e[scores={攻击uid=1..}] if score @e[c=1] 攻击uid = @s uid run scoreboard players operation @e[c=1] chesthp -= @s 伤害
+
+execute as @e[tag=子弹,scores={判定=3}] at @s at @e[scores={攻击uid=1..}] if score @e[c=1] 攻击uid = @s uid run scoreboard players operation @e[c=1] leghp -= @s 伤害
+
+execute as @e[tag=子弹,scores={判定=1..}] at @s at @e[scores={攻击uid=1..}] if score @e[c=1] 攻击uid = @s uid run damage @e[c=1] 0 override
+
+execute as @a[scores={攻击uid=1..}] run scoreboard players operation @s 死亡id = @s 攻击uid

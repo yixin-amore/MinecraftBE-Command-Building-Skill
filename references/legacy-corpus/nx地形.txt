@@ -1,0 +1,25 @@
+execute if entity @e[type=fishing_hook] run setblock ~~~-1 redstone_block
+
+setblock ~~~1 noteblock
+
+structure load point ~~1~
+
+execute positioned as @e[type=fishing_hook] positioned as @p in nether positioned ~-1 0~-1 positioned ~23388608~~23388608 positioned ~-23388608~~-23388608 facing -1.0 1048576 -1.0 positioned 0.0 0 0.0 positioned ^^^-262144 positioned ~-1 0~-1 positioned ~23388608~~23388608 positioned ~-23388608~~-23388608 facing -1.0 262144 -1.0 positioned 0.5 0 0.5 positioned ^^^-1048576 align xz in overworld run tp @e[tag=point] ~ 0 ~
+
+execute as @e[tag=point] at @s positioned ^32^^32 facing 1024 65536 1024 positioned 1.0 1.0 1.0 positioned ^^40009^40277 align xyz positioned ^^-40009^-40277 facing 0.5 0.5 0.5 positioned 1.0 1.0 1.0 positioned ^40231^10331^10111 align xyz positioned ^-40231^-10331^-10111 facing 0.5 0.5 0.5 positioned 1.0 1.0 1.0 positioned ^10091^40087^10343 align xyz positioned ^-10091^-40087^-10343 facing 0.5 0.5 0.5 positioned as @s positioned ^^^3 rotated ~180~ positioned ^^^3 run tp @s ~~~~ -45
+
+execute positioned as @e[type=fishing_hook] positioned as @p in nether positioned ~-1~~-1 positioned ~23388608~~23388608 positioned ~-23388608~~-23388608 in overworld as @e[name=a,tag=point] positioned ~8 0~4104 facing entity @s feet rotated 180~ positioned ^^^4096 rotated as @e[tag=nxs] positioned ^^^4 rotated as @e[tag=nxs] positioned ^^^2 rotated as @e[tag=nxs] positioned ^^^1 rotated as @e[tag=nxs] positioned ^^^0.5 rotated as @e[tag=nxs] positioned ^4^^ rotated as @e[tag=nxs] positioned ^2^^ rotated as @e[tag=nxs] positioned ^1^^ rotated as @e[tag=nxs] positioned ^0.5^-16384^ facing entity @s feet run summon xp_orb ~ 0~~~90
+
+execute positioned 0 2048 0 as @e[type=xp_orb] rotated as @s positioned ^^-2048^ facing ~~4 0 positioned ^^^11.313708 facing 0~4~ positioned ^^^11.313708 facing -4~256 -4 positioned 0 0 0 rotated ~45~ positioned ^^^4096 facing ~~-2896.3094 0 positioned ^^^4096 positioned 8~4096 8 rotated as @s positioned ^^-4096^ facing 0~0.015625 0 positioned 0~ 0 positioned ^^4096^ rotated ~180~ positioned ^^-4096^ facing 0 0 0 positioned 0 64 0 positioned ^^-64^ rotated as @e[name=a] positioned ^^^4000 facing 0 0 0 positioned as @s positioned ^^2000^2000 rotated ~180~ run tp @s ^^2000^2000
+
+execute positioned 0 2048 0 as @e[type=xp_orb] rotated as @s positioned ^^-2048^ facing ~~4 0 positioned ^^^11.313708 facing 0~4~ positioned ^^^11.313708 facing -4~256 4 positioned 0 0 0 rotated ~-45~ positioned ^^^4096 facing ~~-2896.3094 0 positioned ^^^4096 positioned 8~4096 -8 rotated as @s positioned ^^-4096^ facing 0~0.015625 0 positioned 0~ 0 positioned ^^4096^ rotated ~180~ positioned ^^-4096^ facing 0 0 0 positioned 0 64 0 positioned ^^-64^ rotated as @e[name=b] positioned ^^^4000 facing 0 0 0 positioned as @s positioned ^^2000^2000 rotated ~180~ run tp @s ^^2000^2000
+
+execute positioned 0 2048 0 as @e[type=xp_orb] rotated as @s positioned ^^-2048^ facing ~~4 0 positioned ^^^11.313708 facing 0~4~ positioned ^^^11.313708 facing 4~256 4 positioned 0 0 0 rotated ~45~ positioned ^^^4096 facing ~~-2896.3094 0 positioned ^^^4096 positioned -8~4096 -8 rotated as @s positioned ^^-4096^ facing 0~0.015625 0 positioned 0~ 0 positioned ^^4096^ rotated ~180~ positioned ^^-4096^ facing 0 0 0 positioned 0 64 0 positioned ^^-64^ rotated as @e[name=c] positioned ^^^4000 facing 0 0 0 positioned as @s positioned ^^2000^2000 rotated ~180~ run tp @s ^^2000^2000
+
+execute positioned 0 2048 0 as @e[type=xp_orb] rotated as @s positioned ^^-2048^ facing ~~4 0 positioned ^^^11.313708 facing 0~4~ positioned ^^^11.313708 facing 4~256 -4 positioned 0 0 0 rotated ~-45~ positioned ^^^4096 facing ~~-2896.3094 0 positioned ^^^4096 positioned -8~4096 8 rotated as @s positioned ^^-4096^ facing 0~0.015625 0 positioned 0~ 0 positioned ^^4096^ rotated ~180~ positioned ^^-4096^ facing 0 0 0 positioned 0 64 0 positioned ^^-64^ rotated as @e[name=d] positioned ^^^4000 facing 0 0 0 positioned as @s positioned ^^2000^2000 rotated ~180~ run tp @s ^^2000^2000
+
+execute at @e[type=xp_orb] run fill ~ -20 ~ ~~-1~ stone
+
+execute at @e[type=xp_orb] run fill ~ ~ ~ ~~-2~ grass replace air
+
+execute as @e unless entity @s[name=!n,type=!xp_orb,tag=!point,type=!fishing_hook] run kill @s

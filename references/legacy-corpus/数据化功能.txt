@@ -1,0 +1,664 @@
+===== 数据化功能/三秒回血回蓝设置.txt =====
+[第一条循环 60延迟，其余全部连锁]
+
+scoreboard players add @a 篮 1
+
+scoreboard players add @a 体a 1
+===== 数据化功能/临时职位属性.txt =====
+[无职位]
+scoreboard players set @a[scores={职=0}] 力 6
+
+scoreboard players set @a[scores={职=0}] 智 0
+
+scoreboard players set @a[scores={职=0}] 体 20
+
+scoreboard players set @a[scores={职=0}] 防 0
+
+scoreboard players set @a[scores={职=0}] 篮 10
+
+scoreboard players set @a[scores={职=0}] 暴率 0
+
+scoreboard players set @a[scores={职=0}] 暴伤 0
+
+[剑客]
+scoreboard players set @a[scores={职=0}] 力 8
+
+scoreboard players set @a[scores={职=0}] 智 0
+
+scoreboard players set @a[scores={职=0}] 体 25
+
+scoreboard players set @a[scores={职=0}] 防 5
+
+scoreboard players set @a[scores={职=0}] 篮 10
+
+scoreboard players set @a[scores={职=0}] 暴率 10
+
+scoreboard players set @a[scores={职=0}] 暴伤 100
+
+[斧手]
+scoreboard players set @a[scores={职=0}] 力 15
+
+scoreboard players set @a[scores={职=0}] 智 0
+
+scoreboard players set @a[scores={职=0}] 体 30
+
+scoreboard players set @a[scores={职=0}] 防 8
+
+scoreboard players set @a[scores={职=0}] 篮 8
+
+scoreboard players set @a[scores={职=0}] 暴率 5
+
+scoreboard players set @a[scores={职=0}] 暴伤 300
+
+[法师]
+scoreboard players set @a[scores={职=0}] 力 0
+
+scoreboard players set @a[scores={职=0}] 智 25
+
+scoreboard players set @a[scores={职=0}] 体 18
+
+scoreboard players set @a[scores={职=0}] 防 3
+
+scoreboard players set @a[scores={职=0}] 篮 16
+
+scoreboard players set @a[scores={职=0}] 暴率 30
+
+scoreboard players set @a[scores={职=0}] 暴伤 160
+===== 数据化功能/所用积分板.txt =====
+[聊天框输入]
+/scoreboard objectives add T显 dummy
+
+/scoreboard objectives add 职 dummy
+
+/scoreboard objectives add 攻速 dummy
+
+/scoreboard objectives add 修 dummy
+
+/scoreboard objectives add 境 dummy
+
+/scoreboard objectives add 力 dummy
+
+/scoreboard objectives add 智 dummy
+
+/scoreboard objectives add 体 dummy
+
+/scoreboard objectives add 防 dummy
+
+/scoreboard objectives add 篮 dummy
+
+/scoreboard objectives add 暴率 dummy
+
+/scoreboard objectives add 暴伤 dummy
+
+/scoreboard objectives add 力a dummy
+
+/scoreboard objectives add 智a dummy
+
+/scoreboard objectives add 体a dummy
+
+/scoreboard objectives add 防a dummy
+
+/scoreboard objectives add 篮a dummy
+
+/scoreboard objectives add 暴率a dummy
+
+/scoreboard objectives add 暴伤a dummy
+
+/scoreboard objectives add 力b dummy
+
+/scoreboard objectives add 智b dummy
+
+/scoreboard objectives add 体b dummy
+
+/scoreboard objectives add 防b dummy
+
+/scoreboard objectives add 篮b dummy
+
+/scoreboard objectives add 暴率b dummy
+
+/scoreboard objectives add 伤 dummy
+
+/scoreboard objectives add 伤a dummy
+
+/scoreboard objectives add gj dummy
+
+/scoreboard objectives add gja dummy
+
+/scoreboard players set "乘二" 力 2
+
+/scoreboard players set "乘二" 智 2
+===== 数据化功能/数据T显.txt =====
+replaceitem entity @a slot.hotbar 1 destroy writable_book 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+scoreboard players set @a T显 0
+
+scoreboard players set @a[hasitem={item=writable_book,location=slot.weapon.mainhand}] T显 1
+
+tag @a[hasitem={item=writable_book,location=slot.weapon.mainhand},rxm=88] add T显
+
+tag @a[hasitem={item=writable_book,location=slot.weapon.mainhand},rx=-88] remove T显
+
+scoreboard players set @a[tag=T显] T显 1
+
+title @a[hasitem={item=writable_book,location=slot.weapon.mainhand}] title §r
+
+title @a[hasitem={item=writable_book,location=slot.weapon.mainhand}] subtitle §l§o§f低头§b常开§f台头§c关闭
+
+execute @a[scores={T显=1}] ~ ~ ~ titleraw @s actionbar {"rawtext":[{"text":"§l§l§b◤§r§7----------------------- §b╢§f属性栏§b╟§7 ----------------------§l§b◥§r"},{"text":"\n§l§d §r"},{"text":"§l§o§d✙§r§c "},{"score":{"name":"@s","objective":"体a"}},{"text":"§l§o§7/"},{"score":{"name":"@s","objective":"体"}},{"text":"§r§l§b  ┇§r"},{"text":"§l§o§c  伤害§r:"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={职=1..2}]"},{"score":{"name":"@s","objective":"力"}},{"score":{"name":"@s","objective":"智"}}]}},{"text":"§l§o§e 防御§r:"},{"score":{"name":"@s","objective":"防"}},{"text":"§l§o§f%§r"},{"text":"§l§o§e 暴率§r:"},{"score":{"name":"@s","objective":"暴率"}},{"text":"§l§o§f%§r"},{"text":"§l§o§e 暴伤§r:"},{"score":{"name":"@s","objective":"暴伤"}},{"text":"§l§o§f%§r"},{"text":"\n§l§d §r"},{"text":"§l§o§b⚚§r§3 "},{"score":{"name":"@s","objective":"篮a"}},{"text":"§l§o§7/"},{"score":{"name":"@s","objective":"篮"}},{"text":"§r§l§b  ┇§r"},{"text":"§l§o§a  力§r:"},{"score":{"name":"@s","objective":"力"}},{"text":"§l§o§b 智§r:"},{"score":{"name":"@s","objective":"智"}},{"text":"§l§o§6 体§r:"},{"score":{"name":"@s","objective":"体"}},{"text":"§l§o§d 境界§c["},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={境=..7}]"},{"translate":"%%8","with":{"rawtext":[{"selector":"@s[scores={境=..1}]"},{"selector":"@s[scores={境=..2}]"},{"selector":"@s[scores={境=..3}]"},{"selector":"@s[scores={境=..4}]"},{"selector":"@s[scores={境=..5}]"},{"selector":"@s[scores={境=..6}]"},{"selector":"@s[scores={境=..7}]"},{"text":"§l§f凡§r"},{"text":"§l§f练体§r"},{"text":"§l§f炼器§r"},{"text":"§l§f筑基§r"},{"text":"§l§f凝元§r"},{"text":"§l§f化丹§r"},{"text":"§l§f虚丹§r"}]}},{"translate":"%%9","with":{"rawtext":[{"selector":"@s[scores={境=..8}]"},{"selector":"@s[scores={境=..9}]"},{"selector":"@s[scores={境=..10}]"},{"selector":"@s[scores={境=..11}]"},{"selector":"@s[scores={境=..12}]"},{"selector":"@s[scores={境=..13}]"},{"selector":"@s[scores={境=..14}]"},{"selector":"@s[scores={境=..15}]"},{"text":"§l§f金丹§r"},{"text":"§l§f元婴§r"},{"text":"§l§f分神§r"},{"text":"§l§f元神§r"},{"text":"§l§f化神§r"},{"text":"§l§f合体§r"},{"text":"§l§f渡劫§r"},{"text":"§l§f化神§r"}]}}]}},{"text":"§l§o§c]"},{"text":"§3 ☯§r:"},{"score":{"name":"@s","objective":"修"}}]}
+===== 数据化功能/数据化整体系统.txt =====
+[第1个循环 其它全部连锁 长开 无条件 0延迟]
+
+[标签]
+tag @e[type=!armor_stand,type=!arrow,type=!boat,type=!chest_minecart,type=!command_block_minecart,type=!dragon_fireball,type=!egg,type=!ender_pearl,type=!evocation_fang,type=!eye_of_ender_signal,type=!fireball,type=!minecraft:fireworks_rocket,type=!fishing_hook,type=!hopper_minecart,type=!minecraft:item,type=!minecraft:minecart,type=!minecraft:leash_knot,type=!minecraft:lingering_potion,type=!minecraft:npc,type=!minecraft:painting,type=!minecraft:snowball,type=!minecraft:splash_potion,type=!thrown_trident,type=!tnt,type=!xp_bottle,type=!xp_orb,tag=!目标] add 目标
+
+[攻击特效与伤害计算]
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 力a =@s 力
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 智a=@s 智
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 防a=@s 防
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 篮a=@s 篮
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 暴率a=@s 暴率
+
+scoreboard players remove @e[scores={攻速=1..}] 攻速 1
+
+replaceitem entity @a[scores={职=0}] slot.hotbar 0 destroy wooden_sword 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+replaceitem entity @a[scores={职=1}] slot.hotbar 0 destroy diamond_sword 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+replaceitem entity @a[scores={职=2}] slot.hotbar 0 destroy diamond_axe 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+replaceitem entity @a[scores={职=3}] slot.hotbar 0 destroy stick 1 0 {"minecraft:keep_on_death":{},"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+execute @e[hasitem=[{item=wooden_sword,location=slot.hotbar,slot=0},{item=wooden_sword,location=slot.weapon.mainhand}],scores={职=0,攻速=0}] ~~~ tag @s add 攻1
+
+execute @e[hasitem=[{item=diamond_sword,location=slot.hotbar,slot=0},{item=diamond_sword,location=slot.weapon.mainhand}],scores={职=1,攻速=0}] ~~~ tag @s add 攻1
+
+execute @e[hasitem=[{item=diamond_axe,location=slot.hotbar,slot=0},{item=diamond_axe,location=slot.weapon.mainhand}],scores={职=2,攻速=0}] ~~~ tag @s add 攻1
+
+execute @e[hasitem=[{item=stick,location=slot.hotbar,slot=0},{item=stick,location=slot.weapon.mainhand}],scores={职=3,攻速=0}] ~~~ tag @s add 攻1
+
+execute @e[hasitem=[{item=wooden_sword,location=slot.hotbar,slot=0},{item=wooden_sword,location=slot.weapon.mainhand}],scores={职=0,攻速=0}] ~~~ scoreboard players set @s 攻速 30
+
+execute @e[hasitem=[{item=diamond_sword,location=slot.hotbar,slot=0},{item=diamond_sword,location=slot.weapon.mainhand}],scores={职=1,攻速=0}] ~~~ scoreboard players set @s 攻速 15
+
+execute @e[hasitem=[{item=diamond_axe,location=slot.hotbar,slot=0},{item=diamond_axe,location=slot.weapon.mainhand}],scores={职=2,攻速=0}] ~~~ scoreboard players set @s 攻速 25
+
+execute @e[hasitem=[{item=stick,location=slot.hotbar,slot=0},{item=stick,location=slot.weapon.mainhand}],scores={职=3,攻速=0}] ~~~ scoreboard players set @s 攻速 60
+
+[攻击效果方式与重击率]
+
+execute @a[tag=攻1] ~~~ scoreboard players random @s gja 1 100
+
+execute @a[tag=攻1,scores={gja=1..33,职=1}] ~~~ scoreboard players set @s gj 1
+
+execute @a[tag=攻1,scores={gja=34..66,职=1}] ~~~ scoreboard players set @s gj 2
+
+execute @a[tag=攻1,scores={gja=67..100,职=1}] ~~~ scoreboard players set @s gj 3
+
+execute @a[tag=攻1,scores={gja=1..45,职=!1}] ~~~ scoreboard players set @s gj 1
+
+execute @a[tag=攻1,scores={gja=46..90,职=!1}] ~~~ scoreboard players set @s gj 2
+
+execute @a[tag=攻1,scores={gja=91..100,职=!1}] ~~~ scoreboard players set @s gj 3
+
+execute @a[tag=攻1,scores={职=0}] ~~~ scoreboard players random @s gj 1 2
+
+[无职和剑士]
+execute @a[tag=攻1,scores={gj=3,职=1}] ~~~ playsound item.trident.riptide_1 @a[r=7] ~~~ 1000 3 1000
+
+execute @a[tag=攻1,scores={gj=3,职=1}] ~~~ playsound item.trident.return @a[r=7] ~~~ 1000 2 1000
+
+execute @a[tag=攻1,scores={gj=3,职=1}] ~~~ playsound item.trident.throw @a[r=7] ~~~ 1000 1 1000
+
+execute @a[tag=攻1,scores={gj=1..2,职=0..1}] ~~~ camerashake add @s 0.5 0.05 positional
+
+execute @a[tag=攻1,scores={gj=3,职=1}] ~~~ camerashake add @s 0.5 0.2 positional
+
+execute @a[scores={gj=1..2,职=0..1},tag=攻1] ~~~ playsound item.trident.throw @a[r=7] ~~~ 1000 2 1000
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.1^-0.2^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.2^-0.4^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.3^-0.6^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.4^-0.8^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.5^-1^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^-0.6^-1.2^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^^^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.1^0.2^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.2^0.4^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.3^0.6^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.4^0.8^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.5^1^
+
+execute @a[scores={gj=1,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:colored_flame_particle ^0.6^1.2^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^^^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.1^-0.2^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.2^-0.4^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.3^-0.6^
+
+execute @a[scores={gj=2,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.4^-0.8^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.5^-1^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.6^-1.2^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.1^0.2^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.2^0.4^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.3^0.6^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.4^0.8^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.5^1^
+
+execute @a[scores={gj=2,职=0..1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.6^1.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.1^0.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.2^0.4^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.3^0.6^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.4^0.8^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.5^1^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^0.6^1.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^^^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.1^-0.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.2^-0.4^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.3^-0.6^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.4^-0.8^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.5^-1^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:balloon_gas_particle ^-0.6^-1.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^^^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.1^-0.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.2^-0.4^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.3^-0.6^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.4^-0.8^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.5^-1^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^-0.6^-1.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.1^0.2^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.2^0.4^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.3^0.6^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.4^0.8^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.5^1^
+
+execute @a[scores={gj=3,职=1},tag=攻1] ^^1^2.5 particle minecraft:falling_border_dust_particle ^0.6^1.2^
+
+[斧]
+execute @a[tag=攻1,scores={gj=3,职=2}] ~~~ playsound item.trident.riptide_1 @a[r=7] ~~~ 1000 3 1000
+
+execute @a[tag=攻1,scores={gj=3,职=2}] ~~~ playsound item.trident.return @a[r=7] ~~~ 1000 2 1000
+
+execute @a[tag=攻1,scores={gj=3,职=2}] ~~~ playsound item.trident.throw @a[r=7] ~~~ 1000 1 1000
+
+execute @a[scores={gj=1..2,职=2},tag=攻1] ~~~ playsound item.trident.throw @a[r=7] ~~~ 1000 2 1000
+
+execute @a[tag=攻1,scores={gj=1..2,职=2}] ~~~ camerashake add @s 0.5 0.05 positional
+
+execute @a[tag=攻1,scores={gj=3,职=2}] ~~~ camerashake add @s 0.5 0.2 positional
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-0.3^0.1^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-0.6^0.2^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-0.9^0.3^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-1.2^0.4^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-1.5^0.5^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^-1.8^0.6^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^^^
+
+execute @a[scores={gj=!2,职=1},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^0.3^-0.1^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^0.6^-0.2^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^0.9^-0.3^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^1.2^-0.4^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^1.5^-0.5^
+
+execute @a[scores={gj=!2,职=2},tag=攻1] ^^1^3 particle minecraft:colored_flame_particle ^1.8^-0.6^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^^^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^0.3^0.1^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^0.6^0.2^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^0.9^0.3^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^1.2^0.4^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^1.5^0.5^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^1.8^0.6^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-0.3^-0.1^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-0.6^-0.2^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-0.9^-0.3^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-1.2^-0.4^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-1.5^-0.5^
+
+execute @a[scores={gj=!1,职=2},tag=攻1] ^^1^3 particle minecraft:balloon_gas_particle ^-1.8^-0.6^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^0.3^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^0.6^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^0.9^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^1.2^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^1.5^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^1.8^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-0.3^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-0.6^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-0.9^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-1.2^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-1.5^^
+
+execute @a[scores={gj=3,职=2},tag=攻1] ^^1^3 particle minecraft:falling_border_dust_particle ^-1.8^^
+
+[法师]
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^^1^3 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^-1^1^4.5 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^1^1^4.5 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^^1^4.5 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^-2^1^6 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^2^1^6 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^-1^1^6 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^1^1^6 summon evocation_fang
+
+execute @a[scores={gj=1..3,职=3},tag=攻1] ^^1^6 summon evocation_fang
+
+execute @a[scores={gj=3,职=3},tag=攻1] ^^1^6 summon lightning_bolt
+
+[伤害计算系统]
+execute @e[tag=攻1] ~~~ scoreboard players random @s 暴率b 1 100
+
+execute @e[tag=攻1] ~~~ scoreboard players operation @s 暴率a -= @s 暴率b
+
+execute @e[tag=攻1,scores={职=0..2}] ~ ~ ~ scoreboard players operation @s 力b = @s 力a
+
+execute @e[scores={暴率a=0..,职=0..2},tag=攻1] ~~~ scoreboard players operation @s 力a *= @s 暴伤
+
+execute @e[scores={暴率a=0..,职=0..2},tag=攻1] ~~~ scoreboard players operation @s 力a /= @s 暴伤a
+
+execute @e[scores={暴率a=0..,职=0..2},tag=攻1] ~~~ scoreboard players operation @s 力a += @s 力b
+
+execute @e[scores={职=1..2,gj=3},tag=攻1] ~~~ scoreboard players operation @s 力a *= "乘二" 力
+
+execute @e[tag=攻1,scores={职=3}] ~ ~ ~ scoreboard players operation @s 智b = @s 智a
+
+execute @e[scores={暴率a=0..,职=3},tag=攻1] ~~~ scoreboard players operation @s 智a *= @s 暴伤
+
+execute @e[scores={暴率a=0..,职=3},tag=攻1] ~~~ scoreboard players operation @s 智a /= @s 暴伤a
+
+execute @e[scores={暴率a=0..,职=3},tag=攻1] ~~~ scoreboard players operation @s 智a += @s 智b
+
+execute @e[scores={职=3,gj=3},tag=攻1] ~~~ scoreboard players operation @s 智a *= "乘二" 智
+
+execute @e[tag=攻1,scores={职=0}] ^^0.5^3 scoreboard players operation @e[r=2.9,tag=目标] 伤=@s 力a
+
+execute @e[tag=攻1,scores={职=1}] ^^0.5^3 scoreboard players operation @e[r=2.9,tag=目标] 伤=@s 力a
+
+execute @e[tag=攻1,scores={职=2}] ^^^4 scoreboard players operation @e[r=3.9,tag=目标] 伤=@s 力a
+
+execute @e[tag=攻1,scores={职=3}] ^^^3 scoreboard players operation @e[r=2.9,tag=目标] 伤=@s 智a
+
+execute @e[tag=攻1,scores={职=3}] ^^^6 scoreboard players operation @e[r=4.1,tag=目标] 伤=@s 智a
+
+execute @e[tag=目标,scores={伤=1..}] ~~~ scoreboard players operation @s 伤 -= @s 防a
+
+replaceitem entity @a slot.armor.feet 0 destroy chainmail_boots 1 195 {"minecraft:item_lock":{"mode":"lock_in_slot"},"minecraft:keep_on_death":{}}
+
+execute @a[hasitem={item=chainmail_boots,quantity=0,location=slot.armor}] ~~~ tag @e[tag=目标,r=6,type=!player] add 攻1
+
+execute @e[tag=攻1,type=!player] ~~~ scoreboard players random @s 暴率b 1 100
+
+execute @e[tag=攻1,type=!player] ~~~ scoreboard players operation @s 暴率a -= @s 暴率b
+
+execute @e[tag=攻1,type=!player] ~ ~ ~ scoreboard players operation @s 力b = @s 力a
+
+execute @e[scores={暴率a=0..},type=!player,tag=攻1] ~~~ scoreboard players operation @s 力a *= @s 暴伤
+
+execute @e[scores={暴率a=0..},type=!player,tag=攻1] ~~~ scoreboard players operation @s 力a /= @s 暴伤a
+
+execute @e[scores={暴率a=0..},type=!player,tag=攻1] ~~~ scoreboard players operation @s 力a += @s 力b
+
+execute @e[scores={暴率a=0..},type=!player,tag=攻1] ~~~ scoreboard players operation @s 力a += @s 力b
+
+execute @e[tag=攻1,type=!player] ^^0.5^3 scoreboard players operation @a[r=2.9,tag=目标,hasitem={item=chainmail_boots,quantity=0,location=slot.armor}] 伤=@s 力a
+
+execute @e[tag=攻1] ~~~ title @s title §r
+
+execute @e[scores={伤=1..}] ~~~ execute @a[tag=攻1,r=8] ~~~ titleraw @s subtitle {"rawtext":[{"text":"§f                            §f"},{"selector":"@e[scores={伤=1..},r=8,c=1]"},{"text":"\n§l§a                            ┇§c血§r§f:§c"},{"score":{"name":"@e[scores={伤=1..},r=8,c=1]","objective":"体a"}},{"text":"§l§7/§r§7"},{"score":{"name":"@e[scores={伤=1..},r=8,c=1]","objective":"体"}},{"text":"§l§a┇§e防§r§f:§d"},{"score":{"name":"@e[scores={伤=1..},r=8,c=1]","objective":"防"}},{"text":"§l§a┇§r"},{"text":"\n§r"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[tag=攻1,scores={暴率a=0..}]"},{"text":"§e暴击§f-§c"},{"text":"§f-§c"}]}},{"score":{"name":"@e[scores={伤=1..},r=8,c=1]","objective":"伤"}},{"text":"\n\n\n\n§r"}]}
+
+title @a[tag=攻1] times 0 100 0
+
+[扣除血量]
+
+execute @a[scores={伤=1..}] ~~~  damage @s 0 entity_attack
+
+execute @e[scores={伤=1042..,体a=1..}] ~~~ scoreboard players remove @s 体a 1042
+
+execute @e[scores={伤=1042..},type=!player] ~~~  damage @s 1042 entity_attack
+
+execute @e[scores={伤=1042..}] ~~~ scoreboard players remove @s 伤 1024
+
+execute @e[scores={伤=512..,体a=1..}] ~~~ scoreboard players remove @s 体a 512
+
+execute @e[scores={伤=512..},type=!player] ~~~  damage @s 512 entity_attack
+
+execute @e[scores={伤=512..}] ~~~ scoreboard players remove @s 伤 512
+
+execute @e[scores={伤=256..,体a=1..}] ~~~ scoreboard players remove @s 体a 256
+
+execute @e[scores={伤=256..},type=!player] ~~~  damage @s 256 entity_attack
+
+execute @e[scores={伤=256..}] ~~~ scoreboard players remove @s 伤 256
+
+execute @e[scores={伤=128..,体a=1..}] ~~~ scoreboard players remove @s 体a 128
+
+execute @e[scores={伤=128..},type=!player] ~~~  damage @s 128 entity_attack
+
+execute @e[scores={伤=128..}] ~~~ scoreboard players remove @s 伤 128
+
+execute @e[scores={伤=64..,体a=1..}] ~~~ scoreboard players remove @s 体a 64
+
+execute @e[scores={伤=64..},type=!player] ~~~  damage @s 64 entity_attack
+
+execute @e[scores={伤=64..}] ~~~ scoreboard players remove @s 伤 64
+
+execute @e[scores={伤=32..,体a=1..}] ~~~ scoreboard players remove @s 体a 32
+
+execute @e[scores={伤=32..},type=!player] ~~~  damage @s 32 entity_attack
+
+execute @e[scores={伤=32..}] ~~~ scoreboard players remove @s 伤 32
+
+execute @e[scores={伤=16..,体a=1..}] ~~~ scoreboard players remove @s 体a 16
+
+execute @e[scores={伤=16..},type=!player] ~~~  damage @s 16 entity_attack
+
+execute @e[scores={伤=16..}] ~~~ scoreboard players remove @s 伤 16
+
+execute @e[scores={伤=8..,体a=1..}] ~~~ scoreboard players remove @s 体a 8
+
+execute @e[scores={伤=8..},type=!player] ~~~  damage @s 8 entity_attack
+
+execute @e[scores={伤=8..}] ~~~ scoreboard players remove @s 伤 8
+
+execute @e[scores={伤=4..,体a=1..}] ~~~ scoreboard players remove @s 体a 4
+
+execute @e[scores={伤=4..},type=!player] ~~~  damage @s 4 entity_attack
+
+execute @e[scores={伤=4..}] ~~~ scoreboard players remove @s 伤 4
+
+execute @e[scores={伤=2..,体a=1..}] ~~~ scoreboard players remove @s 体a 2
+
+execute @e[scores={伤=2..},type=!player] ~~~  damage @s 2 entity_attack
+
+execute @e[scores={伤=2..}] ~~~ scoreboard players remove @s 伤 2
+
+execute @e[scores={伤=1..,体a=1..}] ~~~ scoreboard players remove @s 体a 1
+
+execute @e[scores={伤=1..},type=!player] ~~~  damage @s 1 entity_attack
+
+execute @e[scores={伤=1..}] ~~~ scoreboard players remove @s 伤 1
+
+tag @e[tag=攻1] remove 攻1
+
+[玩家死亡重置生命值]
+
+scoreboard players add @a 体b 0
+
+scoreboard players set @a[scores={体b=0}] 体 20
+
+scoreboard players set @a[scores={体b=0}] 体b 1
+
+kill @e[scores={体a=..0}]
+
+scoreboard players add @a 体a 0
+
+execute @a[scores={体a=..0}] ~ ~ ~ scoreboard players operation @s 体a=@s 体
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 体a < @s 体
+
+scoreboard players add @a 篮b 0
+
+scoreboard players set @a[scores={篮b=0}] 篮 10
+
+scoreboard players set @a[scores={篮b=0}] 篮b 1
+
+execute @e[tag=目标] ~ ~ ~ scoreboard players operation @s 篮a < @s 篮
+
+effect @e[scores={体a=1..}] resistance 999 5 true
+
+effect @a[scores={体a=1..}] weakness 999 250 true
+
+
+[生物属性置换添加]
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 力a=@s 力
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 智a=@s 智
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 体a=@s 体
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 防a=@s 防
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 篮a=@s 篮
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 暴率a=@s 暴率
+
+execute @e[tag=目标,type=!player,scores={体b=0,体=1..}] ~ ~ ~ scoreboard players operation @s 暴伤a=@s 暴伤
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0,体=1..}] 体b 1
+===== 数据化功能/生物属性的设置.txt =====
+[模板]
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 力 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 智 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 体 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 防 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 篮 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 暴率 ●
+
+scoreboard players set @e[tag=目标,type=!player,scores={体b=0},type=●] 暴伤 ●
+===== 数据化功能/需要激活的积分版.txt =====
+[此条循环]
+testfor @e[tag=目标]
+红石比较器
+↓↓↓
+侦测器
+[第一个脉冲，其他全部连锁]
+
+scoreboard players add @a[tag=目标] 职 0
+
+scoreboard players add @a[tag=目标] 修 0
+
+scoreboard players add @e[tag=目标] 力 0
+
+scoreboard players add @a[tag=目标] 智 0
+
+scoreboard players add @e[tag=目标,type=!player] 体b 0
+
+scoreboard players add @e[tag=目标] 防 0
+
+scoreboard players add @e[tag=目标,type=!player] 篮 0
+
+scoreboard players add @e[tag=目标] 暴率 0
+
+scoreboard players add @e[tag=目标] 暴伤 0
+
+scoreboard players set @e[tag=目标] 暴伤a 100
+
+scoreboard players add @e[tag=目标] 攻速 0
+
+scoreboard players add @a[tag=目标] 境 0

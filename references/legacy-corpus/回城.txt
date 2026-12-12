@@ -1,0 +1,49 @@
+execute as @a[scores={计算=1..}] run titleraw @s actionbar {"rawtext":[{"translate":"%%9","with":{"rawtext":[
+{"selector":"@s[scores={e=..10}]"},
+{"selector":"@s[scores={计算=..20}]"},
+{"selector":"@s[scores={计算=..30}]"},
+{"selector":"@s[scores={计算=..40}]"},
+{"selector":"@s[scores={计算=..50}]"},
+{"selector":"@s[scores={计算=..60}]"},
+{"selector":"@s[scores={计算=..70}]"},
+{"selector":"@s[scores={计算=..80}]"},
+{"text":"§r§f >>> ｜ Re in ｜ <<< §｜"},
+{"text":"§r§f §3>§f>§f> ｜ Region infor ｜ <<§3<§f §｜"},
+{"text":"§r§f §3>§b>§f> ｜ Regional information ｜ <§b<§3<§f §｜"},
+{"text":"§r§f §3>§b>§e> ｜ Regional information ｜ <§b<§3<§f §｜"},
+{"text":"§r§f >> §e｜ Regional information ｜§f << §｜"},
+{"text":"§r§f > ｜ §eRegional information§f ｜ < §｜"},
+{"text":"§r§f  ｜ Regional information ｜  §｜"},
+{"text":"§r§f｜ Regional information ｜"}]}}]}
+
+execute @a[tag=声音] ~ ~ ~ scoreboard players add @s 计算 3
+
+execute @a[tag=声音,scores={地区=11,计算=..5}] ~ ~ ~ /playsound ambient.nether_wastes.mood @s
+
+tellraw @a[{计算=1}] {"rawtext":[{"text":"Function >§e> §f幸存者 聚集地"}]}
+
+playsound note.pling @p ~~~ 1 0.353553
+
+playsound note.pling @p ~~~ 1 1.334840
+
+playsound note.pling @p ~~~ 1 0.899
+
+playsound note.pling @p  ~~~ 1 0.471937
+
+playsound note.pling @p ~~~ 1 1.189207
+
+playsound note.pling @p ~~~ 1 1.189207
+
+execute if entity @a[tag=回主] run setblock ~~1~ chain_command_block 1
+
+setblock ~~-1~ glowstone
+
+scoreboard players add 断链数量 断链数量 1
+
+execute as @a[tag=回主] at @s run camera @s fade time 0 2 1 color 1 1 1
+
+execute as @a[tag=回主] at @s run scoreboard players set @s 地区 1
+
+execute as @a[tag=回主] at @s run playsound random.orb @s
+
+execute as @a[tag=回主] at @s run tag @s remove 回主

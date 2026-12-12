@@ -5,9 +5,6 @@
 > 本篇是总纲；执行分叉的细节见 `nx-tree.md`，计分板存储细节见 `scoreboard-memory.md`，
 > 整数/定点/几何基础见 `command-mathematics.md`。
 >
-> 参考来源：逆天神域《如何 2cb 制作沉浸式传送门，1cb 实现多边形填充？——坐标运算教程系列【第一期】》
-> （BV1xAM96JEXv，重点是“用 `positioned`+`rotated` 把标量变成方向”）。
-
 ---
 
 ## 0. 三条公理

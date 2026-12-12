@@ -1,0 +1,112 @@
+§8 损坏
+§8［烧毁电子元件］§r价格：§e１０¥中文ID：红石英文ID：minecraft:redstone§8［破裂显示屏］§r价格：§e２０¥中文ID：玻璃板英文ID：minecraft:glass_pane§8［损坏线路板］§r价格：§e３０¥中文ID：铜锭英文ID：minecraft:copper_ingot§8［氧化齿轮］§r价格：§e４０¥中文ID：铁粒英文ID：minecraft:iron_nugget§8［废弃电池组］§r价格：§e５０¥中文ID：萤石粉英文ID：minecraft:glowstone_dust§8［损坏散热片］§r价格：§e６０¥中文ID：铁锭英文ID：minecraft:iron_ingot§8［断裂天线］§r价格：§e７０¥中文ID：木棍英文ID：minecraft:stick§8［故障传感器］§r价格：§e８０¥中文ID：下界石英英文ID：minecraft:quartz§8［烧蚀芯片］§r价格：§e８５¥中文ID：煤炭英文ID：minecraft:coal
+§7 普通
+§7［民用绷带］§r价格：§e１００¥中文ID：纸英文ID：minecraft:paper§7［压缩口粮］§r价格：§e１１０¥中文ID：面包英文ID：minecraft:bread§7［矿泉水］§r价格：§e１２０¥中文ID：水瓶英文ID：minecraft:potion§7［备用保险丝］§r价格：§e１３０¥中文ID：红石火把英文ID：minecraft:redstone_torch§7［笔记本］§r价格：§e１４０¥中文ID：书英文ID：minecraft:book§7［基础工具包］§r价格：§e１５０¥中文ID：皮革英文ID：minecraft:leather§7［备用零件箱］§r价格：§e１７０¥中文ID：箱子英文ID：minecraft:chest§7［简易滤芯］§r价格：§e１８０¥中文ID：木炭英文ID：minecraft:charcoal§7［维修手册］§r价格：§e２００¥中文ID：制图台英文ID：minecraft:cartography_table
+§a 优良
+§a［强化急救包］§r价格：§e２００¥中文ID：兔子皮英文ID：minecraft:rabbit_hide§a［动力电池］§r价格：§e２１０¥中文ID：金锭英文ID：minecraft:gold_ingot§a［高密度滤芯］§r价格：§e２２０¥中文ID：海晶砂粒英文ID：minecraft:prismarine_crystals§a［侦察模块］§r价格：§e２３０¥中文ID：指南针英文ID：minecraft:compass§a［精密轴承］§r价格：§e２４０¥中文ID：锁链英文ID：minecraft:chain§a［战术耳机］§r价格：§e２５０¥中文ID：唱片碎片英文ID：minecraft:disc_fragment_5§a［测距仪组件］§r价格：§e２６０¥中文ID：望远镜英文ID：minecraft:spyglass§a［精密线路板］§r价格：§e２８０¥中文ID：紫水晶碎片英文ID：minecraft:amethyst_shard§a［工业润滑剂］§r价格：§e３００¥中文ID：蜂蜜瓶英文ID：minecraft:honey_bottle
+§b 稀有
+§b［精密导航模块］§r价格：§e３００¥中文ID：时钟英文ID：minecraft:clock§b［机密数据盘］§r价格：§e３１０¥中文ID：音乐唱片（Cat）英文ID：minecraft:music_disc_cat§b［热成像镜头］§r价格：§e３２０¥中文ID：着色玻璃英文ID：minecraft:tinted_glass§b［精密加密器］§r价格：§e３３０¥中文ID：回响碎片英文ID：minecraft:echo_shard§b［实验药剂］§r价格：§e３４０¥中文ID：喷溅型药水英文ID：minecraft:splash_potion§b［高级处理器］§r价格：§e３５０¥中文ID：比较器英文ID：minecraft:comparator§b［战区硬盘］§r价格：§e３６０¥中文ID：磨制黑石英文ID：minecraft:polished_blackstone§b［无人机核心］§r价格：§e３７０¥中文ID：风弹英文ID：minecraft:wind_charge§b［特种电源］§r价格：§e４００¥中文ID：烈焰棒英文ID：minecraft:blaze_rod
+
+§5 史诗
+§5［实验型能源核心］§r价格：§e４１０¥中文ID：下界之星英文ID：minecraft:nether_star§5［高级加密终端］§r价格：§e４２０¥中文ID：校频幽匿传感体英文ID：minecraft:calibrated_sculk_sensor§5［认证芯片］§r价格：§e４３０¥中文ID：紫水晶簇英文ID：minecraft:amethyst_cluster§5［战区控制模块］§r价格：§e４４０¥中文ID：红石块英文ID：minecraft:redstone_block§5［钛合金插板］§r价格：§e４５０¥中文ID：下界合金碎片英文ID：minecraft:netherite_scrap§5［特种徽章］§r价格：§e４６０¥中文ID：绿宝石英文ID：minecraft:emerald§5［无人作战核心］§r价格：§e４７０¥中文ID：潜影壳英文ID：minecraft:shulker_shell§5［量子处理器］§r价格：§e４８０¥中文ID：钻石英文ID：minecraft:diamond§5［秘密研究样本］§r价格：§e５００¥中文ID：龙息英文ID：minecraft:dragon_breath
+
+§d 珍藏
+§d［黄金指挥官怀表］§r价格：§e５００¥中文ID：金块英文ID：minecraft:gold_block§d［战区统帅徽章］§r价格：§e５１０¥中文ID：绿宝石块英文ID：minecraft:emerald_block§d［绝版蓝图］§r价格：§e５３０¥中文ID：远古残骸英文ID：minecraft:ancient_debris§d［加密黄金硬盘］§r价格：§e５４０¥中文ID：镀金黑石英文ID：minecraft:gilded_blackstone§d［收藏级夜视镜］§r价格：§e５５０¥中文ID：海晶灯英文ID：minecraft:sea_lantern§d［特别行动证章］§r价格：§e５６０¥中文ID：附魔书英文ID：minecraft:enchanted_book§d［古董佩枪］§r价格：§e５７０¥中文ID：弩英文ID：minecraft:crossbow§d［秘藏保险箱钥匙］§r价格：§e５８０¥中文ID：试炼钥匙英文ID：minecraft:trial_key§d［签名地图］§r价格：§e６００¥中文ID：唱片（Otherside）英文ID：minecraft:music_disc_otherside
+
+§6 传说
+§6［主控密钥］§r价格：§e１０００¥中文ID：不祥试炼钥匙英文ID：minecraft:ominous_trial_key§6［末日避难所坐标］§r价格：§e１５００¥中文ID：磁石英文ID：minecraft:lodestone§6［黑金数据核心］§r价格：§e２０００¥中文ID：下界合金锭英文ID：minecraft:netherite_ingot§6［幽影行动档案］§r价格：§e２５００¥中文ID：猪鼻旗帜图案英文ID：minecraft:piglin_banner_pattern§6［遗产芯片］§r价格：§e３０００¥中文ID：沉重核心英文ID：minecraft:heavy_core§6［最高权限终端］§r价格：§e３５００¥中文ID：信标英文ID：minecraft:beacon§6［失落文明样本］§r价格：§e４０００¥中文ID：龙蛋英文ID：minecraft:dragon_egg§6［统御者指挥模块］§r价格：§e５０００¥中文ID：哭泣的黑曜石英文ID：minecraft:crying_obsidian§6［永恒能源核心］§r价格：§e６５００¥中文ID：不死图腾英文ID：minecraft:totem_of_undying§6［机密文件］§r价格：§e４１５０００¥中文ID：附魔台英文ID：
+ T79
+MP5
+Vecotor9
+MPX
+P90
+
+H416
+FAL
+M4A1
+AEK
+AKM
+
+VSS
+MK14
+M110
+M14
+BM59
+
+USUAS12
+DP12
+S12K 
+M870
+MP133
+
+RPK16
+MG3
+RPD
+M249
+EVOLYS
+
+G18C
+沙漠之鹰
+M300
+F57
+MP9
+
+验证原型 RPG
+实验型 RPG
+T13 狙击榴
+验证原型 MPX
+验证原型 VSS
+
+SJ16
+AR30
+M24
+AX50
+莫辛纳甘
+
+§d［T79］§r
+§d［MP5］§r
+§d［Vector9］§r
+§d［MPX］§r
+§d［P90］§r
+
+§d［H416］§r
+§d［FAL］§r
+§d［M4A1］§r
+§d［AEK］§r
+§d［AKM］§r
+
+§d［VSS］§r
+§d［MK14］§r
+§d［M110］§r
+§d［M14］§r
+§d［BM59］§r
+
+§d［USAS12］§r
+§d［DP12］§r
+§d［S12K］§r
+§d［M870］§r
+§d［MP133］§r
+
+§d［RPK16］§r
+§d［MG3］§r
+§d［RPD］§r
+§d［M249］§r
+§d［EVOLYS］§r
+
+§d［G18C］§r
+§d［沙漠之鹰］§r
+§d［M300］§r
+§d［F57］§r
+§d［MP9］§r
+
+§d［验证原型 RPG］§r
+§d［实验型 RPG］§r
+§d［T13 狙击榴］§r
+§d［验证原型 MPX］§r
+§d［验证原型 VSS］§r
+
+§d［SJ16］§r
+§d［AR30］§r
+§d［M24］§r
+§d［AX50］§r
+§d［莫辛纳甘］§r

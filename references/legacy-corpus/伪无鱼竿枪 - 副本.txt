@@ -1,0 +1,411 @@
+scoreboard players remove @e[scores={间隔=1..}] 间隔 1
+
+testfor @e[type=fishing_hook]
+
+execute at @e[type=fishing_hook] as @p if score @s zd matches 1.. unless score @s 间隔 matches 1.. run scoreboard players operation @s 连发备份 = @s 连发
+
+stopsound @a random.bow
+
+execute at @e[type=fishing_hook] as @p unless score @s zd matches 1.. run tellraw @s {"rawtext":[{"text":"§d\u25c1\u255f§u\u25b7\u27a4 §cNot enough bullets."}]}
+
+execute at @e[type=fishing_hook] as @p unless score @s zd matches 1.. run /playsound fire.ignite @a[r=20] ~~~ 17024 1.3 17024
+
+kill @e[type=fishing_hook]
+
+testfor @e[scores={连发备份=1..}]
+
+setblock ~1 ~ ~ chain_command_block ["conditional_bit"=false,"facing_direction"=5]
+
+setblock ~-1~~ air []
+
+execute as @a[scores={连发备份=1..,换弹=1..}] run scoreboard players set @s 换弹 0
+
+execute as @e[scores={连发备份=1..}] if score @s 连发备份 > @s zd run scoreboard players operation @s 连发备份 = @s zd
+
+execute as @e[scores={连发备份=1..,弹丸=1..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=2..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=3..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=4..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=5..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=6..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=7..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+
+execute as @e[scores={连发备份=1..,弹丸=8..}] at @s run summon xp_orb ^^^1.45 facing ^^^1000
+execute as @e[scores={连发备份=1..,弹丸=1..}] at @s positioned ^^^1.45 as @e[r=1,type=xp_orb] at @s run tp ~~500~
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run tag @e[r=1,type=xp_orb] add 子弹
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] uid = @s uid
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players random @e[r=1,tag=子弹] 水平 -10000 10000
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players random @e[r=1,tag=子弹] 垂直 -10000 10000
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 伤害 = @s 伤害
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] uid = @s uid
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 射程备份 = @s 射程
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 粒子 = @s 粒子
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 队伍uid = @s 队伍uid
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 粒子2 = @s 粒子2
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 垂直 /= @s 垂直
+
+execute as @e[scores={连发备份=1..}] at @s positioned ~~500~ positioned ^^^1.45 run scoreboard players operation @e[r=1,tag=子弹] 水平 /= @s 水平
+
+execute as @e[scores={连发备份=1..}] at @s if entity @s[dy=0,y=~1.48] unless entity @s[dy=0,y=~1.52] positioned ~~500~ positioned ^^^1.45 as @e[r=1,tag=子弹] at @s run tp ~~-0.36~
+
+execute as @e[scores={连发备份=1..,枪口=1}] at @s anchored eyes positioned ^^^1 run particle minecraft:blue_flame_particle ~~~
+
+execute as @e[scores={连发备份=1..,枪口=2}] at @s anchored eyes positioned ^^^1 positioned ~~-0.9~ run particle minecraft:large_explosion ~~~
+
+execute as @e[scores={连发备份=1..,枪口=3}] at @s anchored eyes positioned ^^^1 run particle minecraft:basic_flame_particle ~~~
+
+execute as @e[scores={连发备份=1..,枪口=4}] at @s anchored eyes positioned ^^^1 run particle minecraft:sparkler_emitter ~~~
+
+execute as @e[scores={连发备份=1..,枪口=5}] at @s anchored eyes positioned ^^^1 run  particle minecraft:colored_flame_particle ~~~
+
+execute as @e[scores={连发备份=1..,枪口=6}] at @s anchored eyes positioned ^^^1 run /particle minecraft:basic_smoke_particle ~~~
+
+execute as @a[scores={连发备份=1..,后坐力=32..}] run camerashake add @s 0.32 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=32..}] run scoreboard players remove @s 后坐力 32
+
+execute as @a[scores={连发备份=1..,后坐力=16..}] run camerashake add @s 0.16 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=16..}] run scoreboard players remove @s 后坐力 16
+
+execute as @a[scores={连发备份=1..,后坐力=8..}] run camerashake add @s 0.08 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=8..}] run scoreboard players remove @s 后坐力 8
+
+execute as @a[scores={连发备份=1..,后坐力=4..}] run camerashake add @s 0.04 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=4..}] run scoreboard players remove @s 后坐力 4
+
+execute as @a[scores={连发备份=1..,后坐力=2..}] run camerashake add @s 0.02 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=2..}] run scoreboard players remove @s 后坐力 2
+
+execute as @a[scores={连发备份=1..,后坐力=1..}] run camerashake add @s 0.01 0.2 rotational
+
+execute as @a[scores={连发备份=1..,后坐力=1..}] run scoreboard players remove @s 后坐力 1
+
+execute as @e[scores={连发备份=1..,playsound=1}] at @s run /playsound mob.blaze.hit @a[r=50] ~ ~ ~ 0.8 1.5 0.8
+
+execute as @e[scores={连发备份=1..,playsound=1}] at @s run /playsound cauldron.explode @a[r=50] ~ ~ ~ 1 6 1
+
+execute as @e[scores={连发备份=1..,playsound=1}] at @s run playsound crossbow.shoot @a[r=50] ~ ~ ~ 1 4 1
+
+execute as @e[scores={连发备份=1..,playsound=1}] at @s run /playsound cauldron.explode @a[r=50] ~ ~ ~ 1 2.2
+
+execute as @e[scores={连发备份=1..,playsound=2}] at @s run playsound mob.irongolem.hit @a[r=50] ~~~ 100 1.5 100
+
+execute as @e[scores={连发备份=1..,playsound=2}] at @s run playsound mob.irongolem.hit @a[r=50] ~~~ 100 1.5 100
+
+execute as @e[scores={连发备份=1..,playsound=2}] at @s run playsound mob.blaze.shoot @a[r=50] ~~~ 100 2 100
+
+execute as @e[scores={连发备份=1..,playsound=3}] at @s run playsound camera.take_picture @a[r=30] ~~~ 100 1.5 100
+
+execute as @e[scores={连发备份=1..,playsound=3}] at @s run /playsound random.explode @a[r=50] ~~~ 1 3
+
+execute as @e[scores={连发备份=1..,playsound=4}] at @s run playsound mob.blaze.hit @a[r=50] ~~~ 100 3 100
+
+execute as @e[scores={连发备份=1..,playsound=4}] at @s run playsound crossbow.shoot @a[r=50] ~~~ 100 3 100
+
+execute as @e[scores={连发备份=1..,playsound=5}] at @s run playsound crossbow.shoot @a[r=50] ~~~ 1 1
+
+execute as @e[scores={连发备份=1..,playsound=5}] at @s run /playsound random.explode @a[r=50] ~~~ 100 3.95
+
+execute as @e[scores={连发备份=1..,playsound=6}] at @s run playsound cauldron.explode @a[r=50] ~~~ 1 6
+
+execute as @e[scores={连发备份=1..,playsound=6}] at @s run playsound crossbow.shoot @a[r=50] ~~~ 1 1.5
+
+execute as @e[scores={连发备份=1..,playsound=6}] at @s run /playsound random.explode @a[r=50] ~~~ 100 3.5
+
+execute as @e[scores={连发备份=1..,playsound=7}] at @s run /playsound mob.blaze.hit @a[r=50] ~ ~ ~ 0.8 1.5 0.8
+
+execute as @e[scores={连发备份=1..,playsound=7}] at @s run playsound crossbow.shoot @a[r=50] ~ ~ ~ 1 4 1
+
+execute as @e[scores={连发备份=1..,playsound=8}] at @s run /playsound mob.irongolem.hit @a[r=50] ~~~ 1 0.25
+
+execute as @e[scores={连发备份=1..,playsound=8}] at @s run /playsound random.explode @a[r=50] ~ ~ ~ 1 2
+
+execute as @e[scores={连发备份=1..,playsound=9}] at @s run /playsound mob.blaze.shoot @a[r=50] ~~~ 1 2
+
+execute as @e[scores={连发备份=1..,playsound=9}] at @s run /playsound item.trident.return @a[r=50] ~~~ 1 2
+
+execute as @e[scores={连发备份=1..,playsound=10}] at @s run playsound mob.skeleton.step @a[r=50] ~~~ 1 1.3
+
+execute as @e[scores={连发备份=1..,playsound=10}] at @s run playsound random.explode @a[r=50] ~~~ 1 8 0.7
+
+execute as @e[scores={连发备份=1..,playsound=10}] at @s run playsound mob.irongolem.hit @a[r=50] ~~~ 1 2 0.7
+
+execute as @e[scores={连发备份=1..,playsound=10}] at @s run playsound random.explode @a[r=50] ~~~ 1 5 0.7
+
+execute as @e[scores={连发备份=1..,playsound=11}] at @s run /playsound mob.blaze.shoot @a[r=50] ~~~ 1 2.5
+
+execute as @e[scores={连发备份=1..,playsound=12}] at @s run /playsound mob.irongolem.hit @a[r=50] ~~~ 1 0.25
+
+execute as @e[scores={连发备份=1..,playsound=12}] at @s run /playsound firework.blast @a[r=50] ~~~ 1 0.2
+
+execute as @e[scores={连发备份=1..,playsound=13}] at @s run playsound cauldron.explode @a[r=50] ~ ~ ~ 1 2 1
+
+execute as @e[scores={连发备份=1..,playsound=13}] at @s run playsound ambient.weather.lightning.impact @a[r=50] ~ ~ ~ 0.8 6 0.8
+
+execute as @e[scores={连发备份=1..,playsound=13}] at @s run playsound crossbow.shoot @a[r=50] ~ ~ ~ 1 2 1
+
+execute as @e[scores={连发备份=1..,playsound=14}] at @s run playsound mob.skeleton.step @a[r=50] ~~~ 1 1.3
+
+execute as @e[scores={连发备份=1..,playsound=14}] at @s run playsound random.explode @a[r=50] ~~~ 1 10 0.7
+
+execute as @e[scores={连发备份=1..,playsound=14}] at @s run playsound mob.irongolem.hit @a[r=50] ~~~ 1 2 0.7
+
+execute as @e[scores={连发备份=1..,playsound=14}] at @s run playsound mob.irongolem.hit @a[r=50] ~~~ 1 2 0.7
+
+execute as @e[scores={连发备份=1..,playsound=15}] at @s run /playsound mob.shulker.shoot @a[r=50] ~~~ 0.9 3
+
+execute as @e[scores={连发备份=1..,playsound=15}] at @s run /playsound random.explode @a[r=50] ~~~ 0.2 10 0.1
+
+execute as @e[scores={连发备份=1..,playsound=15}] at @s run /playsound firework.blast @a[r=50] ~~~ 0.6 0.27
+
+/effect @e[scores={缓慢=1,连发备份=1..}] slowness 1 0 true
+
+/effect @e[scores={缓慢=2,连发备份=1..}] slowness 1 1 true
+
+/effect @e[scores={缓慢=3,连发备份=1..}] slowness 1 2 true
+
+/effect @e[scores={缓慢=4,连发备份=1..}] slowness 1 3 true
+
+/effect @e[scores={缓慢=5,连发备份=1..}] slowness 1 4 true
+
+execute as @e[scores={连发备份=1..}] run scoreboard players operation @s 间隔 = @s 开枪间隔
+
+scoreboard players remove @e[scores={连发备份=1..}] zd 1
+
+scoreboard players remove @e[scores={连发备份=1..}] 连发备份 1
+
+scoreboard players add @e[tag=子弹] 射程备份 0
+execute as @e[tag=子弹,scores={水平=512..}] at @s run tp ~~~~5.12
+
+scoreboard players remove @e[tag=子弹,scores={水平=512..}] 水平 512
+
+execute as @e[tag=子弹,scores={水平=256..}] at @s run tp ~~~~2.56
+
+scoreboard players remove @e[tag=子弹,scores={水平=256..}] 水平 256
+
+scoreboard players remove @e[tag=子弹,scores={水平=256..}] 水平 256
+
+execute as @e[tag=子弹,scores={水平=128..}] at @s run tp ~~~~1.28
+
+scoreboard players remove @e[tag=子弹,scores={水平=128..}] 水平 128
+
+execute as @e[tag=子弹,scores={水平=64..}] at @s run tp ~~~~0.64
+
+scoreboard players remove @e[tag=子弹,scores={水平=64..}] 水平 64
+
+execute as @e[tag=子弹,scores={水平=32..}] at @s run tp ~~~~0.32
+
+scoreboard players remove @e[tag=子弹,scores={水平=32..}] 水平 32
+
+execute as @e[tag=子弹,scores={水平=16..}] at @s run tp ~~~~0.16
+
+scoreboard players remove @e[tag=子弹,scores={水平=16..}] 水平 16
+
+execute as @e[tag=子弹,scores={水平=8..}] at @s run tp ~~~~0.08
+
+scoreboard players remove @e[tag=子弹,scores={水平=8..}] 水平 8
+
+execute as @e[tag=子弹,scores={水平=4..}] at @s run tp ~~~~0.04
+
+scoreboard players remove @e[tag=子弹,scores={水平=4..}] 水平 4
+
+execute as @e[tag=子弹,scores={水平=2..}] at @s run tp ~~~~0.02
+
+scoreboard players remove @e[tag=子弹,scores={水平=2..}] 水平 2
+
+execute as @e[tag=子弹,scores={水平=1..}] at @s run tp ~~~~0.01
+
+scoreboard players remove @e[tag=子弹,scores={水平=1..}] 水平 1
+
+execute as @e[tag=子弹,scores={水平=..-512}] at @s run tp ~~~~-5.12
+
+scoreboard players add @e[tag=子弹,scores={水平=..-512}] 水平 512
+
+execute as @e[tag=子弹,scores={水平=..-256}] at @s run tp ~~~~-2.56
+
+scoreboard players add @e[tag=子弹,scores={水平=..-256}] 水平 256
+
+execute as @e[tag=子弹,scores={水平=..-128}] at @s run tp ~~~~-1.28
+
+scoreboard players add @e[tag=子弹,scores={水平=..-128}] 水平 128
+
+execute as @e[tag=子弹,scores={水平=..-64}] at @s run tp ~~~~-0.64
+
+scoreboard players add @e[tag=子弹,scores={水平=..-64}] 水平 64
+
+execute as @e[tag=子弹,scores={水平=..-32}] at @s run tp ~~~~-0.32
+
+scoreboard players add @e[tag=子弹,scores={水平=..-32}] 水平 32
+
+execute as @e[tag=子弹,scores={水平=..-16}] at @s run tp ~~~~-0.16
+
+scoreboard players add @e[tag=子弹,scores={水平=..-16}] 水平 16
+
+execute as @e[tag=子弹,scores={水平=..-8}] at @s run tp ~~~~-0.08
+
+scoreboard players add @e[tag=子弹,scores={水平=..-8}] 水平 8
+
+execute as @e[tag=子弹,scores={水平=..-4}] at @s run tp ~~~~-0.04
+
+scoreboard players add @e[tag=子弹,scores={水平=..-4}] 水平 4
+
+execute as @e[tag=子弹,scores={水平=..-2}] at @s run tp ~~~~-0.02
+
+scoreboard players add @e[tag=子弹,scores={水平=..-2}] 水平 2
+
+execute as @e[tag=子弹,scores={水平=..-1}] at @s run tp ~~~~-0.01
+
+scoreboard players add @e[tag=子弹,scores={水平=..-1}] 水平 1
+
+execute as @e[tag=子弹,scores={垂直=512..}] at @s run tp ~~~~~5.12
+
+scoreboard players remove @e[tag=子弹,scores={垂直=512..}] 垂直 512
+
+execute as @e[tag=子弹,scores={垂直=256..}] at @s run tp ~~~~~2.56
+
+execute as @e[tag=子弹,scores={垂直=128..}] at @s run tp ~~~~~1.28
+
+scoreboard players remove @e[tag=子弹,scores={垂直=128..}] 垂直 128
+
+execute as @e[tag=子弹,scores={垂直=64..}] at @s run tp ~~~~~0.64
+
+scoreboard players remove @e[tag=子弹,scores={垂直=64..}] 垂直 64
+
+execute as @e[tag=子弹,scores={垂直=32..}] at @s run tp ~~~~~0.32
+
+scoreboard players remove @e[tag=子弹,scores={垂直=32..}] 垂直 32
+
+execute as @e[tag=子弹,scores={垂直=16..}] at @s run tp ~~~~~0.16
+
+scoreboard players remove @e[tag=子弹,scores={垂直=16..}] 垂直 16
+
+execute as @e[tag=子弹,scores={垂直=8..}] at @s run tp ~~~~~0.08
+
+scoreboard players remove @e[tag=子弹,scores={垂直=8..}] 垂直 8
+
+execute as @e[tag=子弹,scores={垂直=4..}] at @s run tp ~~~~~0.04
+
+scoreboard players remove @e[tag=子弹,scores={垂直=4..}] 垂直 4
+
+execute as @e[tag=子弹,scores={垂直=2..}] at @s run tp ~~~~~0.02
+
+scoreboard players remove @e[tag=子弹,scores={垂直=2..}] 垂直 2
+
+execute as @e[tag=子弹,scores={垂直=1..}] at @s run tp ~~~~~0.01
+
+scoreboard players remove @e[tag=子弹,scores={垂直=1..}] 垂直 1
+
+execute as @e[tag=子弹,scores={垂直=..-512}] at @s run tp ~~~~~-5.12
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-512}] 垂直 512
+
+execute as @e[tag=子弹,scores={垂直=..-256}] at @s run tp ~~~~~-2.56
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-256}] 垂直 256
+
+execute as @e[tag=子弹,scores={垂直=..-128}] at @s run tp ~~~~~-1.28
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-128}] 垂直 128
+
+execute as @e[tag=子弹,scores={垂直=..-64}] at @s run tp ~~~~~-0.64
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-64}] 垂直 64
+
+execute as @e[tag=子弹,scores={垂直=..-32}] at @s run tp ~~~~~-0.32
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-32}] 垂直 32
+
+execute as @e[tag=子弹,scores={垂直=..-16}] at @s run tp ~~~~~-0.16
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-16}] 垂直 16
+
+execute as @e[tag=子弹,scores={垂直=..-8}] at @s run tp ~~~~~-0.08
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-8}] 垂直 8
+
+execute as @e[tag=子弹,scores={垂直=..-4}] at @s run tp ~~~~~-0.04
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-4}] 垂直 4
+
+execute as @e[tag=子弹,scores={垂直=..-2}] at @s run tp ~~~~~-0.02
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-2}] 垂直 2
+
+execute as @e[tag=子弹,scores={垂直=..-1}] at @s run tp ~~~~~-0.01
+
+scoreboard players add @e[tag=子弹,scores={垂直=..-1}] 垂直 1
+
+execute as @e[tag=子弹,scores={射程备份=0..}] at @s positioned ~~-498.5~ positioned ^^^-1 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 0
+
+execute as @e[tag=子弹,scores={射程备份=0..}] at @s positioned ~~-498.5~ positioned ^^^ unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 0
+
+execute as @e[tag=子弹,scores={射程备份=1..}] at @s positioned ~~-498.5~ positioned ^^^1 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 1
+
+execute as @e[tag=子弹,scores={射程备份=2..}] at @s positioned ~~-498.5~ positioned ^^^2 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 2
+
+execute as @e[tag=子弹,scores={射程备份=3..}] at @s positioned ~~-498.5~ positioned ^^^3 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 3
+
+execute as @e[tag=子弹,scores={射程备份=4..}] at @s positioned ~~-498.5~ positioned ^^^4 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 4
+
+execute as @e[tag=子弹,scores={射程备份=5..}] at @s positioned ~~-498.5~ positioned ^^^5 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 5
+
+execute as @e[tag=子弹,scores={射程备份=6..}] at @s positioned ~~-498.5~ positioned ^^^6 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 6
+
+execute as @e[tag=子弹,scores={射程备份=7..}] at @s positioned ~~-498.5~ positioned ^^^7 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 7
+
+execute as @e[tag=子弹,scores={射程备份=8..}] at @s positioned ~~-498.5~ positioned ^^^8 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 8
+
+execute as @e[tag=子弹,scores={射程备份=9..}] at @s positioned ~~-498.5~ positioned ^^^9 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 9
+
+execute as @e[tag=子弹,scores={射程备份=10..}] at @s positioned ~~-498.5~ positioned ^^^10 unless block ^^^ air unless block ^^^ scaffolding unless block ^^^ ladder unless block ^^^ large_fern unless block ^^^ yellow_flower unless block ^^^ double_plant unless block ^^^ red_flower unless block ^^^ iron_bars unless block ^^^ rail unless block ^^^ sapling unless block ^^^ torch unless block ^^^ redstone_torch unless block ^^^ soul_torch unless block ^^^ water unless block ^^^ lava unless block ^^^ tripwire_hook unless block ^^^ carpet unless block ^^^ lever unless block ^^^ spruce_button unless block ^^^wooden_button unless block ^^^ stone_button unless block ^^^ bamboo_button unless block ^^^ crimson_button unless block ^^^ dark_oak_button unless block ^^^warped_button unless block ^^^ web unless block ^^^ trapdoor unless block ^^^ wall_banner unless block ^^^ unpowered_repeater unless block ^^^ unpowered_comparator unless block ^^^ redstone_wire unless block ^^^ standing_banner unless block ^^^ wooden_door unless block ^^^ iron_door unless block ^^^ spruce_door unless block ^^^ dark_oak_door unless block ^^^ chain run scoreboard players set @s 射程备份 10
+
+execute as @e[tag=子弹,scores={射程备份=1..}] at @s positioned ^^^ positioned ~~-500.5~ at @e[r=1.5,c=1,type=!item] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players operation @e[r=1.5,c=1,type=!item] 攻击uid = @s uid
+
+execute as @e[tag=子弹,scores={射程备份=1..}] at @s positioned ^^^ positioned ~~-500.5~ at @e[r=1.5,c=1,type=!item] unless score @e[c=1] 队伍uid = @s 队伍uid run scoreboard players set @s 射程备份 0
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=1..}] at @s positioned ^^^ run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=2..}] at @s positioned ^^^1 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=3..}] at @s positioned ^^^2 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=4..}] at @s positioned ^^^3 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=5..}] at @s positioned ^^^4 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=6..}] at @s positioned ^^^5 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=7..}] at @s positioned ^^^6 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=8..}] at @s positioned ^^^7 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=9..}] at @s positioned ^^^8 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={粒子=1,射程备份=10..}] at @s positioned ^^^9 run particle minecraft:endrod ~~-498.5~
+
+execute as @e[tag=子弹,scores={受伤=1..}] at @s at @e[scores={攻击uid=1..}] if score @e[c=1] 攻击uid = @s uid run damage @e[c=1] 0 override
+
+scoreboard players reset @e[scores={攻击uid=1..}] xuid
+
+kill @e[tag=子弹]

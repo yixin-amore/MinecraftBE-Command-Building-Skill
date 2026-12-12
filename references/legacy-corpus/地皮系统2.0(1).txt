@@ -1,0 +1,153 @@
+[聊天框输入]
+/scoreboard objectives add 地x dummy
+
+/scoreboard objectives add 地z dummy
+
+/scoreboard objectives add 地x1 dummy
+
+/scoreboard objectives add 地z1 dummy
+
+/scoreboard objectives add 保护a dummy
+
+/scoreboard objectives add 保护b dummy
+
+/scoreboard players set "坐标x" 地x 0
+
+/scoreboard players set "坐标z" 地z 0
+
+———划分线———
+
+［玩家触发指令］
+tag @p add 地皮
+
+———划分线———
+[第一条循环 
+其他全部连锁 无条件 常开 0延迟]
+
+execute @a[tag=地皮] ~~~ tag @s[tag=!已创建] add 创建
+
+execute @a[tag=创建] ~~~ scoreboard players operation @s 地x = "坐标x" 地x
+
+execute @a[tag=创建] ~~~ scoreboard players add "坐标x" 地x 1
+
+execute @a[tag=创建] ~~~ scoreboard players operation @s 地z = "坐标z" 地z
+
+execute @a[tag=创建,scores={地x=101..}] ~~~ scoreboard players add "坐标z" 地z 1
+
+execute @a[tag=创建,scores={地x=101..}] ~~~ scoreboard players operation @s 地z = "坐标z" 地z
+
+execute @a[tag=创建,scores={地x=101..}] ~~~ scoreboard players set "坐标x" 地x 0
+
+execute @a[tag=创建,scores={地x=101..}] ~~~ scoreboard players set @s 地x 0
+
+execute @a[tag=地皮] ~~~ scoreboard players operation @s 地x1 = @s 地x
+
+execute @a[tag=地皮] ~~~ scoreboard players operation @s 地z1 = @s 地z
+
+tag @a[tag=创建] add 已创建
+
+[地皮初始坐标 传送几起点设置 此条重点]
+tp @a[tag=地皮] <坐标>
+
+effect @a[tag=地皮] levitation 2 0 true
+
+tag @a[tag=地皮] remove 地皮
+
+[二分法运算部分]
+
+execute @a[scores={地x1=64..}] ~ ~ ~ tp @s  ~6400 ~ ~
+
+scoreboard players remove @a[scores={地x1=64..}] 地x1 64
+
+execute @a[scores={地x1=32..}] ~ ~ ~ tp @s  ~3200 ~ ~
+
+scoreboard players remove @a[scores={地x=32..}] 地x1 32
+
+execute @a[scores={地x1=16..}] ~ ~ ~ tp @s  ~1600 ~ ~
+
+scoreboard players remove @a[scores={地x1=16..}] 地x1 16
+
+execute @a[scores={地x1=8..}] ~ ~ ~ tp @s  ~800 ~ ~
+
+scoreboard players remove @a[scores={地x1=8..}] 地x1 8
+
+execute @a[scores={地x1=4..}] ~ ~ ~ tp @s  ~400 ~ ~
+
+scoreboard players remove @a[scores={地x1=4..}] 地x1 4
+
+execute @a[scores={地x1=2..}] ~ ~ ~ tp @s  ~200 ~ ~
+
+scoreboard players remove @a[scores={地x1=2..}] 地x1 2
+
+execute @a[scores={地x1=1..}] ~ ~ ~ tp @s  ~100 ~ ~
+
+scoreboard players remove @a[scores={地x1=1..}] 地x1 1
+
+execute @a[scores={地z1=2048..}] ~ ~ ~ tp @s  ~ ~ ~204800
+
+scoreboard players remove @a[scores={地z1=2048..}] 地z1 2048
+
+execute @a[scores={地z1=1024..}] ~ ~ ~ tp @s  ~ ~ ~102400
+
+scoreboard players remove @a[scores={地z1=1024..}] 地z1 1024
+
+execute @a[scores={地z1=512..}] ~ ~ ~ tp @s  ~ ~ ~51200
+
+scoreboard players remove @a[scores={地z1=512..}] 地z1 512
+
+execute @a[scores={地z1=256..}] ~ ~ ~ tp @s  ~ ~ ~25600
+
+scoreboard players remove @a[scores={地z1=256..}] 地z1 256
+
+execute @a[scores={地z1=128..}] ~ ~ ~ tp @s  ~ ~ ~12800
+
+scoreboard players remove @a[scores={地z1=128..}] 地z1 128
+
+execute @a[scores={地z1=64..}] ~ ~ ~ tp @s  ~ ~ ~6400
+
+scoreboard players remove @a[scores={地z1=64..}] 地z1 64
+
+execute @a[scores={地z1=32..}] ~ ~ ~ tp @s  ~ ~ ~3200
+
+scoreboard players remove @a[scores={地z1=32..}] 地z1 32
+
+execute @a[scores={地z1=16..}] ~ ~ ~ tp @s  ~ ~ ~1600
+
+scoreboard players remove @a[scores={地z1=16..}] 地z1 16
+
+execute @a[scores={地z1=8..}] ~ ~ ~ tp @s  ~ ~ ~800
+
+scoreboard players remove @a[scores={地z1=8..}] 地z1 8
+
+execute @a[scores={地z1=4..}] ~ ~ ~ tp @s  ~ ~ ~400
+
+scoreboard players remove @a[scores={地z1=4..}] 地z1 4
+
+execute @a[scores={地z1=2..}] ~ ~ ~ tp @s  ~ ~ ~200
+
+scoreboard players remove @a[scores={地z1=2..}] 地z1 2
+
+execute @a[scores={地z1=1..}] ~ ~ ~ tp @s  ~ ~ ~100
+
+scoreboard players remove @a[scores={地z1=1..}] 地z1 1
+
+execute @a[scores={地x1=0,地z1=0},tag=创建] ~~~ structure load 地皮 ~-32 ~-3 ~-32
+
+execute @a[scores={地x1=0,地z1=0},tag=创建] ~~~ structure load 地皮保护 ~~~
+
+execute @a[scores={地x1=0,地z1=0},tag=创建] ~~~ scoreboard players add "保护" 保护a 1
+
+execute @a[scores={地x1=0,地z1=0},tag=创建] ~~~ scoreboard players operation @s 保护a = "保护" 保护a
+
+scoreboard players add @e[name="地皮保护",type=npc] 保护a 0
+
+tag @a[scores={地x1=0,地z1=0},tag=创建] remove 创建
+
+execute @a ~~~ scoreboard players operation @s 保护b = @s 保护a
+
+execute @e[name="地皮保护",type=npc,scores={保护a=0}] ~~~ scoreboard players operation @s 保护a = "保护" 保护a
+
+execute @e[name="地皮保护",type=npc] ~-40~-500~-40 scoreboard players operation @a[dx=80,dy=1000,dz=80] 保护b -= @s 保护a
+
+[此条将非领地玩家，传送回主城]
+execute @e[name="地皮保护",type=npc,scores={保护a=1..}] ~-40~-500~-40 tp @a[dx=80,dy=1000,dz=80,scores={保护b=!0,地x1=0,地z1=0},m=!1] <坐标>

@@ -412,7 +412,7 @@ effect @e[tag=生物,type=!player] fire_resistance 5 255 true
 
 ## 14. 来源
 
-- 用户提供的 `数据化相关指令合集包`（数据化一~十五、T显、血条、装备、等级、修仙等 99 个文件）。
+- `数据化相关指令合集包`（数据化一~十五、T显、血条、装备、等级、修仙等 99 个文件）。
 - [Minecraft Wiki: Scoreboard](https://minecraft.wiki/w/Scoreboard)（dummy、operation、display slot）。
 - [Microsoft Learn: `/hud`](https://learn.microsoft.com/en-us/minecraft/creator/commands/commands/hud?view=minecraft-bedrock-stable)（HUD 元素/可见性）。
 - [Bedrock Wiki: Rawtext](https://wiki.bedrock.dev/commands/rawtext.html)（`titleraw`/`translate`/`with`）。

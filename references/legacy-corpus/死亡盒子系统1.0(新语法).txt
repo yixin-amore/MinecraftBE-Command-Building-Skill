@@ -1,0 +1,64 @@
+死亡成盒系统1.0(新语法)
+[一个积分板 聊天框输入即可]
+/scoreboard objectives add "死亡数据" dummy
+
+
+⛔【部分1】⛔
+
+scoreboard players add @a "死亡数据" 1
+
+execute as @e[type=player] at @s run scoreboard players reset @s "死亡数据"
+
+execute as @a[scores={死亡数据=1}] at @s run summon minecraft:chest_minecart ~ ~ ~
+
+execute as @a[scores={死亡数据=1}] at @s run tag @e[type=minecraft:chest_minecart,r=1] add 盒子
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1}] at @s run summon hopper_minecart ~ -66 ~
+
+execute as @a[scores={死亡数据=1..}] at @s run tag @a remove 盒子
+ 
+execute as @a[scores={死亡数据=1}] at @s run tp @e[type=item,r=10] ~ -65 ~
+
+tag @e[type=minecraft:hopper_minecart,tag=收集] remove 收集
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子] at @s positioned ~ -66 ~ run tag @e[type=minecraft:hopper_minecart,r=1] add 收集
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子] at @s positioned ~ -66 ~ run tp @e[type=minecraft:hopper_minecart,r=1,tag=收集] ~ -66 ~
+
+execute as @e[type=item,name=运输矿车] at @s positioned ~ -66 ~ run tp @e[type=minecraft:hopper_minecart,r=5,tag=!收集] @s
+
+execute as @e[type=item,name=运输矿车] at @s run kill @e[type=minecraft:hopper_minecart,r=3]
+
+execute as @e[type=item,name=运输矿车] at @s run kill @e[type=item,r=3,name=漏斗矿车]
+
+execute as @e[type=item,name=运输矿车] at @s run kill @s
+
+⛔【部分2】⛔
+[循环 无条件 常开 20延迟]
+execute as @e[type=minecraft:chest_minecart,tag=盒子] at @s run scoreboard players add @s "死亡数据" 1
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子] at @s run particle minecraft:campfire_smoke_particle ~~1~
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子,scores={死亡数据=240..}] at @s positioned ~ -66 ~ run tp @e[type=minecraft:hopper_minecart,r=3] ~~-1000~
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子,scores={死亡数据=240..}] at @s run tp @s ~~-1000~
+
+execute as @e[type=minecraft:chest_minecart,tag=盒子] at @s run tag @a[r=60,tag=!盒子] add 盒子

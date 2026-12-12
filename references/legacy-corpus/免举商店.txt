@@ -1,0 +1,145 @@
+execute as @a[scores={购买=1..}] at @s if block ~ ~-1 ~ emerald_block run execute as @s at @s if block ~ ~-2 ~ barrel run tag @s add 购买
+
+execute as @a[tag=!购买] at @s run scoreboard players add @s 购买 0
+
+replaceitem entity @a[tag=购买,scores={购买=1..}] slot.hotbar 8 destroy keep egg 16 0 {"minecraft:item_lock":{"mode":"lock_in_slot"}}
+
+execute as @e[type=egg] at @s run playsound random.orb @p[r=2,c=1,tag=购买,scores={购买=1..}] ~~~ 1 2
+
+execute as @e[type=egg] at @s run scoreboard players add @p[r=2,c=1,tag=购买,scores={购买=1..}] 菜单cd  1
+
+execute as @a[tag=购买,scores={购买=1..}] at @s run kill @e[type=egg,c=1,r=2]
+
+execute as @a[scores={购买=1..},tag=购买] at @s run titleraw @s actionbar {"rawtext":[{"text":"   §b < -§7 Ｓｔｏｒｅ Ｍｅｎｕ §b->\n §f---------------------------------§7§l"},{"text":"\n §r §3物品原价§r : "},{"score":{"name":"@s","objective":"原价"}},{"text":"\n §r§b 消耗货币§r : "},{"score":{"name":"@s","objective":"购买"}},{"text":"\n §b 购买数量§r : "},{"score":{"name":"@s","objective":"数量"}},{"text":"\n§f---------------------------------"},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=1}]"},{"text":"§f"},{"text":"\n   1       "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=2}]"},{"text":"§f"},{"text":"2       "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=3}]"},{"text":"§f"},{"text":"3"}]}},{"text":"§7\n"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=4}]"},{"text":"§f"},{"text":"   4       "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=5}]"},{"text":"§f"},{"text":"5       "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=6}]"},{"text":"§f"},{"text":"6"}]}},{"text":"§7\n"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=7}]"},{"text":"§f"},{"text":"   7       "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=8}]"},{"text":"§f"},{"text":"8       "}]}},{"text":"§7"},{"translate":"%%2%%3", "with":{"rawtext":[{"selector":"@s[scores={菜单cd=9}]"},{"text":"§f"},{"text":"9"}]}},{"text":"§7\n"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=10}]"},{"text":"§f"},{"text":"  删除    "}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=11}]"},{"text":"§f"},{"text":" 0"}]}},{"text":"§7"},{"translate":"%%2%%3","with":{"rawtext":[{"selector":"@s[scores={菜单cd=12}]"},{"text":"§f"},{"text":"      确定"}]}},{"text":"§7"},{"text":"\n§f---------------------------------\n\n§f"}]}
+
+scoreboard players set @a[scores={菜单cd=14}] 菜单cd 1
+
+execute as @a[tag=!购买,scores={购买=1..}] at @s run tellraw @s {"rawtext":[{"text":"§l>>§r§7请站上绿宝石方块上方"}]}
+
+execute as @a[tag=!购买,scores={购买=1..}] at @s run scoreboard players reset @s 菜单cd
+
+execute as @a[tag=!购买,scores={购买=1..}] at @s run scoreboard players reset @s 数量
+
+execute as @a[tag=!购买,scores={购买=1..}] at @s run scoreboard players reset @s 原价
+
+execute as @a[tag=!购买,scores={购买=1..}] at @s run scoreboard players reset @s 购买
+
+execute as @a[tag=购买,scores={购买=1..}] at @s run scoreboard players add @s 原价 0
+
+execute as @a[tag=购买,scores={购买=1..,原价=0}] at @s run scoreboard players operation @s 原价 = @s 购买
+
+execute as @a[scores={菜单cd=1..11,数量=1},rx=-85] at @s run scoreboard players reset @s 数量
+
+execute as @a[scores={菜单cd=1..10},rx=-85] at @s run scoreboard players operation @s 数量 *= 十 数量
+
+execute as @a[scores={菜单cd=1..9},rx=-85] at @s run scoreboard players operation @s 数量 += @s 菜单cd
+
+execute as @a[scores={菜单cd=1..11},rx=-85] at @s run scoreboard players operation @s 购买 = @s 原价
+
+execute as @a[scores={菜单cd=1..11},rx=-85] at @s run scoreboard players operation @s 购买 *= @s 数量
+
+execute as @a[scores={菜单cd=10},rx=-85] at @s run scoreboard players operation @s 购买 = @s 原价
+
+execute as @a[scores={菜单cd=10},rx=-85] at @s run scoreboard players reset @s 数量
+
+execute as @a[scores={菜单cd=11},rx=-85] at @s run scoreboard players operation @s 数量 *= 十 数量
+
+execute as @a[scores={数量=128..}] at @s run scoreboard players operation @s 购买 = @s 原价
+
+execute as @a[scores={数量=1000..}] at @s run scoreboard players reset @s 数量
+
+execute as @a[scores={菜单cd=12,数量=1..},rx=-85] at @s run scoreboard players operation @s 购买 -= @s 金币
+
+execute as @a[scores={菜单cd=12,购买=1..,数量=1..},rx=-85] at @s run tellraw @s {"rawtext":[{"text":"§l>>§r§c金币不足"}]}
+
+execute as @a[scores={菜单cd=12,购买=1..},rx=-85] at @s run scoreboard players operation @s 购买 = @s 原价
+
+execute as @a[scores={菜单cd=12,购买=1..},rx=-85] at @s run scoreboard players reset @s 数量
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run clone ~ ~-2 ~ ~ ~-2 ~ ~ ~-3 ~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run setblock ~ ~-3 ~ air 0 destroy
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run kill @e[y=~-3,r=2,name=木桶]
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure save 物品1 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure load 物品1 ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure save 物品2 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure load 物品2 ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure save 物品4 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure load 物品4 ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure save 物品8 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s  positioned ~ ~-3 ~ run structure load 物品8 ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s  positioned ~ ~-3 ~ run structure save 物品16 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure load 物品16 ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure save 物品32 ~~~ ~~~
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s positioned ~ ~-3 ~ run structure load 物品32 ~~~
+
+execute as @a[scores={购买=..0,数量=1..},tag=购买] at @s run kill @e[y=~-3,r=1.5,type=item]
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run scoreboard players operation @s 原价 *= @s 数量
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run scoreboard players operation @s 金币 -= @s 原价
+
+execute as @a[scores={购买=..0,菜单cd=12},rx=-85] at @s run scoreboard players reset @s 原价
+
+execute as @a[scores={购买=..0,数量=32..},tag=购买] at @s run structure load 物品32 ~~~
+
+execute as @a[scores={购买=..0,数量=32..},tag=购买] at @s run scoreboard players remove @s 数量 32
+
+execute as @a[scores={购买=..0,数量=16..},tag=购买] at @s run structure load 物品16 ~~~
+
+execute as @a[scores={购买=..0,数量=16..},tag=购买] at @s run scoreboard players remove @s 数量 16
+
+execute as @a[scores={购买=..0,数量=8..},tag=购买] at @s run structure load 物品8 ~~~
+
+execute as @a[scores={购买=..0,数量=8..},tag=购买] at @s run scoreboard players remove @s 数量 8
+
+execute as @a[scores={购买=..0,数量=4..},tag=购买] at @s run structure load 物品4 ~~~
+
+execute as @a[scores={购买=..0,数量=4..},tag=购买] at @s run scoreboard players remove @s 数量 4
+
+execute as @a[scores={购买=..0,数量=2..},tag=购买] at @s run structure load 物品2 ~~~
+
+execute as @a[scores={购买=..0,数量=2..},tag=购买] at @s run scoreboard players remove @s 数量 2
+
+execute as @a[scores={购买=..0,数量=1..},tag=购买] at @s run structure load 物品1 ~~~
+
+execute as @a[scores={购买=..0,数量=1..},tag=购买] at @s run kill @e[y=~-3,r=1.5,type=item]
+
+execute as @a[scores={购买=..0,数量=1..},tag=购买] at @s run scoreboard players remove @s 数量 1
+
+execute as @a[scores={数量=0,购买=..0},tag=购买] at @s run tellraw @s {"rawtext":[{"text":"§d>>§r§7购买成功"}]}
+
+execute as @a[scores={购买=..0,数量=0},tag=购买] at @s run scoreboard players reset @s 购买
+
+execute as @a[scores={数量=0},tag=购买] at @s run scoreboard players reset @s 数量
+
+execute as @a[rxm=85,scores={购买=1..},tag=购买] at @s run scoreboard players reset @s 原价
+
+execute as @a[scores={菜单cd=1..12},rx=-85] at @s run scoreboard players set @s 菜单cd 13
+
+execute as @a[rxm=85,scores={购买=1..}] at @s run scoreboard players reset @s 菜单cd
+
+execute as @a[rxm=85,scores={购买=1..}] at @s run scoreboard players reset @s 数量
+
+execute as @a[rxm=85,scores={购买=1..}] at @s run scoreboard players reset @s 购买
+
+execute as @a[tag=!购买] at @s run scoreboard players add @s 数量 0
+
+execute as @a[tag=!购买,scores={数量=0}] at @s run scoreboard players add @s 数量 1
+
+tag @a[tag=购买] remove 购买
+
+tag @a[scores={数量=2..}] add 购买

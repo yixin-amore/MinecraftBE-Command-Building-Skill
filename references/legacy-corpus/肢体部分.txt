@@ -1,0 +1,50 @@
+execute as @a[scores={uid=1..}] unless score @s menu matches 1.. run titleraw @s actionbar {"rawtext":[{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=31..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=16..30}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=-10000..15}]"},{"text":"§8"}]}},{"text":" \u2588§f "},{"score":{"name":"@s","objective":"headhp"}},{"text":"  §d\u25b7 §f"},{"selector":"@s"},{"text":"  §i["},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=!..40}]"},{"text":"§f状态"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=21..40}]"},{"text":"§f骨折§6I§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=-10000..20}]"},{"text":"§f骨折§cII§r"}]}},{"text":"§i]\n"},{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=31..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=16..30}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=-10000..15}]"},{"text":"§8"}]}},{"text":"\u258d\u2588\u258c §f"},{"score":{"name":"@s","objective":"chesthp"}},{"text":" §8一一一一一一一一一一一一一一一一\n"},{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=31..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=16..30}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=-10000..15}]"},{"text":"§8"}]}},{"text":" \u258d\u258c §f"},{"score":{"name":"@s","objective":"leghp"}},{"text":"  §fAMMO§I"},{"text":" §i- §f"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i<§f"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"score":{"name":"@s","objective":"zd"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i/"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"score":{"name":"@s","objective":"zdmax"}}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=0}]"},{"text":"§i>§r"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={换弹=1..}]"},{"text":"§cReloading..."}]}}]}
+
+tag @e[scores={headhp=..0}] add die
+
+tag @e[scores={chesthp=..0}] add die
+
+testfor @e[tag=die]
+
+camera @a[tag=die] fade time 0 2 0.5 color 0 0 0
+
+title @a[tag=die] title §l
+
+execute as @a[tag=die] run titleraw @s subtitle {"rawtext":[{"text":"§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=21..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=1..20}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=..0}]"},{"text":"§8"}]}},{"text":" \u2588 "},{"text":"
+§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=21..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=1..20}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=..0}]"},{"text":"§8"}]}},{"text":"\u258d\u2588\u258c"},{"text":"
+§a"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=61..80}]"},{"text":"§2"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=21..60}]"},{"text":"§6"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=1..20}]"},{"text":"§c"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=..0}]"},{"text":"§8"}]}},{"text":"\u258d\u258c
+
+§iName §c"},{"selector":"@s"},{"text":"
+§f您在未知的战斗中死亡
+
+"}]}
+
+execute as @a[tag=die] run playsound block.end_portal.spawn @s ~~~ 1 1.25
+
+execute at @a run playsound mob.skeleton.death @p ~~~ 17024 1.25 17024
+
+execute as @e[tag=die] at @s at @e[scores={枪械编号=1..}] if score @e[c=1] uid = @s 死亡id run tellraw @a {"rawtext":[{"text":"§d\u2562\u25b7 §f"},{"selector":"@s"},{"text":" §i被 §f"},{"selector":"@e[c=1]"},{"text":"§i 命中"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={headhp=..0}]"},{"text":"头部"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={chesthp=..0}]"},{"text":"身体"}]}},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={leghp=..0}]"},{"text":"腿部"}]}},{"text":"§c死亡"}]}
+
+execute as @e[tag=die] run scoreboard players operation @s headhp = @s headhpmax
+
+execute as @e[tag=die] run scoreboard players operation @s chesthp = @s chesthpmax
+
+execute as @e[tag=die] run scoreboard players operation @s leghp = @s leghpmax
+
+scoreboard players reset @a[scores={死亡id=1..}] 死亡id
+
+kill @e[tag=die]
+
+tag @e[tag=die] remove die
+
+tag @a[tag=die] remove die
+
+effect @e[scores={leghp=21..40}] slowness 1 3 true
+
+effect @e[scores={leghp=0..20}] slowness 1 5 true
+
+execute as @a at @s anchored feet positioned ~~~ if entity @s[rm=0.05] unless block ~~-0.5~ air run playsound step.wood @a[r=20] ~~~ 1 1.65
+
+execute as @a[scores={leghp=0..20}] at @s anchored feet positioned ~~~ if entity @s[rm=0.05] unless block ~~-0.5~ air run damage @s 0 entity_attack
+
+execute as @a[scores={leghp=0..20}] at @s anchored feet positioned ~~~ if entity @s[rm=0.05] unless block ~~-0.5~ air run scoreboard players remove @s leghp 1

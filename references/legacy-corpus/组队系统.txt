@@ -1,0 +1,112 @@
+testfor @a[scores={menu=5},rx=-88]
+
+execute as @a[scores={menu=5}] unless score @s 申请倒计时 matches 1.. run tag @s add 组队menu
+
+execute as @a[tag=组队menu] at @s run tp @s
+
+scoreboard players set @a[tag=组队menu] menu 21
+
+execute at @a[tag=组队menu] run /playsound random.orb @p ~~~ 1 6
+
+tag @a[tag=组队menu] remove 组队menu
+
+scoreboard players set @a[scores={menu=36..40}] menu 21
+
+execute as @a[scores={menu=21..}] run titleraw @s actionbar {"rawtext":[{"text":"§2\u25c1\u2562 §f组队系统 §2\u255f\u25b7 §8Team-up system.
+\n§f "},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=1}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=1}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=2}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=3}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=4}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=5}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=6}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=7}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=8}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=9}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=10}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=11}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=12}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=13}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=14}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=15}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=16}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=17}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=18}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=19}]"},{"text":"§a"}]}},{"text":"\u2594"},{"text":"§2"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={dh=20}]"},{"text":"§a"}]}}
+
+,{"text":"
+\n§r§a\u258e §i队伍编号§f "},{"score":{"name":" @s","objective":"队伍uid"}},{"text":"\n
+
+§q\u258f\u25c7\u27a4 §i加入其他队伍 §f"},{"score":{"name":"@s","objective":"设置队伍"}},{"text":"
+\n
+ §8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=21}]"},{"text":"§f"}]}},{"text":"1§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=22}]"},{"text":"§f"}]}},{"text":"     2§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=23}]"},{"text":"§f"}]}},{"text":"     3§8"},{"text":"   §2\u258f§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=33}]"},{"text":"§f"}]}},{"text":" 队员查询§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=24}]"},{"text":"§f"}]}},{"text":"
+\n
+ 4§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=25}]"},{"text":"§f"}]}},{"text":"     5§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=26}]"},{"text":"§f"}]}},{"text":"     6§8"},{"text":"   §2\u258f§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=34}]"},{"text":"§f"}]}},{"text":" 申请加入§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=27}]"},{"text":"§f"}]}},{"text":"
+ \n 7§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=28}]"},{"text":"§f"}]}},{"text":"     8§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=29}]"},{"text":"§f"}]}},{"text":"     9§8"},{"text":"   §2\u258f§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=35}]"},{"text":"§f"}]}},{"text":" 退出队伍§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=30}]"},{"text":"§f"}]}},{"text":"
+\n
+清空§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=31}]"},{"text":"§f"}]}},{"text":"   0§8"},{"translate":"%%2","with":{"rawtext":[{"selector":"@s[scores={menu=32}]"},{"text":"§f"}]}},{"text":"     -§8"}]}
+
+execute as @a[scores={menu=21..31,menu=!30},rx=-88] run scoreboard players operation @s 设置队伍 *= 十 定值
+
+execute as @a[scores={menu=21},rx=-88] run scoreboard players add @s 设置队伍 1
+
+execute as @a[scores={menu=22},rx=-88] run scoreboard players add @s 设置队伍 2
+
+execute as @a[scores={menu=23},rx=-88] run scoreboard players add @s 设置队伍 3
+
+execute as @a[scores={menu=24},rx=-88] run scoreboard players add @s 设置队伍 4
+
+execute as @a[scores={menu=25},rx=-88] run scoreboard players add @s 设置队伍 5
+
+execute as @a[scores={menu=26},rx=-88] run scoreboard players add @s 设置队伍 6
+
+execute as @a[scores={menu=27},rx=-88] run scoreboard players add @s 设置队伍 7
+
+execute as @a[scores={menu=28},rx=-88] run scoreboard players add @s 设置队伍 8
+
+execute as @a[scores={menu=29},rx=-88] run scoreboard players add @s 设置队伍 9
+
+execute as @a[scores={menu=30},rx=-88] run scoreboard players set @s 设置队伍 0
+
+execute as @a[scores={menu=32},rx=-88] run scoreboard players operation @s 设置队伍 /= 十 定值
+
+execute at @a[scores={menu=21..32},rx=-88] run playsound hit.amethyst_block @p ~~~ 17024 1.9
+
+execute as @a[scores={menu=21..32},rx=-88] at @s run tp @s
+
+execute as @a[scores={menu=34},rx=-88] at @s at @a[scores={队伍uid=1..}] if score @a[c=1] 队伍uid = @s 设置队伍 run tag @s add 尝试加入
+
+tag @a[tag=尝试加入] remove 尝试加入
+
+testfor @a[scores={menu=33},rx=-88]
+
+execute as @a[scores={menu=33},rx=-88] at @s at @a[scores={队伍uid=1..}] if score @a[c=1] 队伍uid = @s 队伍uid run tellraw @s {"rawtext":[{"text":"§a\u25c7\u27a4 §i队伍成员 §f"},{"selector":"@a[c=1]"}]}
+
+execute at @a[scores={menu=33},rx=-88] run playsound camera.take_picture @p ~~~ 17024 1
+
+execute as @a[scores={menu=33},rx=-88] at @s run tp @s
+
+execute as @a[scores={menu=35},rx=-88] at @s run scoreboard players random @s 队伍uid 10000 99999
+
+execute as @a[scores={menu=35},rx=-88] run title @s title §l
+
+execute as @a[scores={menu=35},rx=-88] run title @s subtitle §i< §8！ §f队伍已变更 §i>
+
+execute at @a[scores={menu=35},rx=-88] run /playsound respawn_anchor.deplete @p ~~~ 1 3
+
+execute as @a[scores={menu=35},rx=-88] at @s run tp @s
+
+testfor @a[scores={申请倒计时=1..}]
+
+execute as @a[scores={申请倒计时=1..}] run tellraw @s {"rawtext":[{"text":"§l§2| §r§f申请倒计时 §l§a"},{"score":{"name":" @s","objective":"申请倒计时"}}]}
+
+execute at @a[scores={申请倒计时=1..}] run playsound note.hat @p ~~~ 17024 1.25
+
+scoreboard players remove @a[scores={申请倒计时=1..}] 申请倒计时 1
+
+execute as @a[scores={申请=1..}] at @a[scores={申请倒计时=1..}] if score @a[c=1] 设置队伍 = @s 队伍uid run tag @s add 申请中
+
+scoreboard players set @a[tag=!申请中,scores={申请=1..}] 申请 0
+
+tag @a[tag=申请中] remove 申请中
+
+execute as @a[scores={申请=1..},hasitem={item=experience_bottle,location=slot.weapon.mainhand}] at @s if entity @s[dy=0,y=~1.48] unless entity @s[dy=0,y=~1.52] run tag @s add 申请通过
+
+execute as @a[tag=申请通过] at @s at @a[scores={申请倒计时=1..}] if score @a[c=1] 设置队伍 = @s 队伍uid run tag @a[c=1] add 加入队伍
+
+execute as @a[tag=加入队伍] run scoreboard players operation @s 队伍uid = @s 设置队伍
+
+execute as @a[tag=加入队伍] run scoreboard players reset @s 设置队伍
+
+execute as @a[tag=加入队伍] at @a[scores={队伍uid=1..}] if score @a[c=1] 队伍uid = @s 队伍uid run tellraw @a[c=1] {"rawtext":[{"text":"§a\u2562\u25b7 §f"},{"selector":"@s"},{"text":" §i加入了队伍."}]}
+
+execute as @a[tag=加入队伍] at @a[scores={队伍uid=1..}] if score @a[c=1] 队伍uid = @s 队伍uid run playsound mob.evocation_illager.prepare_wololo @p ~~~ 17024 1
+
+execute as @a[tag=加入队伍] at @a[scores={队伍uid=1..}] if score @a[c=1] 队伍uid = @s 队伍uid run playsound random.door_open @p ~~~ 17024 1
+
+scoreboard players set @a[tag=加入队伍] 申请倒计时 0
+
+tag @a[tag=加入队伍] remove 加入队伍
+
+tag @a[tag=申请通过] remove 申请通过

@@ -1,0 +1,877 @@
+枪械模板3.0，只提供参考，切勿照抄，有很多的东西要自己去定义与修改，以下内容，我自己用的模板
+
+积分板
+/scoreboard objectives add qx种类 dummy
+/scoreboard objectives add 射击 dummy
+/scoreboard objectives add 射击a dummy
+/scoreboard objectives add 伤害 dummy
+/scoreboard objectives add 伤害a dummy
+/scoreboard objectives add 射程 dummy
+/scoreboard objectives add 换弹 dummy
+/scoreboard objectives add 弹夹 dummy
+/scoreboard objectives add 弹夹● dummy
+/scoreboard objectives add 红点 dummy
+/scoreboard objectives add 状态 dummy
+/scoreboard objectives add 状态a dummy
+/scoreboard objectives add 头部 dummy
+/scoreboard objectives add 身躯 dummy
+/scoreboard objectives add 腿部 dummy
+/scoreboard objectives add 绷带 dummy
+—————————划分线––––––––––
+[第一个循环，其他全部连锁，无条件，常开]
+[积分板激活]
+scoreboard players add @a qx种类 0
+
+scoreboard players add @a[scores={qx种类=0}] qx种类 1
+
+scoreboard players add @a 弹夹● 0
+
+<［预留更新空位x10］>
+
+[开枪标签]♥
+execute @e[type=minecraft:fishing_hook] ~~~ tag @a[scores={弹夹=1..,射击a=0},r=2,hasitem={item=fishing_rod,location=slot.weapon.mainhand}] add 射击
+
+execute @e[type=minecraft:fishing_hook] ~~~ tag @a[scores={弹夹=1..,射击a=0},r=2,hasitem={item=fishing_rod,location=slot.weapon.mainhand}] add 射击a
+
+execute @e[type=minecraft:fishing_hook] ~~~ scoreboard players add @a[scores={弹夹=1..,射击a=0},r=2,hasitem={item=fishing_rod,location=slot.weapon.mainhand}] 射击a 1
+
+scoreboard players add @a 弹夹 0
+
+[换弹开始部分]♥
+scoreboard players set @a[scores={qx种类=●,弹夹●=!●..,换弹=0},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] 换弹 101
+
+<［预留更新空位x10］>
+
+scoreboard players remove @a[scores={换弹=1..},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] 换弹 1
+
+<［预留更新空位x10］>
+
+[换弹完毕部分]♥
+
+scoreboard players set @a[scores={qx种类=●,弹夹●=!●..,换弹=2},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] 弹夹● ●
+
+<［预留更新空位x10］>
+
+execute @a[scores={换弹=2},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] ~~~ playsound armor.equip_gold @a[r=10] ~ ~ ~
+
+<［预留更新空位x10］>
+
+[换弹结尾]♥
+
+scoreboard players remove @a[scores={换弹=1..},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] 换弹 1
+
+clear @a[scores={换弹=1},hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] ● 0 1
+
+<［预留更新空位x10］>
+
+scoreboard players set @a[scores={换弹=1}] 换弹 0
+
+scoreboard players add @a 换弹 0
+
+[枪械伤害设置与添加]♥
+scoreboard players set @a[scores={qx种类=●}] 伤害 ●
+<［预留更新空位x10］>
+
+[枪械射程设置与添加]♥
+scoreboard players set @a[scores={qx种类=●}] 射程 ●
+<［预留更新空位x10］>
+
+[枪械射击射速设置与添加]♥
+scoreboard players add @a 射击 0
+
+scoreboard players set @a[scores={qx种类=●,射击=0}] 射击 ●
+
+<［预留更新空位x10］>
+
+[枪械射射速延迟设置与添加]♥
+scoreboard players add @a 射击a 0
+
+scoreboard players add @a[scores={射击a=1..}] 射击a 1
+
+scoreboard players set @a[scores={qx种类=●,射击a=●..}] 射击a 0
+
+<［预留更新空位x10］>
+
+[扣除子弹]♥
+
+scoreboard players remove @a[tag=射击,scores={qx种类=●}] 弹夹● 1
+
+<［预留更新空位x10］>
+
+[匹配弹夹]♥
+
+execute @a[scores={qx种类=●}] ~ ~ ~ scoreboard players operation @s 弹夹=@s 弹夹●
+
+<［预留更新空位x10］>
+
+[音效]♥
+execute @a[tag=射击,scores={qx种类=●}] ~~~ playsound mob.zombie.woodbreak @a[r=30] ~~~ 1 1
+
+execute @a[tag=射击,scores={qx种类=●}] ~~~ playsound mob.zombie.woodbreak @a[r=30] ~~~ 1 2
+
+<［预留更新空位x10］>
+
+[枪械准星]♥
+title @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand}] title §r
+
+title @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={红点=0}] subtitle §b+
+§r
+
+title @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={红点=1..}] subtitle §c+
+§r
+
+<［预留更新空位x10］>
+
+[弹药不足T显]♥
+execute @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},scores={弹夹=0}] ~~~ title @s subtitle §l§o§c弹药不足
+
+title @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand}] times 0 40 0
+
+[贴墙防穿]♥
+execute @a[tag=射击] ^ ^1 ^0.5 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙] remove 射击
+
+[散弹]♥
+execute @a[tag=射击,scores={qx种类=6}] ^ ^0.5 ^5 scoreboard players operation @e[r=5,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={qx种类=6}] ^^1.5^1.5 particle minecraft:dragon_destroy_block ~~1~
+
+execute @a[tag=射击,scores={qx种类=6}] ^^1.5^1.5 particle minecraft:critical_hit_emitter ~ ~1 ~
+
+execute @a[tag=射击,scores={qx种类=6}] ^^1.5^3 particle minecraft:critical_hit_emitter ~ ~1 ~
+
+execute @a[tag=射击,scores={qx种类=6}] ^^1.5^4.5 particle minecraft:critical_hit_emitter ~ ~1 ~
+
+[射程]♥1
+execute @a[tag=射击
+,scores={射程=1..}] ^ ^0.5 ^1 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=1..}] ^ ^1.5 ^1 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=1..}] remove 墙
+
+execute @a[tag=射击,scores={射程=1..}] ^ ^0.5 ^2 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=1..}] remove 射击
+
+[射程]♥2
+execute @a[tag=射击
+,scores={射程=2..}] ^ ^0.5 ^2 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=2..}] ^ ^1.5 ^2 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=2..}] remove 墙
+
+execute @a[tag=射击,scores={射程=2..}] ^ ^0.5 ^3 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=2..}] remove 射击
+
+[射程]♥3
+execute @a[tag=射击
+,scores={射程=3..}] ^ ^0.5 ^2 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=3..}] ^ ^1.5 ^3 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=3..}] remove 墙
+
+execute @a[tag=射击,scores={射程=3..}] ^ ^0.5 ^4 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=3..}] remove 射击
+
+[射程]♥4
+execute @a[tag=射击
+,scores={射程=4..}] ^ ^0.5 ^4 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=4..}] ^ ^1.5 ^4 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=4..}] remove 墙
+
+execute @a[tag=射击,scores={射程=4..}] ^ ^0.5 ^5 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=4..}] remove 射击
+
+[射程]♥5
+execute @a[tag=射击
+,scores={射程=5..}] ^ ^0.5 ^5 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=5..}] ^ ^1.5 ^5 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=5..}] remove 墙
+
+execute @a[tag=射击,scores={射程=5..}] ^ ^0.5 ^6 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=5..}] remove 射击
+
+[射程]♥6
+execute @a[tag=射击
+,scores={射程=6..}] ^ ^0.5 ^6 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=6..}] ^ ^1.5 ^6 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=6..}] remove 墙
+
+execute @a[tag=射击,scores={射程=6..}] ^ ^0.5 ^7 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=6..}] remove 射击
+
+[射程]♥7
+execute @a[tag=射击
+,scores={射程=7..}] ^ ^0.5 ^7 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=7..}] ^ ^1.5 ^7 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=7..}] remove 墙
+
+execute @a[tag=射击,scores={射程=7..}] ^ ^0.5 ^8 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=7..}] remove 射击
+
+[射程]♥8
+execute @a[tag=射击
+,scores={射程=8..}] ^ ^0.5 ^8 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=8..}] ^ ^1.5 ^8 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=8..}] remove 墙
+
+execute @a[tag=射击,scores={射程=8..}] ^ ^0.5 ^9 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=8..}] remove 射击
+
+[射程]♥9
+execute @a[tag=射击
+,scores={射程=9..}] ^ ^0.5 ^9 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=9..}] ^ ^1.5 ^9 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=9..}] remove 墙
+
+execute @a[tag=射击,scores={射程=9..}] ^ ^0.5 ^10 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=9..}] remove 射击
+
+[射程]♥10
+execute @a[tag=射击
+,scores={射程=10..}] ^ ^0.5 ^10 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=10..}] ^ ^1.5 ^10 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=10..}] remove 墙
+
+execute @a[tag=射击,scores={射程=10..}] ^ ^0.5 ^11 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=10..}] remove 射击
+
+[射程]♥11
+execute @a[tag=射击
+,scores={射程=11..}] ^ ^0.5 ^11 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=11..}] ^ ^1.5 ^11 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=11..}] remove 墙
+
+execute @a[tag=射击,scores={射程=11..}] ^ ^0.5 ^12 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=11..}] remove 射击
+
+[射程]♥12
+execute @a[tag=射击
+,scores={射程=12..}] ^ ^0.5 ^12 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=12..}] ^ ^1.5 ^12 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=12..}] remove 墙
+
+execute @a[tag=射击,scores={射程=12..}] ^ ^0.5 ^13 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=12..}] remove 射击
+
+[射程]♥13
+execute @a[tag=射击
+,scores={射程=13..}] ^ ^0.5 ^13 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=13..}] ^ ^1.5 ^13 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=13..}] remove 墙
+
+execute @a[tag=射击,scores={射程=13..}] ^ ^0.5 ^14 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=13..}] remove 射击
+
+[射程]♥14
+execute @a[tag=射击
+,scores={射程=14..}] ^ ^0.5 ^14 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=14..}] ^ ^1.5 ^14 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=14..}] remove 墙
+
+execute @a[tag=射击,scores={射程=14..}] ^ ^0.5 ^15 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=14..}] remove 射击
+
+[射程]♥15
+execute @a[tag=射击
+,scores={射程=15..}] ^ ^0.5 ^15 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=15..}] ^ ^1.5 ^15 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=15..}] remove 墙
+
+execute @a[tag=射击,scores={射程=15..}] ^ ^0.5 ^16 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=15..}] remove 射击
+
+[射程]♥16
+execute @a[tag=射击
+,scores={射程=16..}] ^ ^0.5 ^16 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=16..}] ^ ^1.5 ^16 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=16..}] remove 墙
+
+execute @a[tag=射击,scores={射程=16..}] ^ ^0.5 ^17 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=16..}] remove 射击
+
+[射程]♥17
+execute @a[tag=射击
+,scores={射程=17..}] ^ ^0.5 ^17 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=17..}] ^ ^1.5 ^17 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=17..}] remove 墙
+
+execute @a[tag=射击,scores={射程=17..}] ^ ^0.5 ^18 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=17..}] remove 射击
+
+[射程]♥18
+execute @a[tag=射击
+,scores={射程=18..}] ^ ^0.5 ^18 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=18..}] ^ ^1.5 ^18 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=18..}] remove 墙
+
+execute @a[tag=射击,scores={射程=18..}] ^ ^0.5 ^19 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=18..}] remove 射击
+
+[射程]♥19
+execute @a[tag=射击
+,scores={射程=19..}] ^ ^0.5 ^19 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=19..}] ^ ^1.5 ^19 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=19..}] remove 墙
+
+execute @a[tag=射击,scores={射程=19..}] ^ ^0.5 ^20 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=19..}] remove 射击
+
+[射程]♥20
+execute @a[tag=射击
+,scores={射程=20..}] ^ ^0.5 ^20 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=20..}] ^ ^1.5 ^20 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=20..}] remove 墙
+
+execute @a[tag=射击,scores={射程=20..}] ^ ^0.5 ^21 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=20..}] remove 射击
+
+[射程]♥21
+execute @a[tag=射击
+,scores={射程=21..}] ^ ^0.5 ^21 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=21..}] ^ ^1.5 ^21 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=21..}] remove 墙
+
+execute @a[tag=射击,scores={射程=21..}] ^ ^0.5 ^22 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=21..}] remove 射击
+
+[射程]♥22
+execute @a[tag=射击
+,scores={射程=22..}] ^ ^0.5 ^22 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=22..}] ^ ^1.5 ^22 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=22..}] remove 墙
+
+execute @a[tag=射击,scores={射程=22..}] ^ ^0.5 ^23 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=22..}] remove 射击
+
+[射程]♥23
+execute @a[tag=射击
+,scores={射程=23..}] ^ ^0.5 ^23 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=23..}] ^ ^1.5 ^23 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=23..}] remove 墙
+
+execute @a[tag=射击,scores={射程=23..}] ^ ^0.5 ^24 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=23..}] remove 射击
+
+[射程]♥24
+execute @a[tag=射击
+,scores={射程=24..}] ^ ^0.5 ^24 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=24..}] ^ ^1.5 ^24 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=24..}] remove 墙
+
+execute @a[tag=射击,scores={射程=24..}] ^ ^0.5 ^25 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=24..}] remove 射击
+
+[射程]♥25
+execute @a[tag=射击
+,scores={射程=25..}] ^ ^0.5 ^25 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=25..}] ^ ^1.5 ^25 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=25..}] remove 墙
+
+execute @a[tag=射击,scores={射程=25..}] ^ ^0.5 ^26 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=25..}] remove 射击
+
+[射程]♥26
+execute @a[tag=射击
+,scores={射程=26..}] ^ ^0.5 ^26 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=26..}] ^ ^1.5 ^26 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=26..}] remove 墙
+
+execute @a[tag=射击,scores={射程=26..}] ^ ^0.5 ^27 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=26..}] remove 射击
+
+[射程]♥27
+execute @a[tag=射击
+,scores={射程=27..}] ^ ^0.5 ^27 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=27..}] ^ ^1.5 ^27 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=27..}] remove 墙
+
+execute @a[tag=射击,scores={射程=27..}] ^ ^0.5 ^28 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=27..}] remove 射击
+
+[射程]♥28
+execute @a[tag=射击
+,scores={射程=28..}] ^ ^0.5 ^28 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=28..}] ^ ^1.5 ^28 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=28..}] remove 墙
+
+execute @a[tag=射击,scores={射程=28..}] ^ ^0.5 ^29 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=28..}] remove 射击
+
+[射程]♥29
+execute @a[tag=射击
+,scores={射程=29..}] ^ ^0.5 ^29 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=29..}] ^ ^1.5 ^29 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=29..}] remove 墙
+
+execute @a[tag=射击,scores={射程=29..}] ^ ^0.5 ^30 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=29..}] remove 射击
+
+[射程]♥30
+execute @a[tag=射击
+,scores={射程=30..}] ^ ^0.5 ^30 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=30..}] ^ ^1.5 ^30 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=30..}] remove 墙
+
+execute @a[tag=射击,scores={射程=30..}] ^ ^0.5 ^31 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=30..}] remove 射击
+
+[射程]♥31
+execute @a[tag=射击
+,scores={射程=31..}] ^ ^0.5 ^31 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=31..}] ^ ^1.5 ^31 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=31..}] remove 墙
+
+execute @a[tag=射击,scores={射程=31..}] ^ ^0.5 ^32 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=31..}] remove 射击
+
+[射程]♥32
+execute @a[tag=射击
+,scores={射程=32..}] ^ ^0.5 ^32 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=32..}] ^ ^1.5 ^32 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=32..}] remove 墙
+
+execute @a[tag=射击,scores={射程=32..}] ^ ^0.5 ^33 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=32..}] remove 射击
+
+[射程]♥33
+execute @a[tag=射击
+,scores={射程=33..}] ^ ^0.5 ^33 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=33..}] ^ ^1.5 ^33 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=33..}] remove 墙
+
+execute @a[tag=射击,scores={射程=33..}] ^ ^0.5 ^34 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=33..}] remove 射击
+
+[射程]♥34
+execute @a[tag=射击
+,scores={射程=34..}] ^ ^0.5 ^34 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=34..}] ^ ^1.5 ^34 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=34..}] remove 墙
+
+execute @a[tag=射击,scores={射程=34..}] ^ ^0.5 ^35 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=34..}] remove 射击
+
+[射程]♥35
+execute @a[tag=射击
+,scores={射程=35..}] ^ ^0.5 ^35 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=35..}] ^ ^1.5 ^35 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=35..}] remove 墙
+
+execute @a[tag=射击,scores={射程=35..}] ^ ^0.5 ^36 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=35..}] remove 射击
+
+[射程]♥36
+execute @a[tag=射击
+,scores={射程=36..}] ^ ^0.5 ^36 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=36..}] ^ ^1.5 ^36 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=36..}] remove 墙
+
+execute @a[tag=射击,scores={射程=36..}] ^ ^0.5 ^37 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=36..}] remove 射击
+
+[射程]♥37
+execute @a[tag=射击
+,scores={射程=37..}] ^ ^0.5 ^37 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=37..}] ^ ^1.5 ^37 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=37..}] remove 墙
+
+execute @a[tag=射击,scores={射程=37..}] ^ ^0.5 ^38 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=37..}] remove 射击
+
+[射程]♥38
+execute @a[tag=射击
+,scores={射程=38..}] ^ ^0.5 ^38 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=38..}] ^ ^1.5 ^38 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=38..}] remove 墙
+
+execute @a[tag=射击,scores={射程=38..}] ^ ^0.5 ^39 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=38..}] remove 射击
+
+[射程]♥39
+execute @a[tag=射击
+,scores={射程=39..}] ^ ^0.5 ^39 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=39..}] ^ ^1.5 ^39 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=39..}] remove 墙
+
+execute @a[tag=射击,scores={射程=39..}] ^ ^0.5 ^40 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=39..}] remove 射击
+
+[射程]♥40
+execute @a[tag=射击
+,scores={射程=40..}] ^ ^0.5 ^40 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=40..}] ^ ^1.5 ^40 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=40..}] remove 墙
+
+execute @a[tag=射击,scores={射程=40..}] ^ ^0.5 ^41 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=40..}] remove 射击
+
+[射程]♥41
+execute @a[tag=射击
+,scores={射程=41..}] ^ ^0.5 ^41 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=41..}] ^ ^1.5 ^41 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=41..}] remove 墙
+
+execute @a[tag=射击,scores={射程=41..}] ^ ^0.5 ^42 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=41..}] remove 射击
+
+[射程]♥42
+execute @a[tag=射击
+,scores={射程=42..}] ^ ^0.5 ^42 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=42..}] ^ ^1.5 ^42 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=42..}] remove 墙
+
+execute @a[tag=射击,scores={射程=42..}] ^ ^0.5 ^43 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=42..}] remove 射击
+
+[射程]♥43
+execute @a[tag=射击
+,scores={射程=43..}] ^ ^0.5 ^43 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=43..}] ^ ^1.5 ^43 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=43..}] remove 墙
+
+execute @a[tag=射击,scores={射程=43..}] ^ ^0.5 ^44 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=43..}] remove 射击
+
+[射程]♥44
+execute @a[tag=射击
+,scores={射程=44..}] ^ ^0.5 ^44 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=44..}] ^ ^1.5 ^44 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=44..}] remove 墙
+
+execute @a[tag=射击,scores={射程=44..}] ^ ^0.5 ^45 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=44..}] remove 射击
+
+[射程]♥45
+execute @a[tag=射击
+,scores={射程=45..}] ^ ^0.5 ^45 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=45..}] ^ ^1.5 ^45 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=45..}] remove 墙
+
+execute @a[tag=射击,scores={射程=45..}] ^ ^0.5 ^46 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=45..}] remove 射击
+
+[射程]♥46
+execute @a[tag=射击
+,scores={射程=46..}] ^ ^0.5 ^46 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=46..}] ^ ^1.5 ^46 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=46..}] remove 墙
+
+execute @a[tag=射击,scores={射程=46..}] ^ ^0.5 ^47 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=46..}] remove 射击
+
+[射程]♥47
+execute @a[tag=射击
+,scores={射程=47..}] ^ ^0.5 ^47 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=47..}] ^ ^1.5 ^47 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=47..}] remove 墙
+
+execute @a[tag=射击,scores={射程=47..}] ^ ^0.5 ^48 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=47..}] remove 射击
+
+[射程]♥48
+execute @a[tag=射击
+,scores={射程=48..}] ^ ^0.5 ^48 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=48..}] ^ ^1.5 ^48 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=48..}] remove 墙
+
+execute @a[tag=射击,scores={射程=48..}] ^ ^0.5 ^49 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=48..}] remove 射击
+
+[射程]♥49
+execute @a[tag=射击
+,scores={射程=49..}] ^ ^0.5 ^49 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=49..}] ^ ^1.5 ^49 particle minecraft:redstone_ore_dust_particle ~~~
+
+tag @a[tag=射击,scores={射程=49..}] remove 墙
+
+execute @a[tag=射击,scores={射程=49..}] ^ ^0.5 ^50 detect ~ ~1 ~ air 0 tag @s add 墙
+
+tag @a[tag=射击,tag=!墙,scores={射程=49..}] remove 射击
+
+[射程]♥50
+execute @a[tag=射击
+,scores={射程=50..}] ^ ^0.5 ^50 scoreboard players operation @e[r=1,c=1,tag=!射击a] 伤害a=@s 伤害
+
+execute @a[tag=射击,scores={射程=50..}] ^ ^1.5 ^50 particle minecraft:redstone_ore_dust_particle ~~~
+
+
+[受伤与流血效果]♥
+execute @e[scores={伤害a=1..},tag=!射击a] ~~~ camerashake add @s 4 0.05 positional
+
+execute @e[scores={伤害a=1..},tag=!射击a] ~~~ setblock ~ ~ ~ wool 14 destroy
+
+execute @e[scores={伤害a=1..},tag=!射击a] ~~~ setblock ~ ~ ~ air 0 destroy
+
+execute @e[scores={伤害a=1..},tag=!射击a] ~~~ setblock ~ ~1 ~ wool 14 destroy
+
+execute @e[scores={伤害a=1..},tag=!射击a] ~~~ setblock ~ ~1 ~ air 0 destroy
+
+kill @e[name="红色羊毛"]
+
+[绷带]♥
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand}] ~~~ scoreboard players add @s 绷带 1
+
+execute @a[hasitem={item=●,quantity=..0,location=slot.weapon.mainhand}] ~~~ scoreboard players set @s 绷带 0
+
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand},scores={绷带=60..}] ~~~ scoreboard players set @s 头部 100
+
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand},scores={绷带=60..}] ~~~ scoreboard players set @s 身躯 100
+
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand},scores={绷带=60..}] ~~~ scoreboard players set @s 腿部 100
+
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand},scores={绷带=60..}] ~~~ clear @s ● 0 1
+
+execute @a[hasitem={item=●,quantity=1..,location=slot.weapon.mainhand},scores={绷带=1..}] ~~~ title @s actionbar §l§o§a正在使用绷带
+
+execute @a[scores={绷带=60..}] ~~~ scoreboard players set @s 绷带 0
+
+[伤害]♥
+<［预留更新空位x3］>
+execute @e[scores={伤害a=1..},type=!item,type=!minecraft:fishing_hook] ~~~ scoreboard players set @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand},tag=射击a] 红点 20
+
+execute @a[scores={红点=1..}] ~~~ scoreboard players remove @s 红点 1
+
+execute @e[scores={伤害a=120..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 120 projectile
+
+execute @e[scores={伤害a=120..}] ~~~ scoreboard players remove @s 伤害a 120
+
+execute @e[scores={伤害a=60..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 60 projectile
+
+execute @e[scores={伤害a=60..}] ~~~ scoreboard players remove @s 伤害a 60
+
+execute @e[scores={伤害a=30..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 30 projectile
+
+execute @e[scores={伤害a=30..}] ~~~ scoreboard players remove @s 伤害a 30
+
+execute @e[scores={伤害a=16..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 16 projectile
+
+execute @e[scores={伤害a=16..}] ~~~ scoreboard players remove @s 伤害a 16
+
+execute @e[scores={伤害a=8..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 8 projectile
+
+execute @e[scores={伤害a=8..}] ~~~ scoreboard players remove @s 伤害a 8
+
+execute @e[scores={伤害a=4..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 4 projectile
+
+execute @e[scores={伤害a=4..}] ~~~ scoreboard players remove @s 伤害a 4
+
+execute @e[scores={伤害a=2..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 2 projectile
+
+execute @e[scores={伤害a=2..}] ~~~ scoreboard players remove @s 伤害a 2
+
+execute @e[scores={伤害a=1..},type=!item,type=!minecraft:fishing_hook] ~~~ damage @s 1 projectile
+
+execute @e[scores={伤害a=1..}] ~~~ scoreboard players remove @s 伤害a 1
+
+[T显部分]♥
+execute @a[tag=T显,tag=!射击a,scores={qx种类=1..}] ~~~ titleraw @s actionbar {"rawtext":[{"text":"§l§a§o   ◁▎§r§7--------------------------- §f状态栏§7 ---------------------------§l§o§a▎▷§r"},{"text":"\n§r     "},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={头部=90..}]"},{"selector":"@s[scores={头部=70..}]"},{"selector":"@s[scores={头部=50..}]"},{"selector":"@s[scores={头部=30..}]"},{"selector":"@s[scores={头部=10..}]"},{"text":"§a§l▇§r"},{"text":"§e§l▇§r"},{"text":"§g§l▇§r"},{"text":"§6§l▇§r"},{"text":"§c§l▇§r"},{"text":"§4§l▇§r"}]}},{"text":"§r     §7[§f头部§7] ▷  §a["},{"score":{"name":"@s","objective":"头部"}},{"text":"/100] §r§l|§r"}
+
+,{"translate":"%%8","with":{"rawtext":[{"selector":"@s[scores={qx种类=..1}]"},{"selector":"@s[scores={qx种类=..2}]"},{"selector":"@s[scores={qx种类=..3}]"},{"selector":"@s[scores={qx种类=..4}]"},{"selector":"@s[scores={qx种类=..5}]"},{"selector":"@s[scores={qx种类=..6}]"},{"selector":"@s[scores={qx种类=..7}]"}
+
+{"text":"§l§o §a︻┳═─- §7[§o§f ● 步 枪 §r"}
+
+,{"text":"§l§o §a┍ᎃ  §7[§o§f ● 冲锋枪 §r"}
+
+,{"text":"§l§o §a▄︻≣┳═一§7[§o§f ● 轻机枪 §r"}
+
+,{"text":"§l§o §a▄︻┻┳══一一§7[§o§f ● 狙击枪 §r"}
+
+,{"text":"§l§o §a▅︻⊨═══ §7[§o§f ● 霰弹枪 §r"}
+
+,{"text":"§l§o §a︻≐┳═─- §7[§o§f ● 射手步枪 §r"}
+
+,{"text":"§l§o §a┳═ §r§7[§o§f ● 手枪 §r"}]}}
+
+,{"text":"§o§7]\n§r    "},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={身躯=90..}]"},{"selector":"@s[scores={身躯=70..}]"},{"selector":"@s[scores={身躯=50..}]"},{"selector":"@s[scores={身躯=30..}]"},{"selector":"@s[scores={身躯=10..}]"},{"text":"§a▌▉▌§r"},{"text":"§e▌▉▌§r"},{"text":"§g▌▉▌§r"},{"text":"§6▌▉▌§r"},{"text":"§c▌▉▌§r"},{"text":"§4▌▉▌§r"}]}},{"text":"§r    §7[§f身体§7] ▷  §a["},{"score":{"name":"@s","objective":"身躯"}},{"text":"/100] §r§l|§r"},{"text":" §r§3 弹 夹 §f 容 量 §r ▷§b "},{"score":{"name":"@s","objective":"弹夹"}},{"text":"\n§r     "},{"translate":"%%6","with":{"rawtext":[{"selector":"@s[scores={腿部=90..}]"},{"selector":"@s[scores={腿部=70..}]"},{"selector":"@s[scores={腿部=50..}]"},{"selector":"@s[scores={腿部=30..}]"},{"selector":"@s[scores={腿部=10..}]"},{"text":"§a▌▌§r"},{"text":"§e▌▌§r"},{"text":"§g▌▌§r"},{"text":"§6▌▌§r"},{"text":"§c▌▌§r"},{"text":"§4▌▌§r"}]}},{"text":"§r     §7[§f腿部§7] ▷  §a["},{"score":{"name":"@s","objective":"腿部"}},{"text":"/100] §r§l|§r"},{"text":" §c 武 器 §f 伤 害 §r ▷§d "},{"score":{"name":"@s","objective":"伤害"}},{"text":"\n§l§a§o   ◁▎§r§7------------------ §r§7 [§f换弹进度§7] ▷ "},{"translate":"%%7","with":{"rawtext":[{"selector":"@s[scores={换弹=..60}]"},{"selector":"@s[scores={换弹=..45}]"},{"selector":"@s[scores={换弹=..30}]"},{"selector":"@s[scores={换弹=..15}]"},{"selector":"@s[scores={换弹=..1}]"},{"selector":"@s[scores={换弹=0}]"},{"text":"§l§f▅▅▅▅▅§r"},{"text":"§l§a▅▅▅▅▅§r"},{"text":"§l§e▅▅▅▅§f▅§r"},{"text":"§l§g▅▅▅§f▅▅§r"},{"text":"§l§6▅▅§f▅▅▅§r"},{"text":"§l§c▅§f▅▅▅▅§r"},{"text":"§l§f▅▅▅▅▅§r"}]}},{"text":"§7 ----------------§l§o§a▎▷§r"}]}
+
+[更换枪械]♥
+execute @a[hasitem={item=●,location=slot.weapon.mainhand}] ~~~ scoreboard players set @s qx种类 ●
+
+<［预留更新空位x10.5］>
+
+
+[枪械的T显，与换弹中断重置]
+tag @a remove T显
+
+tag @a[hasitem={item=fishing_rod,location=slot.weapon.mainhand}] add T显
+
+tag @a[hasitem={item=●,location=slot.weapon.mainhand}] add T显
+
+<［预留更新空位x10］>
+scoreboard players set @a[tag=!T显] 换弹 0
+
+[后坐力视角摇晃]♥
+execute @a[tag=射击a,scores={qx种类=●}] ~~~ camerashake add @s 2 0.1 positional
+
+
+[后坐力视角上移]♥
+execute @a[tag=射击a,scores={qx种类=●}] ~~~ tp @s ^^0^~~-●
+
+<［预留更新空位x10］>
+
+[狙枪开镜]♥
+tag @a[scores={qx种类=●},rxm=88] add 开镜
+
+tag @a[rx=-88] remove 开镜
+
+effect @a[tag=开镜] slowness 1 6 true
+
+[结尾部分]♥
+execute @e[type=minecraft:fishing_hook] ~~~ tp @s ~~-350~
+
+scoreboard players remove @a[scores={射击=1..}] 射击 1
+
+tag @a[tag=墙] remove 墙
+
+tag @a[tag=射击,scores={射击=0}] remove 射击
+
+tag @a[tag=射击a,scores={射击=0}] remove 射击a
+
+tag @a[tag=射击,scores={弹夹=0}] remove 射击
+
+tag @a[tag=射击a,scores={弹夹=0}] remove 射击a
+
+tag @a[tag=!射击,tag=射击a,scores={射击=0..}] add 射击
